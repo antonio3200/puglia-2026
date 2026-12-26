@@ -72,10 +72,10 @@ export const vai = (p: Pagina) => { location.hash = `#/${p}`; };
 export const foglio = signal<{ titolo: string; corpo: ComponentChildren } | null>(null);
 export const apri = (titolo: string, corpo: ComponentChildren) => { foglio.value = { titolo, corpo }; };
 export const chiudi = () => { foglio.value = null; };
-export const messaggio = signal<{ testo: string; annulla?: () => void; n: number } | null>(null);
+export const messaggio = signal<{ testo: string; annulla?: () => void; tasto?: string; n: number } | null>(null);
 let timer = 0;
-export function dillo(testo: string, annulla?: () => void): void {
-  messaggio.value = { testo, annulla, n: Date.now() };
+export function dillo(testo: string, annulla?: () => void, tasto?: string): void {
+  messaggio.value = { testo, annulla, tasto, n: Date.now() };
   clearTimeout(timer);
   timer = window.setTimeout(() => { messaggio.value = null; }, annulla ? 7000 : 3500);
 }

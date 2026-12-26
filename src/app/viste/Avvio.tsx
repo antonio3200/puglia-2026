@@ -55,13 +55,20 @@ export function Preparazione() {
 }
 
 // ---- accesso
+/** Nome toccato per sbaglio: si lascia questo nome e si torna alla scelta */
+export async function cambiaNome() {
+  if (!navigator.onLine) { dillo('Per cambiare nome serve la rete'); return; }
+  try { await store.esci(); } catch { dillo('Ci sono modifiche non ancora inviate: riprova tra poco'); return; }
+  pushAttive.value = false; localStorage.removeItem('puglia-push');
+  chiudi(); vai('oggi');
+}
 export function Accesso() {
   const [errore, setErrore] = useState('');
   const [attesa, setAttesa] = useState<PersonaId>();
   const entra = async (persona: PersonaId) => {
     if (attesa) return;
     setAttesa(persona); setErrore('');
-    try { await store.entra({ persona }); messaggio.value = null; vai('oggi'); }
+    try { await store.entra({ persona }); vai('oggi'); dillo(`Sei entrato come ${nomeDi(persona)}`, () => void cambiaNome(), 'Non sono io'); }
     catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
     setAttesa(undefined);
   };

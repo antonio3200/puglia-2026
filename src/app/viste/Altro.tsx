@@ -7,7 +7,7 @@ import { giornoLungo, mostraOra } from '../tempo';
 import { elencoPrenotazioni } from '../prenotazioni';
 import { comprimi, leggiQr, pagine } from '../file';
 import { Campo, Esterno, Icona, Persone, Scelta, Testata, tel, useModulo, Vuoto, whatsapp } from '../pezzi';
-import { attivaPush, GuidaInstalla, pushAttive } from './Avvio';
+import { attivaPush, cambiaNome, GuidaInstalla, pushAttive } from './Avvio';
 import { tema, cambiaTema } from '../tema';
 import type { NomeIcona } from '../../design/icone';
 
@@ -238,6 +238,7 @@ export function ImpostazioniVista() {
   return (
     <>
       <Testata indietro t="Impostazioni" s={`Sei ${nomeDi(sessione.value?.persona ?? io.value)}`} />
+      <section class="sezione"><button class="btn" onClick={() => void cambiaNome()}><Icona n="persona" />Non sono {nomeDi(io.value)}, cambia nome</button></section>
       <section class="sezione"><div class="riga"><span class="riga-testo"><strong>Viene anche Fabiana</strong><small>{sei ? '6 persone, 2 auto' : '5 persone, 1 auto'}</small></span><button role="switch" class="interruttore" aria-checked={sei} aria-label="Viene anche Fabiana" onClick={async () => { await store.scrivi('impostazioni', 'impostazioni', { scenario: sei ? 'cinque' : 'sei' }); dillo(sei ? 'Ora siete in 5' : 'Ora siete in 6, controllate le prenotazioni', () => void store.scrivi('impostazioni', 'impostazioni', { scenario: sei ? 'sei' : 'cinque' })); }} /></div>
         <p class="piccolo">Cambia coperti, auto, stime e persone proposte nelle nuove spese. Le spese già inserite restano come sono.</p></section>
       <section class="sezione"><h2>Notifiche</h2>

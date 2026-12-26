@@ -62,7 +62,7 @@ export function Brindisi() {
   return (
     <div class="brindisi" role="status" key={m.n}>
       <span>{m.testo}</span>
-      {m.annulla && <button onClick={() => { messaggio.value = null; m.annulla!(); }}>Annulla</button>}
+      {m.annulla && <button onClick={() => { messaggio.value = null; m.annulla!(); }}>{m.tasto ?? 'Annulla'}</button>}
     </div>
   );
 }
