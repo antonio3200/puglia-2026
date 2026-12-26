@@ -68,7 +68,7 @@ export function Accesso() {
   const entra = async (persona: PersonaId) => {
     if (attesa) return;
     setAttesa(persona); setErrore('');
-    try { await store.entra({ persona }); vai('oggi'); dillo(`Sei entrato come ${nomeDi(persona)}`, () => void cambiaNome(), 'Non sono io'); }
+    try { await store.entra({ persona }); vai('oggi'); dillo(`Nome scelto: ${nomeDi(persona)}`, () => void cambiaNome(), 'Non sono io'); }
     catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
     setAttesa(undefined);
   };

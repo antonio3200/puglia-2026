@@ -18,7 +18,7 @@ try {
   const A = await telefono('A'), B = await telefono('B');
   const A2 = await telefono('A2'); await A.p.goto(U); await A.p.getByText('Chi sei?').waitFor(); ok('dal link corto si vedono subito i sei nomi', (await A.p.locator('.chi-sei button').count()) === 6 && !(await A.p.locator('input').count())); await A.p.screenshot({ path: `${dir}/ingresso.png` });
   const premi = async (n) => { await A2.p.getByRole('button', { name: n }).click(); await A2.p.getByText('Chi sei?').waitFor(); };
-  await A2.p.goto(U); await A2.p.getByRole('button', { name: /^Filippo/ }).click(); await A2.p.getByText('Sei entrato come Filippo').waitFor(); await A2.p.screenshot({ path: `${dir}/nome-sbagliato.png` }); await premi('Non sono io'); ok('nome sbagliato: si torna alla scelta', true);
+  await A2.p.goto(U); await A2.p.getByRole('button', { name: /^Filippo/ }).click(); await A2.p.getByText('Nome scelto: Filippo').waitFor(); await A2.p.screenshot({ path: `${dir}/nome-sbagliato.png` }); await premi('Non sono io'); ok('nome sbagliato: si torna alla scelta', true);
   await A2.p.getByRole('button', { name: /^Filippo/ }).click(); await A2.p.waitForSelector('.barra-nav'); await vai(A2, 'impostazioni'); await A2.p.screenshot({ path: `${dir}/impostazioni.png` }); await premi(/Non sono Filippo/); ok('cambio nome anche dalle impostazioni', true);
   await entra(A2, 'Antonio'); ok('stesso nome da un altro telefono', true); await A2.c.close();
   await entra(A, 'Antonio'); await entra(B, 'Giulio'); ok('entrano Antonio e Giulio', true);
