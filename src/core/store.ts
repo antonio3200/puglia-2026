@@ -36,9 +36,7 @@ export interface Store {
   modalita: 'locale' | 'condivisa';
   sessione(): { persona: PersonaId } | null;
   /** quello da usare per entrare con lo stesso nome da un altro dispositivo; null in modalità locale */
-  codicePersonale(): string | null;
-  personeLibere(codice: string): Promise<{ id: PersonaId; occupata: boolean }[]>;
-  entra(p: { codice: string; persona: PersonaId; codicePersonale?: string }): Promise<{ codicePersonale: string }>;
+  entra(p: { persona: PersonaId }): Promise<void>;
   /** Con modifiche non ancora inviate si ferma con l'errore "modifiche_in_attesa", a meno di perdiModifiche. */
   esci(opzioni?: { perdiModifiche?: boolean }): Promise<void>;
   /** Ordine non garantito. Lo stesso array finché quel tipo non cambia. */
@@ -208,7 +206,6 @@ class StoreViaggio implements Store {
   }
 
   sessione() { const p = this.persona; return p ? { persona: p } : null; }
-  codicePersonale() { return (this.meta.get('codicePersonale') as string | undefined) || null; }
 
   private ricalcola(tipo: TipoRecord, id: string) {
     const k = chiave(tipo, id);
@@ -423,17 +420,7 @@ class StoreViaggio implements Store {
     });
   }
 
-  async personeLibere(codice: string) {
-    await this.pronto;
-    if (!this.remoto) return PERSONE.map((id) => ({ id, occupata: false }));
-    return this.conAccesso(async (r) => {
-      const { esito, persone } = await r.rpc<{ esito: string; persone?: { id: PersonaId; occupata: boolean }[] }>('persone_libere', { p_codice: codice });
-      if (!persone) throw daEsito(esito);
-      return persone;
-    });
-  }
-
-  async entra({ codice, persona, codicePersonale }: { codice: string; persona: PersonaId; codicePersonale?: string }) {
+  async entra({ persona }: { persona: PersonaId }) {
     await this.pronto;
     if (!PERSONE.includes(persona)) throw new ErroreStore('non_valido', 'Scegli il tuo nome');
     if (!this.remoto) {
@@ -441,23 +428,21 @@ class StoreViaggio implements Store {
       this.ricalcolaTutto();
       this.avvisa();
       this.avvisaSchede();
-      return { codicePersonale: '' };
+      return;
     }
-    const r = await this.conAccesso((remoto) => remoto.rpc<{ esito: string; codice_personale?: string; epoca: number }>(
-      'entra', { p_codice: codice, p_persona: persona, p_codice_personale: codicePersonale?.trim() || null }));
+    const r = await this.conAccesso((remoto) => remoto.rpc<{ esito: string; epoca: number }>(
+      'entra', { p_codice: '', p_persona: persona }));
     if (r.esito !== 'ok') throw daEsito(r.esito);
     // dati rimasti di un'altra persona o di un viaggio cancellato: via, tenendo solo l'accesso appena ottenuto
     const precedente = this.meta.get('ultimaPersona');
     if ((precedente && precedente !== persona) || (this.meta.has('epoca') && this.meta.get('epoca') !== r.epoca)) await this.svuotaTranneAccesso();
-    const mio = r.codice_personale ?? '';
-    await this.ricorda({ persona, ultimaPersona: persona, codicePersonale: mio, epoca: r.epoca, cursore: 0 });
+    await this.ricorda({ persona, ultimaPersona: persona, epoca: r.epoca, cursore: 0 });
     this.problema = undefined;
     this.ricalcolaTutto();
     this.avvisa();
     this.avvisaSchede();
     void globalThis.navigator?.storage?.persist?.().catch(() => {});
     await this.sincronizza();
-    return { codicePersonale: mio };
   }
 
   async esci({ perdiModifiche = false }: { perdiModifiche?: boolean } = {}) {

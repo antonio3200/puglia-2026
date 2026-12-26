@@ -78,7 +78,7 @@ describe('web push', () => {
 
 describe('notifiche', () => {
   it('mezz’ora prima: a ogni persona una volta sola, su tutti i suoi dispositivi, e mai due volte', async () => {
-    const a = await c.membro('antonio'), pc = await c.membro('antonio', a.codice), g = await c.membro('giulio');
+    const a = await c.membro('antonio'), pc = await c.membro('antonio'), g = await c.membro('giulio');
     const [t1, t2, t3] = [await telefono(a.token, 'a-tel'), await telefono(pc.token, 'a-pc'), await telefono(g.token, 'g')];
     const lista = [{ attivita: 'trani', quando: FRA_POCO(5), titolo: 'Tra 30 minuti: Trani', testo: 'Ore 15:30' }, { attivita: 'bari', quando: FRA_POCO(90), titolo: 'Bari', testo: '' }];
     await c.rpc(a.token, 'pianifica_notifiche', { p_lista: lista, p_versione: 0 });

@@ -1,9 +1,8 @@
 import { signal } from '@preact/signals';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import type { PersonaId } from '../../tipi';
 import { apri, chiudi, dillo, io, messaggio, momento, nomeDi, statoRete, store, vai, viaggio } from '../stato';
-import { Campo, Icona, Luci } from '../pezzi';
-import { estraiInvito, invito, salvaInvito } from '../invito';
+import { Icona, Luci } from '../pezzi';
 
 // ---- installazione e preparazione offline
 export const offlinePronta = signal(false);
@@ -32,7 +31,7 @@ export function GuidaInstalla() {
   return (
     <>
       <ol class="passi">{passi.map(([i, t]) => <li key={t}><span class="passi-icona"><Icona n={i as any} m={28} /></span><p>{t}</p></li>)}</ol>
-      {iPhone && <p>Su iPhone le notifiche arrivano solo dall'app installata. Scegli il tuo nome dopo averla aperta dall'icona, non qui in Safari.</p>}
+      {iPhone && <p>Su iPhone le notifiche arrivano solo dall'app installata. Aprila dall'icona e tocca il tuo nome.</p>}
       {installabile.value && <div class="foglio-azioni"><button class="btn btn-primario" onClick={async () => { await installabile.value.prompt(); installabile.value = null; chiudi(); }}>Installa adesso</button></div>}
     </>
   );
@@ -57,56 +56,22 @@ export function Preparazione() {
 
 // ---- accesso
 export function Accesso() {
-  const [codice, setCodice] = useState(invito());
-  const [libere, setLibere] = useState<{ id: PersonaId; occupata: boolean }[]>();
-  const [chi, setChi] = useState<{ id: PersonaId; occupata: boolean }>();
-  const [mio, setMio] = useState('');
   const [errore, setErrore] = useState('');
-  const [attesa, setAttesa] = useState(false);
-  const prova = async (f: () => Promise<void>) => {
+  const [attesa, setAttesa] = useState<PersonaId>();
+  const entra = async (persona: PersonaId) => {
     if (attesa) return;
-    setAttesa(true); setErrore('');
-    try { await f(); } catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
-    setAttesa(false);
+    setAttesa(persona); setErrore('');
+    try { await store.entra({ persona }); messaggio.value = null; vai('oggi'); }
+    catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
+    setAttesa(undefined);
   };
-  const cerca = () => prova(async () => { const i = estraiInvito(codice); const l = await store.personeLibere(i); salvaInvito(i); setCodice(i); setLibere(l); });
-  useEffect(() => { if (codice) void cerca(); }, []);
-  const entra = (p: PersonaId, personale?: string) => prova(async () => {
-    const r = await store.entra({ codice: codice.trim(), persona: p, codicePersonale: personale });
-    messaggio.value = null;
-    vai('oggi');
-    if (!personale && r.codicePersonale && store.modalita === 'condivisa') setTimeout(() => apri('Il tuo codice personale', <CodicePersonale c={r.codicePersonale} />), 150); // dopo il cambio di pagina, che chiude i fogli
-  });
   return (
     <main class="accesso">
-      <Luci archi={5} accese={libere ? (chi ? 5 : 3) : 1} />
+      <Luci archi={5} accese={attesa ? 5 : 3} />
       <h1>{viaggio.titolo}</h1>
-      {!libere ? (
-        <form class="modulo" onSubmit={(e) => { e.preventDefault(); void cerca(); }}>
-          <p>Tre giorni, sei campanili, una focaccia. {codice && attesa ? 'Apro la porta.' : 'Per entrare apri il link che gira nel gruppo, oppure incollalo qui.'}</p>
-          <Campo e="Link ricevuto"><input required autocomplete="off" autocapitalize="off" spellcheck={false} value={codice} onInput={(e) => setCodice(e.currentTarget.value)} /></Campo>
-          <button class="btn btn-primario btn-largo" disabled={attesa}>{attesa ? 'Un attimo' : 'Entra'}</button>
-        </form>
-      ) : !chi ? (
-        <>{iPhone && !installata() && <div class="avviso" data-tono="attenzione"><Icona n="scarica" /><span>Su iPhone conviene metterla prima sulla schermata Home e scegliere il nome da lì. <button type="button" class="btn" onClick={() => apri('Prima installa l\'app', <GuidaInstalla />)}>Come si fa</button></span></div>}<p>Chi sei?</p><ul class="chi-sei">{viaggio.persone.map((p) => { const l = libere.find((x) => x.id === p.id); return <li key={p.id}><button class="btn btn-largo" disabled={attesa} onClick={() => (l?.occupata ? setChi(l) : entra(p.id))}><Icona n={l?.occupata ? 'lucchetto' : 'persona'} />{p.nome}{l?.occupata && <small>già entrato, serve il codice personale</small>}</button></li>; })}</ul></>
-      ) : (
-        <form class="modulo" onSubmit={(e) => { e.preventDefault(); void entra(chi.id, mio.trim()); }}>
-          <p>{nomeDi(chi.id)} è già su un altro telefono. Per usare lo stesso nome anche qui scrivi il codice personale: sta in Altro, Impostazioni.</p>
-          <Campo e="Codice personale"><input required autocomplete="off" spellcheck={false} value={mio} onInput={(e) => setMio(e.currentTarget.value)} /></Campo>
-          <button class="btn btn-primario btn-largo" disabled={attesa}>Entra come {nomeDi(chi.id)}</button>
-          <button type="button" class="btn btn-quieto" onClick={() => setChi(undefined)}>Non sono {nomeDi(chi.id)}</button>
-        </form>
-      )}
+      <p>Chi sei?</p>
+      <ul class="chi-sei">{viaggio.persone.map((p) => <li key={p.id}><button class="btn btn-largo" disabled={!!attesa} onClick={() => void entra(p.id)}><Icona n="persona" />{p.nome}</button></li>)}</ul>
       {errore && <p class="avviso" data-tono="attenzione" role="alert"><Icona n="avviso" /><span>{errore}</span></p>}
     </main>
-  );
-}
-export function CodicePersonale({ c }: { c: string }) {
-  return (
-    <>
-      <p>Serve solo per entrare con il nome {nomeDi(io.value)} da un altro telefono, o dall'app appena installata su iPhone. Protegge i tuoi biglietti privati: non mandarlo nel gruppo.</p>
-      <p class="codice">{c}</p>
-      <div class="foglio-azioni"><button class="btn btn-primario" onClick={() => { void navigator.clipboard?.writeText(c); dillo('Copiato'); }}><Icona n="copia" />Copia</button></div>
-    </>
   );
 }

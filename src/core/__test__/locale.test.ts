@@ -12,7 +12,7 @@ async function nuovo(nomeDb = `locale-${++n}`, persona: 'antonio' | 'valentina' 
   const s = creaStore({ nomeDb });
   aperti.push(s);
   await s.pronto;
-  if (persona) await s.entra({ codice: 'qualsiasi', persona });
+  if (persona) await s.entra({ persona });
   return s;
 }
 const codice = async (p: Promise<unknown>) => { try { await p; return 'nessun errore'; } catch (e) { return e instanceof ErroreStore ? e.codice : String(e); } };
@@ -24,10 +24,8 @@ describe('modalità locale', () => {
     expect(s.modalita).toBe('locale');
     expect(s.sessione()).toBeNull();
     expect(await codice(s.scrivi('spesa', 'x', cena))).toBe('non_entrato');
-    expect((await s.personeLibere('boh')).every((p) => !p.occupata)).toBe(true);
-    await s.entra({ codice: '', persona: 'giulio' });
+    await s.entra({ persona: 'giulio' });
     expect(s.sessione()).toEqual({ persona: 'giulio' });
-    expect(s.codicePersonale()).toBeNull();
     expect(s.stato()).toMatchObject({ inCoda: 0, rete: true });
   });
 
@@ -131,12 +129,12 @@ describe('modalità locale', () => {
     await s.esci();
     expect(s.sessione()).toBeNull();
     expect(s.tutti('documento')).toEqual([]);
-    await s.entra({ codice: 'x', persona: 'valentina' });
+    await s.entra({ persona: 'valentina' });
     expect(s.tutti('documento').map((d) => d.id)).toEqual([nostro]);
     expect(await s.apriDocumento(mio)).toBeNull();
     expect((await s.storico()).map((v) => v.id)).toEqual([nostro]);
     await s.esci();
-    await s.entra({ codice: 'x', persona: 'antonio' });
+    await s.entra({ persona: 'antonio' });
     expect(s.tutti('documento').map((d) => d.id)).toEqual([nostro]);
   });
 
@@ -153,7 +151,7 @@ describe('modalità locale', () => {
     await s.scrivi('spesa', 's1', cena);
     await s.eliminaTutto('qualsiasi');
     expect(s.sessione()).toBeNull();
-    await s.entra({ codice: 'x', persona: 'antonio' });
+    await s.entra({ persona: 'antonio' });
     expect(s.tutti('spesa')).toEqual([]);
   });
 

@@ -1,6 +1,6 @@
 import { SUPABASE_URL } from './config';
 
-/** Script per Scriptable (iPhone), con codice personale già inserito */
+/** Script per Scriptable (iPhone), con il codice del widget già inserito */
 export const scriptWidget = (codice: string) => `// Vacanza Bari 2026, widget personale
 const URL_DATI = ${JSON.stringify(`${SUPABASE_URL}/functions/v1/widget`)};
 const CODICE = ${JSON.stringify(codice)};

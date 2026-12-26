@@ -62,17 +62,20 @@ describe('senza accesso, o con un accesso ma senza codice', () => {
     expect((await c.carica(estraneo, `puglia-2026/antonio/${randomUUID()}`)).stato).toBe(403);
     expect((await c.leggi(token, 'record?select=id')).corpo).toEqual([{ id: 's1' }]);
   });
-  it('codice errato, vuoto, enorme; nome occupato; nome inventato', async () => {
+  it('si entra col nome, anche due volte; nome inventato o nessun accesso no', async () => {
     const t = await c.straniero();
-    for (const p of ['SBAGLIATO', '', '%', 'x'.repeat(5000)]) expect((await c.rpc(t, 'entra', { p_codice: p, p_persona: 'antonio' })).corpo).toEqual({ esito: 'codice_errato' });
-    await c.membro('antonio');
-    expect((await c.rpc(t, 'entra', { p_codice: s.codice, p_persona: 'antonio' })).corpo).toEqual({ esito: 'nome_occupato' });
-    expect((await c.rpc(t, 'entra', { p_codice: s.codice, p_persona: 'pippo' })).corpo).toMatchObject({ hint: 'non_valido' });
     expect((await c.rpc(t, 'cambiamenti')).corpo.esito).toBe('non_membro');
+    expect((await c.rpc(t, 'entra', { p_codice: '', p_persona: 'pippo' })).corpo).toMatchObject({ hint: 'non_valido' });
+    await c.membro('antonio');
+    const r = (await c.rpc(t, 'entra', { p_codice: '', p_persona: 'antonio' })).corpo;
+    expect(r.esito).toBe('ok');
+    expect(r).not.toHaveProperty('codice_personale');
   });
-  it('cambiare dispositivo finto a ogni tentativo non aggira il limite', async () => {
+  it('eliminare tutto chiede ancora il codice, e cambiare telefono non aggira il limite', async () => {
+    const { token } = await c.membro('antonio');
+    for (const p of ['SBAGLIATO', '', '%', 'x'.repeat(5000)]) expect((await c.rpc(token, 'elimina_tutto', { p_codice: p })).corpo).toEqual({ esito: 'codice_errato' });
     await s.pg.exec("insert into privato.tentativi (uid) select gen_random_uuid() from generate_series(1, 200)");
-    expect((await c.rpc(await c.straniero(), 'entra', { p_codice: s.codice, p_persona: 'antonio' })).corpo).toEqual({ esito: 'troppi_tentativi' });
+    expect((await c.rpc((await c.membro('giulio')).token, 'elimina_tutto', { p_codice: s.codice })).corpo).toEqual({ esito: 'troppi_tentativi' });
   });
   it('un token contraffatto non passa', async () => {
     const { token } = await c.membro('antonio');

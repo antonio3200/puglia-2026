@@ -14,5 +14,5 @@ const [s, t] = await chiama('/auth/v1/signup', { method: 'POST', body: '{}' }); 
 console.log(`${a ? 'OK ' : 'NO '} ingresso senza email [${s}]`);
 if (a) { const h = { headers: { Authorization: `Bearer ${a}` } };
   await mostra('estraneo: record', chiuso, '/rest/v1/record?select=*', h); await mostra('estraneo: storico', chiuso, '/rest/v1/operazioni?select=*', h);
-  await mostra('estraneo: codice sbagliato', (x, y) => /codice_errato|troppi/.test(y), '/rest/v1/rpc/entra', { ...h, method: 'POST', body: JSON.stringify({ p_codice: 'SBAGLIATO99', p_persona: 'giulio', p_codice_personale: null }) });
+  await mostra('estraneo: elimina tutto', chiuso, '/rest/v1/rpc/elimina_tutto', { ...h, method: 'POST', body: JSON.stringify({ p_codice: 'SBAGLIATO99' }) });
   await mostra('estraneo: file', chiuso, '/storage/v1/object/list/documenti', { ...h, method: 'POST', body: '{"prefix":""}' }); }

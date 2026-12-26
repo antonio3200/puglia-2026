@@ -20,11 +20,11 @@ export function chiamate(s: Server) {
   };
   const rpc = (token: string | undefined, nome: string, corpo: Record<string, unknown> = {}) => manda(`/rest/v1/rpc/${nome}`, { token, corpo });
   const straniero = async () => (await manda('/auth/v1/signup', { corpo: {} })).corpo.access_token as string;
-  const membro = async (persona: string, codice_personale: string | null = null) => {
+  const membro = async (persona: string) => {
     const token = await straniero();
-    const r = await rpc(token, 'entra', { p_codice: s.codice, p_persona: persona, p_codice_personale: codice_personale });
+    const r = await rpc(token, 'entra', { p_codice: '', p_persona: persona });
     if (r.corpo?.esito !== 'ok') throw new Error(`ingresso di ${persona}: ${JSON.stringify(r)}`);
-    return { token, codice: r.corpo.codice_personale as string };
+    return { token };
   };
   const applica = (token: string | undefined, tipo: string, id: string, campi: object, azione = 'crea', op = randomUUID() as string) =>
     rpc(token, 'applica', { p_op_id: op, p_tipo: tipo, p_id: id, p_campi: campi, p_azione: azione });

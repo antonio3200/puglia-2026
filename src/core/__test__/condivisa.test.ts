@@ -38,9 +38,9 @@ function telefono(opz: Configurazione = {}) {
   aperti.push(s);
   return Object.assign(s, { r });
 }
-async function dentro(persona: PersonaId, opz: Configurazione = {}, codicePersonale?: string) {
+async function dentro(persona: PersonaId, opz: Configurazione = {}) {
   const t = telefono(opz);
-  await t.entra({ codice: 'prova 2026', persona, codicePersonale });
+  await t.entra({ persona });
   return t;
 }
 /** La rete torna solo quando i tentativi partiti da soli sono già falliti: così l'ordine lo decide il test. */
@@ -53,22 +53,13 @@ beforeEach(() => server.azzera());
 afterEach(async () => { await Promise.all(aperti.map((s) => s.chiudi())); aperti = []; });
 
 describe('ingresso', () => {
-  it('codice sbagliato, giusto, nome occupato, secondo dispositivo', async () => {
-    const a = telefono();
-    expect(await codice(a.personeLibere('SBAGLIATO'))).toBe('codice_errato');
-    expect(await codice(a.entra({ codice: 'SBAGLIATO', persona: 'antonio' }))).toBe('codice_errato');
+  it('basta il nome, anche da un secondo telefono; un nome inventato no', async () => {
+    const a = telefono(), pc = telefono();
+    expect(await codice(a.entra({ persona: 'pippo' as PersonaId }))).toBe('non_valido');
     expect(a.sessione()).toBeNull();
-    const { codicePersonale } = await a.entra({ codice: 'PROVA-2026', persona: 'antonio' });
-    expect(codicePersonale).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
-    expect(a.codicePersonale()).toBe(codicePersonale);
+    await a.entra({ persona: 'antonio' });
     expect(a.sessione()).toEqual({ persona: 'antonio' });
-
-    const pc = telefono();
-    expect((await pc.personeLibere('PROVA-2026')).filter((p) => p.occupata).map((p) => p.id)).toEqual(['antonio']);
-    expect(await codice(pc.entra({ codice: 'PROVA-2026', persona: 'antonio' }))).toBe('nome_occupato');
-    expect(await codice(pc.entra({ codice: 'PROVA-2026', persona: 'antonio', codicePersonale: 'AAAA-AAAA' }))).toBe('codice_personale_errato');
-    expect(pc.sessione()).toBeNull();
-    await pc.entra({ codice: 'PROVA-2026', persona: 'antonio', codicePersonale: codicePersonale.toLowerCase().replace('-', ' ') });
+    await pc.entra({ persona: 'antonio' });
     await a.scrivi('spesa', 's1', spesa());
     await a.sincronizza();
     await pc.sincronizza();
@@ -78,32 +69,26 @@ describe('ingresso', () => {
   it('risposta persa al primo ingresso: lo stesso telefono riprova e non resta chiuso fuori', async () => {
     const a = telefono();
     a.r.taglia = (u) => u.endsWith('/rpc/entra');
-    expect(await codice(a.entra({ codice: 'PROVA-2026', persona: 'giulio' }))).toBe('rete');
+    expect(await codice(a.entra({ persona: 'giulio' }))).toBe('rete');
     a.r.taglia = null;
-    const { codicePersonale } = await a.entra({ codice: 'PROVA-2026', persona: 'giulio' });
-    await dentro('giulio', {}, codicePersonale);
+    await a.entra({ persona: 'giulio' });
+    await dentro('giulio');
   });
 
   it("accesso anonimo cancellato dal server prima di entrare: se ne prende uno nuovo da solo", async () => {
-    const a = telefono(), b = telefono();
-    await a.personeLibere('PROVA-2026');
-    await b.personeLibere('PROVA-2026');
+    const b = telefono();
+    b.r.taglia = (u) => u.endsWith('/rpc/entra');
+    expect(await codice(b.entra({ persona: 'raffaella' }))).toBe('rete');
+    b.r.taglia = null;
     await server.pg.exec('delete from auth.users');
-    expect(await a.personeLibere('PROVA-2026')).toHaveLength(6);
-    await b.entra({ codice: 'PROVA-2026', persona: 'raffaella' });
+    await b.entra({ persona: 'raffaella' });
     expect(b.sessione()).toEqual({ persona: 'raffaella' });
-  });
-
-  it('troppi tentativi', async () => {
-    const a = telefono();
-    for (let i = 0; i < 8; i++) expect(await codice(a.personeLibere(`NO-${i}`))).toBe('codice_errato');
-    expect(await codice(a.personeLibere('PROVA-2026'))).toBe('troppi_tentativi');
   });
 
   it('senza rete non si entra, e lo si dice', async () => {
     const a = telefono();
     a.r.giu = true;
-    await expect(a.entra({ codice: 'PROVA-2026', persona: 'antonio' })).rejects.toThrow('Serve la connessione');
+    await expect(a.entra({ persona: 'antonio' })).rejects.toThrow('Serve la connessione');
   });
 
   it('nome liberato dal gestore: il telefono esce, tiene la coda e la manda al rientro', async () => {
@@ -115,7 +100,7 @@ describe('ingresso', () => {
     await a.sincronizza();
     expect(a.sessione()).toBeNull();
     expect(a.stato().errore).toMatch(/entra di nuovo/);
-    await a.entra({ codice: 'PROVA-2026', persona: 'filippo' });
+    await a.entra({ persona: 'filippo' });
     expect(a.stato()).toMatchObject({ inCoda: 0 });
     expect(a.uno('spesa', 's1')).toBeDefined();
   });
@@ -238,7 +223,7 @@ describe('offline e coda', () => {
   it('accesso scaduto mentre era spento: si rinnova da solo', async () => {
     const breve = await avviaServer({ porta: 0, silenzioso: true, durataToken: 1 });
     const t = creaStore({ url: breve.url, chiave: 'prova', tempoReale: false, intervallo: 3_600_000, nomeDb: 'scaduto' });
-    await t.entra({ codice: 'PROVA-2026', persona: 'antonio' });
+    await t.entra({ persona: 'antonio' });
     await new Promise((ok) => { setTimeout(ok, 1100); });
     await t.scrivi('spesa', 's1', spesa());
     await t.sincronizza();
@@ -382,7 +367,6 @@ describe('documenti', () => {
 
   it('uscendo si svuota il telefono, rientrando si ritrova tutto; con modifiche in attesa avvisa', async () => {
     const a = await dentro('antonio', { nomeDb: 'uscita' });
-    const mio = a.codicePersonale()!;
     const id = await a.caricaDocumento(pdf('segreto'), { titolo: 'Carta', persona: 'antonio', visibilita: 'privato' });
     a.r.giu = true;
     expect(await codice(a.esci())).toBe('modifiche_in_attesa');
@@ -397,7 +381,7 @@ describe('documenti', () => {
       expect([s, quanti]).toEqual([s, 0]);
     }
     db.close();
-    await a.entra({ codice: 'PROVA-2026', persona: 'antonio', codicePersonale: mio });
+    await a.entra({ persona: 'antonio' });
     expect(await (await a.apriDocumento(id))!.text()).toContain('segreto');
   });
 });
@@ -423,7 +407,7 @@ describe('fine del viaggio', () => {
       expect([t, (await server.pg.query(`select 1 from ${t}`)).rows.length]).toEqual([t, 0]);
     }
     // si può ricominciare
-    await b.entra({ codice: 'PROVA-2026', persona: 'valentina' });
+    await b.entra({ persona: 'valentina' });
     expect(b.tutti('spesa')).toEqual([]);
   });
 });
