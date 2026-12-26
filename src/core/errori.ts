@@ -2,7 +2,7 @@
 
 const MESSAGGI = {
   non_entrato: 'Prima entra nel viaggio',
-  codice_errato: 'Codice del gruppo sbagliato',
+  codice_errato: 'Questo link non è valido: fattelo rimandare',
   troppi_tentativi: 'Troppi tentativi: riprova tra qualche minuto',
   nome_occupato: 'Questo nome è già in uso: serve il codice personale mostrato sul primo dispositivo',
   codice_personale_errato: 'Codice personale sbagliato',

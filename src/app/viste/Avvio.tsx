@@ -1,8 +1,9 @@
 import { signal } from '@preact/signals';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { PersonaId } from '../../tipi';
 import { apri, chiudi, dillo, io, messaggio, momento, nomeDi, statoRete, store, vai, viaggio } from '../stato';
 import { Campo, Icona, Luci } from '../pezzi';
+import { estraiInvito, invito, salvaInvito } from '../invito';
 
 // ---- installazione e preparazione offline
 export const offlinePronta = signal(false);
@@ -31,7 +32,7 @@ export function GuidaInstalla() {
   return (
     <>
       <ol class="passi">{passi.map(([i, t]) => <li key={t}><span class="passi-icona"><Icona n={i as any} m={28} /></span><p>{t}</p></li>)}</ol>
-      {iPhone && <p>Su iPhone le notifiche arrivano solo dall'app installata. Alla prima apertura dall'icona reinserisci codice del gruppo, nome e codice personale.</p>}
+      {iPhone && <p>Su iPhone le notifiche arrivano solo dall'app installata. Scegli il tuo nome dopo averla aperta dall'icona, non qui in Safari.</p>}
       {installabile.value && <div class="foglio-azioni"><button class="btn btn-primario" onClick={async () => { await installabile.value.prompt(); installabile.value = null; chiudi(); }}>Installa adesso</button></div>}
     </>
   );
@@ -56,7 +57,7 @@ export function Preparazione() {
 
 // ---- accesso
 export function Accesso() {
-  const [codice, setCodice] = useState(new URLSearchParams(location.hash.split('?')[1] ?? '').get('codice') ?? '');
+  const [codice, setCodice] = useState(invito());
   const [libere, setLibere] = useState<{ id: PersonaId; occupata: boolean }[]>();
   const [chi, setChi] = useState<{ id: PersonaId; occupata: boolean }>();
   const [mio, setMio] = useState('');
@@ -68,6 +69,8 @@ export function Accesso() {
     try { await f(); } catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
     setAttesa(false);
   };
+  const cerca = () => prova(async () => { const i = estraiInvito(codice); const l = await store.personeLibere(i); salvaInvito(i); setCodice(i); setLibere(l); });
+  useEffect(() => { if (codice) void cerca(); }, []);
   const entra = (p: PersonaId, personale?: string) => prova(async () => {
     const r = await store.entra({ codice: codice.trim(), persona: p, codicePersonale: personale });
     messaggio.value = null;
@@ -79,13 +82,13 @@ export function Accesso() {
       <Luci archi={5} accese={libere ? (chi ? 5 : 3) : 1} />
       <h1>{viaggio.titolo}</h1>
       {!libere ? (
-        <form class="modulo" onSubmit={(e) => { e.preventDefault(); void prova(async () => setLibere(await store.personeLibere(codice.trim()))); }}>
-          <p>Tre giorni, sei campanili, una focaccia. Per entrare serve il codice che gira nel gruppo.</p>
-          <Campo e="Codice del gruppo"><input required autocomplete="off" autocapitalize="characters" spellcheck={false} value={codice} onInput={(e) => setCodice(e.currentTarget.value)} /></Campo>
+        <form class="modulo" onSubmit={(e) => { e.preventDefault(); void cerca(); }}>
+          <p>Tre giorni, sei campanili, una focaccia. {codice && attesa ? 'Apro la porta.' : 'Per entrare apri il link che gira nel gruppo, oppure incollalo qui.'}</p>
+          <Campo e="Link ricevuto"><input required autocomplete="off" autocapitalize="off" spellcheck={false} value={codice} onInput={(e) => setCodice(e.currentTarget.value)} /></Campo>
           <button class="btn btn-primario btn-largo" disabled={attesa}>{attesa ? 'Un attimo' : 'Entra'}</button>
         </form>
       ) : !chi ? (
-        <><p>Chi sei?</p><ul class="chi-sei">{viaggio.persone.map((p) => { const l = libere.find((x) => x.id === p.id); return <li key={p.id}><button class="btn btn-largo" disabled={attesa} onClick={() => (l?.occupata ? setChi(l) : entra(p.id))}><Icona n={l?.occupata ? 'lucchetto' : 'persona'} />{p.nome}{l?.occupata && <small>già entrato, serve il codice personale</small>}</button></li>; })}</ul></>
+        <>{iPhone && !installata() && <div class="avviso" data-tono="attenzione"><Icona n="scarica" /><span>Su iPhone conviene metterla prima sulla schermata Home e scegliere il nome da lì. <button type="button" class="btn" onClick={() => apri('Prima installa l\'app', <GuidaInstalla />)}>Come si fa</button></span></div>}<p>Chi sei?</p><ul class="chi-sei">{viaggio.persone.map((p) => { const l = libere.find((x) => x.id === p.id); return <li key={p.id}><button class="btn btn-largo" disabled={attesa} onClick={() => (l?.occupata ? setChi(l) : entra(p.id))}><Icona n={l?.occupata ? 'lucchetto' : 'persona'} />{p.nome}{l?.occupata && <small>già entrato, serve il codice personale</small>}</button></li>; })}</ul></>
       ) : (
         <form class="modulo" onSubmit={(e) => { e.preventDefault(); void entra(chi.id, mio.trim()); }}>
           <p>{nomeDi(chi.id)} è già su un altro telefono. Per usare lo stesso nome anche qui scrivi il codice personale: sta in Altro, Impostazioni.</p>

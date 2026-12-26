@@ -15,6 +15,10 @@
 </head>
 <body>
 <div id="app"></div>
+<script>
+// L'app installata deve aprirsi con l'invito gia' dentro: su iPhone non condivide i dati con Safari
+try{var i=new URLSearchParams(location.search).get('i')||localStorage.getItem('puglia-invito'),m=document.querySelector('link[rel=manifest]');if(i&&m&&/^[A-Za-z0-9-]{6,40}$/.test(i)&&/\.vercel\.app$/.test(location.hostname))m.href='/api/manifest?i='+i}catch(e){}
+</script>
 <script type="module" src="/src/app/main.tsx"></script>
 </body>
 </html>
