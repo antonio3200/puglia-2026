@@ -5,6 +5,7 @@ const R = `${process.env.LOCALAPPDATA}/ms-playwright`, exe = fs.readdirSync(R).f
 const b = await chromium.launch({ executablePath: exe }), err = [], esiti = [];
 const ok = (nome, v, extra = '') => { esiti.push(v); console.log(`${v ? 'OK ' : 'NO '} ${nome} ${extra}`); };
 const CODICE = process.env.ONLINE ? fs.readFileSync('privato/online/codice-gruppo.txt', 'utf8').trim() : 'prova 2026', LENTO = process.env.ONLINE ? 2 : 1; // ONLINE=1: server vero, alla fine elimina i dati di prova
+if (process.env.ONLINE && process.env.GRUPPO_VUOTO !== 'si') { console.log('Alla fine cancella i dati del viaggio: solo con il gruppo vuoto (GRUPPO_VUOTO=si)'); process.exit(1); }
 if (!process.env.ONLINE) await fetch(`${SRV}/__reset`, { method: 'POST' });
 const telefono = async (nome) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome' }); await c.addInitScript(() => localStorage.setItem('puglia-apertura', '1')); const p = await c.newPage(); p.on('pageerror', (e) => err.push(`${nome}: ${e.message}`)); p.on('console', (m) => m.type() === 'error' && !/ERR_INTERNET|Failed to fetch|Failed to load resource/.test(m.text()) && err.push(`${nome}: ${m.text()}`)); p.setDefaultTimeout(9000); return { nome, c, p }; };
 const vai = async (t, h) => { await t.p.evaluate((x) => { location.hash = '#/' + x; }, h); await t.p.waitForTimeout(500); };

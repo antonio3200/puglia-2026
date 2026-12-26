@@ -172,8 +172,9 @@ describe('widget', () => {
   const chiedi = (codice: string, opz: { formato?: string; intestazione?: boolean; origine?: string } = {}) => fetch(
     `${s.url}/functions/v1/widget?${new URLSearchParams({ ...(opz.intestazione ? {} : { c: codice }), ...(opz.formato ? { formato: opz.formato } : {}) })}`,
     { headers: { ...(opz.intestazione ? { 'x-codice-widget': codice } : {}), ...(opz.origine ? { Origin: opz.origine } : {}) } });
-  async function prepara() {
+  async function prepara(scenario: 'cinque' | null = 'cinque') {
     const { token } = await c.membro('antonio');
+    if (scenario) await c.applica(token, 'impostazioni', 'impostazioni', { scenario });
     await c.applica(token, 'spesa', 'a', spesa({ titolo: 'TITOLO-SPESA' }));
     await c.applica(token, 'spesa', 'b', spesa({ centesimi: 2000, pagatoDa: 'valentina' }));
     await c.applica(token, 'spesa', 'c', spesa({ centesimi: 1000, pagatoDa: 'filippo' }));
@@ -202,6 +203,11 @@ describe('widget', () => {
     expect(JSON.stringify(r)).not.toMatch(/SEGRETO|TITOLO-SPESA/);
     // scenario da sei: cambia solo la media
     await c.applica(token, 'impostazioni', 'impostazioni', { scenario: 'sei' });
+    expect(await (await alle(codice, '2026-12-29T16:00:00Z')).json()).toMatchObject({ media: 1333, saldo: 3400 });
+  });
+
+  it('senza scelte si parte in 6', async () => {
+    const { codice } = await prepara(null);
     expect(await (await alle(codice, '2026-12-29T16:00:00Z')).json()).toMatchObject({ media: 1333, saldo: 3400 });
   });
 
