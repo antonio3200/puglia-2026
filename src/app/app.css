@@ -194,3 +194,4 @@ body.bloccato .brindisi{bottom:auto;top:calc(var(--sicuro-su,env(safe-area-inset
 .stato-rete{position:relative}
 .stato-rete::after{content:"";position:absolute;inset:-6px -8px}
 .foglio-maniglia{height:44px;margin-bottom:-14px}
+.prenotazioni h2,.prenotazioni h3{overflow-wrap:anywhere;min-width:0}

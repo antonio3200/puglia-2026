@@ -15,10 +15,13 @@ const DI_AUTO: CategoriaSpesa[] = ['carburante', 'pedaggi', 'parcheggi'];
 let ultimoSaldo = 0;
 /** Lo stesso debito ha sempre lo stesso id: segnato da due telefoni, o con un doppio tocco, vale una volta sola */
 async function salda(b: { da: PersonaId; a: PersonaId; centesimi: number }) {
-  if (Date.now() - ultimoSaldo < 1200) return;
+  if (Date.now() - ultimoSaldo < 700) return;
   ultimoSaldo = Date.now();
-  const uguali = rec('rimborso').filter(({ dati: d }) => d.da === b.da && d.a === b.a && d.centesimi === b.centesimi).length;
-  const id = `saldo-${b.da}-${b.a}-${b.centesimi}-${uguali}`;
+  const presenti = new Set(rec('rimborso').map((x) => x.id)); // il primo numero libero: mai quello di un rimborso ancora valido
+  let n = 0;
+  const nome = () => `saldo-${b.da}-${b.a}-${b.centesimi}-${n}`;
+  while (presenti.has(nome())) n++;
+  const id = nome();
   await store.ripristina('rimborso', id).catch(() => {}); // esiste già solo se era stato annullato
   await store.scrivi('rimborso', id, { ...b, data: oggi.value.data });
   dillo('Segnato come saldato', () => void store.elimina('rimborso', id));

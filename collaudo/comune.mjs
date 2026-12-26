@@ -9,7 +9,7 @@ export const SCATTI = 'C:/Users/anton/Progetti/puglia-2026/collaudo/screenshot';
 fs.mkdirSync(SCATTI, { recursive: true });
 
 // Coppie (app, server) private di questo collaudo
-export const A1 = { app: 'http://127.0.0.1:4181/', srv: 'http://127.0.0.1:55001' };
+export const A1 = { app: process.env.APP1 ?? 'http://127.0.0.1:4181/', srv: process.env.SRV1 ?? 'http://127.0.0.1:55001' };
 export const A2 = { app: 'http://127.0.0.1:4182/', srv: 'http://127.0.0.1:55002' };
 export const LOC = { app: 'http://127.0.0.1:4185/' };
 export const ORA = '2026-12-29T14:40';

@@ -41,7 +41,7 @@ try {
       ['saldato e annullato da uno, poi l\'altro (senza rete) salda', async (C, D) => { await D.c.setOffline(true); await vai(C, 'spese'); await bt(C, 'Giulio a Antonio').click(); await w(C, 500); await C.p.getByRole('button', { name: 'Annulla' }).click(); await w(C, 3000); await salda(D, 'Giulio a Antonio'); }],
       ['un telefono senza rete: salda, Annulla, salda', async (C, D) => { await C.c.setOffline(true); await vai(C, 'spese'); await bt(C, 'Giulio a Antonio').click(); await w(C, 500); await C.p.getByRole('button', { name: 'Annulla' }).click(); await w(C, 1600); await salda(C, 'Giulio a Antonio'); }],
       ['un telefono senza rete: salda, togli, salda', async (C) => { await C.c.setOffline(true); await salda(C, 'Giulio a Antonio'); await togliTutti(C); await salda(C, 'Giulio a Antonio'); }],
-    ]) {
+    ].slice(Number(process.argv[3] ?? 0))) {
       await reset(A1);
       const C = await nuovo('Antonio', 'C'), D = await nuovo('Giulio', 'D'); await cinque(C);
       await spesa(C, '50', 'Cena finta', { chi: 'Antonio' }); await w(C, 2500); await vai(D, 'spese', 2500);
@@ -63,6 +63,7 @@ try {
       await salda(A);
       const n = await quanti(A), g = await giulio(A); ok(`tolto il ${via === 'first' ? 'primo in elenco' : 'ultimo in elenco'}, "Saldato" torna a saldare`, n === 2 && /in pari/.test(g), `rimborsi ${n}; ${g}; stato "${await rifiuti(A)}"`);
       await A.p.screenshot({ path: `${SCATTI}/r2-saldo-ripetuto-${via}.png`, fullPage: true });
+      if (!/in pari/.test(g)) { await salda(A); info('secondo tentativo:', await quanti(A), await giulio(A)); await vai(A, 'spese'); await bt(A).click(); await w(A, 600); info('avviso a schermo:', (await A.p.locator('[role=status]').allInnerTexts()).join(' ').replace(/\s+/g, ' ')); await A.p.getByRole('button', { name: 'Annulla' }).click(); await w(A, 1800); info('dopo aver toccato Annulla su quell\'avviso:', await quanti(A), await giulio(A)); }
       await A.c.close();
     }
   }

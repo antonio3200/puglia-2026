@@ -33,7 +33,7 @@ export function Foglio() {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') return chiudi();
       if (e.key !== 'Tab' || !r.current) return;
-      const t = [...r.current.querySelectorAll<HTMLElement>('button,a[href],input,select,textarea,summary')].filter((x) => !x.hasAttribute('disabled') && x.offsetParent), a = document.activeElement;
+      const t = [...r.current.querySelectorAll<HTMLElement>('button,a[href],input,select,textarea,summary')].filter((x) => !x.hasAttribute('disabled') && x.checkVisibility()), a = document.activeElement;
       const [primo, ultimo] = [t[0], t.at(-1)];
       if (!primo || !ultimo) return;
       if (e.shiftKey ? a === primo || a === r.current : a === ultimo) { e.preventDefault(); (e.shiftKey ? ultimo : primo).focus(); }

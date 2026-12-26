@@ -1,7 +1,7 @@
 // Verifica 10: widget nell'app e funzione /functions/v1/widget, quattro stati, revoca, script Scriptable
 import { avviaServer } from '../supabase/dev-server.mjs';
 import { gestisci } from '../supabase/functions/widget/handler.ts';
-import { A2, SCATTI, lancia, telefono, spesa, vai, ok, info, chiudi } from './comune.mjs';
+import { A2, SCATTI, lancia, telefono, spesa, vai, ok, info, cinque, chiudi } from './comune.mjs';
 const s = await avviaServer({ porta: 55002, silenzioso: true });
 A2.app = 'http://127.0.0.1:4183/';
 const b = await lancia();
@@ -21,7 +21,7 @@ const scriptable = async (sc) => {
   return testi;
 };
 try {
-  await login(A, 'Antonio'); await login(G, 'Giulio');
+  await login(A, 'Antonio'); await cinque(A); await login(G, 'Giulio');
   info('nessuna spesa, prima del viaggio:', await riquadro(A));
   await A.p.screenshot({ path: `${SCATTI}/v10-oggi-vuoto.png` });
   const ca = await crea(A), cg = await crea(G);
