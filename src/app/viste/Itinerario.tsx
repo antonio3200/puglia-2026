@@ -79,7 +79,7 @@ export function Itinerario() {
         <ul class="punti">{giorno.serataInCasa.idee.map((x) => <li key={x}>{x}</li>)}</ul>
         <button class="btn btn-quieto" onClick={async () => { for (const t of giorno.serataInCasa.spesa) if (!rec('voceSpesa').some((r) => r.dati.testo === t)) await store.scrivi('voceSpesa', nuovoId(), { testo: t, preso: false }); dillo('Aggiunto alla lista della spesa'); }}><Icona n="piu" />Metti gli ingredienti in lista</button>
       </section>
-      <button class="btn btn-largo" onClick={() => scaricaFile(creaIcs(programma.value, viaggio.titolo), 'puglia-29-31-dicembre.ics', 'text/calendar')}><Icona n="calendario" />Tutto il viaggio nel calendario</button>
+      <button class="btn btn-largo" onClick={() => scaricaFile(creaIcs(programma.value, viaggio.titolo), 'vacanza-bari-2026.ics', 'text/calendar')}><Icona n="calendario" />Tutto il viaggio nel calendario</button>
     </>
   );
 }

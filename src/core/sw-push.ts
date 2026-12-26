@@ -8,7 +8,7 @@ export interface ApriAttivita { tipo: 'apri-attivita'; attivita: string | null }
 
 export function installaPush(sw: ServiceWorkerGlobalScope, opzioni: { icona?: string; distintivo?: string } = {}): void {
   sw.addEventListener('push', (evento) => {
-    let m: Messaggio = { titolo: 'Puglia in viaggio', testo: "Apri l'app per vedere le novità" };
+    let m: Messaggio = { titolo: 'Vacanza Bari 2026', testo: "Apri l'app per vedere le novità" };
     try { m = { ...m, ...(evento.data?.json() as Messaggio) }; } catch { /* messaggio vuoto o illeggibile: si mostra comunque, su iPhone è obbligatorio */ }
     evento.waitUntil(sw.registration.showNotification(m.titolo, {
       body: m.testo, lang: 'it', tag: m.etichetta, icon: opzioni.icona, badge: opzioni.distintivo, data: { attivita: m.attivita ?? null },

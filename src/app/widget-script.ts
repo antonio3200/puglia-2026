@@ -1,7 +1,7 @@
 import { SUPABASE_URL } from './config';
 
 /** Script per Scriptable (iPhone), con codice personale già inserito */
-export const scriptWidget = (codice: string) => `// Puglia in viaggio, widget personale
+export const scriptWidget = (codice: string) => `// Vacanza Bari 2026, widget personale
 const URL_DATI = ${JSON.stringify(`${SUPABASE_URL}/functions/v1/widget`)};
 const CODICE = ${JSON.stringify(codice)};
 const fm = FileManager.local(), file = fm.joinPath(fm.documentsDirectory(), "puglia-widget.json");

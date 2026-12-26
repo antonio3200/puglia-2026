@@ -20,8 +20,8 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4_000_000,
       },
       manifest: {
-        name: 'Puglia, 29-31 dicembre',
-        short_name: 'Puglia',
+        name: 'Vacanza Bari 2026',
+        short_name: 'Vacanza Bari',
         description: 'Il viaggio in Puglia, sempre in tasca',
         lang: 'it',
         id: base,

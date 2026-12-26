@@ -21,7 +21,7 @@ function dataOra(giorno: string, min: number): string {
 export function creaIcs(voci: Voce[], nome: string): string {
   const ora = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   const righe = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Puglia in viaggio//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vacanza Bari 2026//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${pulisci(nome)}`, 'X-WR-TIMEZONE:Europe/Rome',
     'BEGIN:VTIMEZONE', 'TZID:Europe/Rome',
     'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',

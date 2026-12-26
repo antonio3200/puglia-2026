@@ -22,7 +22,7 @@ it('mostra la notifica, anche quando il messaggio è vuoto o illeggibile', async
   await manda('push', { data: null });
   await manda('push', { data: { json: () => { throw new SyntaxError('no'); } } });
   expect(sw.registration.showNotification).toHaveBeenCalledTimes(3);
-  expect(sw.registration.showNotification).toHaveBeenLastCalledWith('Puglia in viaggio', expect.anything());
+  expect(sw.registration.showNotification).toHaveBeenLastCalledWith('Vacanza Bari 2026', expect.anything());
 });
 
 it('al tocco: porta avanti la finestra aperta, altrimenti ne apre una sull’attività', async () => {
