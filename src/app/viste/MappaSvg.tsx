@@ -35,10 +35,13 @@ export function MappaSvg({ tappe, giorno, citta, ora, etichetta }: { tappe: Voce
       <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={etichetta}>
         <rect width={L} height={A} class={citta ? 'mappa-terra' : 'mappa-mare'} />
         {!citta && TERRA.map((t, i) => <path key={i} class="mappa-terra" d={linea(t) + 'Z'} />)}
-        {citta ? <path class="mappa-strada mappa-piedi" d={linea(punti.map((p) => [p.lon, p.lat] as P))} /> : PERCORSI.filter((p) => p.giorno === giorno).map((p, i) => <path key={i} class="mappa-strada" d={linea(p.punti)} />)}
+        {citta ? <path class="mappa-strada mappa-piedi" d={linea(punti.map((p) => [p.lon, p.lat] as P))} /> : PERCORSI.filter((p) => p.giorno === giorno).map((p, i) => <path key={`${giorno}-${i}`} class="mappa-strada mappa-traccia" pathLength={1} style={{ animationDelay: `${i * .45}s` }} d={linea(p.punti)} />)}
         {!citta && gruppi.map((q) => {
           const nome = [...new Set(q.v.map((v) => (v.luogo!.tipo === 'casa' ? 'Casa' : v.luogo!.citta)))].filter((c, _i, t) => c !== 'Casa' || t.length === 1).join(', ');
           const w = Math.max(30, bollo(q.n).length * 9 + 14), sx = q.x > L * 0.6;
+          // se di fianco c'è già un altro numero, il nome va sotto o sopra
+          const k = gruppi.indexOf(q), copre = gruppi.some((o) => o !== q && Math.abs(o.y - q.y) < 26 && (sx ? q.x - o.x : o.x - q.x) > 0 && Math.abs(o.x - q.x) < w / 2 + 24 + nome.length * 8.5);
+          if (copre) return <text key={nome + q.n[0]} class="mappa-citta" x={q.x} y={q.y + (k % 2 ? -23 : 33)} text-anchor="middle">{nome}</text>;
           return <text key={nome + q.n[0]} class="mappa-citta" x={q.x + (sx ? -1 : 1) * (w / 2 + 6)} y={q.y + 5} text-anchor={sx ? 'end' : 'start'}>{nome}</text>;
         })}
         {gruppi.map((q) => {

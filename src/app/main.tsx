@@ -19,9 +19,10 @@ import { FoglioVoce } from './viste/Itinerario';
 import type { NomeIcona } from '../design/icone';
 import type { ComponentType } from 'preact';
 
-const VISTE: Record<string, ComponentType> = { oggi: Oggi, itinerario: Itinerario, spese: Spese, mappa: Mappa as ComponentType, altro: Altro, biglietti: Biglietti, prenotazioni: Prenotazioni, auto: Auto, casa: Casa, info: Info, storico: Storico, impostazioni: ImpostazioniVista, giochi: Giochi };
+const VISTE: Record<string, ComponentType> = { oggi: Oggi, itinerario: Itinerario, spese: Spese, mappa: Mappa as ComponentType, altro: Altro, biglietti: Biglietti, prenotazioni: Prenotazioni, auto: Auto, casa: Casa, info: Info, storico: Storico, impostazioni: ImpostazioniVista, giochi: Giochi, guida: ComeFunziona };
 const NAV: [Pagina, NomeIcona, string][] = [['oggi', 'oggi', 'Oggi'], ['itinerario', 'itinerario', 'Programma'], ['spese', 'spese', 'Spese'], ['mappa', 'mappa', 'Mappa'], ['altro', 'altro', 'Altro']];
 
+import { ComeFunziona } from './viste/Guida';
 
 function App() {
   useEffect(() => { document.documentElement.dataset.trasferta = String(trasferta.value); }, [trasferta.value]);
@@ -31,8 +32,8 @@ function App() {
   return (
     <>
       {p !== 'oggi' && <div class="rete-angolo"><StatoRete /></div>}
-      <main class={`pagina pagina-${p}`} onClick={(e) => { if ((e.target as HTMLElement).closest('.widget-luci')) toccoSegreto(); }}><V key={p} /></main>
-      <nav class="barra-nav" aria-label="Sezioni">{NAV.map(([k, i, t]) => <a key={k} href={`#/${k}`} aria-current={k === attiva ? 'page' : undefined}><Icona n={i} m={24} /><span>{t}</span></a>)}</nav>
+      <main key={p} class={`pagina pagina-${p}`} onClick={(e) => { if ((e.target as HTMLElement).closest('.widget-luci')) toccoSegreto(); }}><V /></main>
+      <nav class="barra-nav" aria-label="Sezioni" style={{ '--qui': NAV.findIndex(([k]) => k === attiva) }}><i class="nav-arco" aria-hidden="true" />{NAV.map(([k, i, t]) => <a key={k} href={`#/${k}`} aria-current={k === attiva ? 'page' : undefined}><Icona n={i} m={24} /><span>{t}</span></a>)}</nav>
       <Foglio /><Brindisi />
     </>
   );

@@ -13,6 +13,7 @@ import { elencoPrenotazioni } from '../prenotazioni';
 import { ModuloSpesa } from './Spese';
 import { Preparazione } from './Avvio';
 import { Galletto } from './Giochi';
+import { TreGiorni } from './Guida';
 
 const TAPPE_METEO = ['Trani', 'Bari', 'Polignano a Mare', 'Alberobello', 'Locorotondo', 'Barletta'];
 export const meteo = signal(leggiMeteo());
@@ -43,7 +44,7 @@ export function Widget() {
         </button>
       )}
       <button class="widget-soldi" onClick={() => vai('spese')} aria-label="Apri le spese">
-        <span class="widget-conti"><span><span class="dt">Hai pagato</span><Euro c={r.pagato} /></span><span><span class="dt">Media a testa</span><Euro c={r.media} /></span></span>
+        {r.totale > 0 && <span class="widget-conti"><span><span class="dt">Hai pagato</span><Euro c={r.pagato} /></span><span><span class="dt">Media a testa</span><Euro c={r.media} /></span></span>}
         <span class="widget-saldo">{!r.totale && !r.saldo ? 'Ancora nessuna spesa' : r.saldo === 0 ? <b>Sei in pari</b> : <>{r.saldo > 0 ? 'Devi ricevere ' : 'Devi dare '}<b class={r.saldo > 0 ? 'positivo' : 'negativo'}><Euro c={Math.abs(r.saldo)} /></b></>}</span>
         {!r.divisioneSemplice && r.totale > 0 && <small>Il saldo conta le divisioni su misura e i rimborsi.</small>}
       </button>
@@ -87,7 +88,7 @@ export function Oggi() {
   return (
     <>
             <Widget />
-      {fase === 'prima' && <Preparazione />}
+      {fase === 'prima' && <TreGiorni />}
       {fase === 'prima' && urgenti > 0 && <section class="sezione"><h2>Da prenotare subito</h2><ul class="lista">{daFare.slice(0, 3).map(({ id, d, voce }) => <li class="riga" key={id}><span class="riga-testo"><strong>{d.titolo}</strong><small>{voce ? `${giornoLungo(voce.giorno)}, ${mostraOra(voce.inizio)}` : ''}{d.chi ? `, ci pensa ${nomeDi(d.chi)}` : ''}</small></span><button class="btn" onClick={() => vai('prenotazioni')}>Vedi</button></li>)}</ul></section>}
       {fase === 'finito' ? (
         <section class="sezione"><h2>Il viaggio è finito</h2><p>Resta solo da pareggiare i conti.</p><button class="btn btn-primario" onClick={() => vai('spese')}>Vedi chi deve a chi</button></section>
@@ -99,7 +100,8 @@ export function Oggi() {
           <button class="btn btn-quieto" onClick={() => { giornoAttivo.value = data; vai('itinerario'); }}>Tutta la giornata</button>
         </section>
       )}
-      {fase === 'durante' && <Preparazione />}
+      {fase !== 'prima' && <TreGiorni />}
+      {fase !== 'finito' && <Preparazione />}
       <section class="sezione">
         <h2>Che tempo fa</h2>
         {citta.length ? <ul class="lista">{citta.map((c) => { const x = m!.dati[c]![data]!, d = descriviMeteo(x.codice); return <li class="riga" key={c}><Icona n={d.icona} m={30} /><span class="riga-testo"><strong>{c}</strong><small>{d.testo}, pioggia {x.pioggia}%, vento {x.vento} km/h</small></span><b class="cifre">{x.min}-{x.max}°</b></li>; })}</ul>

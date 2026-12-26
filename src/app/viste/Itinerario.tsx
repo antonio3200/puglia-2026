@@ -6,11 +6,42 @@ import { avviso, controllaOrario, fineMs, inizioMs, orariTesto, riordina, ritard
 import { durataCorta, durataTesto, giornoCorto, giornoLungo, minuti, mostraOra, numeroGiorno, oraDa } from '../tempo';
 import { creaIcs, scaricaFile } from '../calendario';
 import { miniatura } from '../../design/illustrazioni';
+import { guidaDi, Percorso, vistiDi } from './Guida';
 import { Campo, Esterno, Icona, Illustra, naviga, tel, useModulo, whatsapp } from '../pezzi';
 
 /** Dove porta una voce: il suo luogo, oppure la tappa che segue uno spostamento */
 export const arrivo = (v: Voce): Luogo | undefined => v.luogo ?? (v.tipo === 'spostamento' ? programma.value.slice(programma.value.findIndex((x) => x.id === v.id) + 1).find((x) => x.giorno === v.giorno && !x.saltata && x.luogo)?.luogo ?? (v.id.includes('rientro') || v.id.includes('casa') ? viaggio.luoghi.find((l) => l.tipo === 'casa') : undefined) : undefined);
 const fatti = (v: Voce) => fineMs(v) <= orologio.value;
+
+/** Le tappe sotto lo schermo entrano quando ci si arriva: la strada si percorre, le porte si aprono */
+function entrata(ol: HTMLElement | null) {
+  if (!ol || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const occhio = new IntersectionObserver((r) => { for (const x of r) if (x.isIntersecting) { x.target.classList.remove('attesa'); occhio.unobserve(x.target); } }, { rootMargin: '0px 0px -8% 0px' });
+  for (const li of ol.children) { li.classList.add('attesa'); occhio.observe(li); }
+  return () => { occhio.disconnect(); for (const li of ol.children) li.classList.remove('attesa'); };
+}
+
+/** La porticina della tappa cresce fino a diventare l'illustrazione grande della scheda */
+function apriTappa(da: HTMLElement, v: Voce) {
+  const porta = da.closest('.tappa')?.querySelector<HTMLElement>('.tappa-porta'), su = () => apri(v.titolo, <FoglioVoce id={v.id} />), r = document.documentElement;
+  if (!porta || !('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) return su();
+  porta.style.setProperty('view-transition-name', 'eroe');
+  r.dataset.vt = 'apri';
+  const t = (document as any).startViewTransition(async () => { porta.style.removeProperty('view-transition-name'); su(); await new Promise((ok) => setTimeout(ok)); });
+  void t.finished.finally(() => { delete r.dataset.vt; });
+}
+
+function Anteprima({ v }: { v: Voce }) {
+  const g = guidaDi(v), meta = arrivo(v), n = g ? vistiDi(v.id, g) : 0;
+  if (!g?.vedi.length && !meta) return null;
+  return (
+    <div class="tappa-azioni">
+      {g && g.vedi.length > 0 && <p class="tappa-vedi">{g.vedi.map((x) => x.nome).join(', ')}</p>}
+      {g && g.vedi.length > 0 && <button class="btn" onClick={(e) => apriTappa(e.currentTarget, v)}>{n ? `Visti ${n} su ${g.vedi.length}` : `${g.vedi.length} da vedere`}</button>}
+      {meta && <Esterno h={naviga(meta)} class="btn" aria-label={`Portami: ${v.titolo}`}><Icona n="naviga" m={20} />Portami</Esterno>}
+    </div>
+  );
+}
 
 export function Itinerario() {
   const g = giornoAttivo.value;
@@ -30,6 +61,9 @@ export function Itinerario() {
     });
     return () => s.destroy();
   }, [sposta, g]);
+  useEffect(() => entrata(lista.current), [g, sposta]);
+  const dito = useRef<{ x: number; y: number } | null>(null);
+  const passa = (verso: number) => { const d = giorni[giorni.indexOf(g) + verso]; if (d) { cambia(d); scrollTo({ top: 0 }); } };
   const cambia = (d: DataISO) => {
     const su = () => { giornoAttivo.value = d; };
     document.documentElement.dataset.verso = d > g ? 'avanti' : 'indietro';
@@ -40,16 +74,13 @@ export function Itinerario() {
       <div class="giorni" role="tablist" aria-label="Giorni">
         {giorni.map((d) => <button key={d} role="tab" aria-selected={d === g} onClick={() => d !== g && cambia(d)}><span>{giornoCorto(d)}</span><b>{numeroGiorno(d)}</b></button>)}
       </div>
-      <div class="vt-giorno">
+      <div class="vt-giorno" onTouchStart={(e) => { const t = e.touches[0]!; dito.current = sposta || e.touches.length > 1 ? null : { x: t.clientX, y: t.clientY }; }}
+        onTouchEnd={(e) => { const da = dito.current, t = e.changedTouches[0]!; dito.current = null; if (!da) return; const x = t.clientX - da.x, y = t.clientY - da.y; if (Math.abs(x) > 70 && Math.abs(x) > Math.abs(y) * 2) passa(x < 0 ? 1 : -1); }}>
       <header class="testata-giorno">
         <h1>{giorno.titolo}</h1>
         <p class="tenue">{giorno.sottotitolo}</p>
       </header>
-      <div class="azioni-giorno">
-        <button class="btn" aria-pressed={sposta} onClick={() => setSposta(!sposta)}><Icona n={sposta ? 'spunta' : 'trascina'} />{sposta ? 'Fatto' : 'Riordina'}</button>
-        <button class="btn" onClick={() => apri('Siamo in ritardo', <FoglioRitardo giorno={g} />)}><Icona n="ritardo" />Ritardo</button>
-        <button class="btn" onClick={() => apri('Aggiungi attività', <ModuloVoce giorno={g} />)}><Icona n="piu" />Aggiungi</button>
-      </div>
+      {sposta && <button class="btn btn-primario btn-largo" onClick={() => setSposta(false)}><Icona n="spunta" />Ho finito di riordinare</button>}
       <ol class="giornata" ref={lista} key={`${g}-${sposta ? voci.map((v) => v.id).join() : ''}`}>
         {voci.map((v) => {
           const a = avviso(v), corso = !v.saltata && inizioMs(v) <= orologio.value && orologio.value < fineMs(v), strada = v.tipo === 'spostamento';
@@ -58,8 +89,8 @@ export function Itinerario() {
             <li class={`tappa ${strada ? 'tappa-strada' : ''}`} key={v.id} data-id={v.id} data-stato={v.saltata ? 'saltata' : fatti(v) ? 'fatta' : undefined} aria-current={corso ? 'step' : undefined}>
               <time class="tappa-ora">{mostraOra(v.inizio)}{!strada && <small>{durataCorta(v.durata)}</small>}</time>
               <span class="tappa-luce" aria-hidden="true" />
-              <button class="tappa-corpo tappa-tocca" disabled={sposta} onClick={() => apri(v.titolo, <FoglioVoce id={v.id} />)}>
-                {strada ? <><Icona n="auto" m={20} /><span>{v.titolo}{v.base?.spostamento && !v.modificata ? `, ${v.base.spostamento.km} km` : ''}</span></> : <>
+              <button class="tappa-corpo tappa-tocca" disabled={sposta} onClick={(e) => apriTappa(e.currentTarget, v)}>
+                {strada ? <><span>{v.titolo}{v.base?.spostamento && !v.modificata ? `, ${v.base.spostamento.km} km` : ''}</span>{!sposta && <i class="strada" aria-hidden="true"><Icona n="auto" m={20} /></i>}</> : <>
                   <h3 class="tappa-titolo">{v.titolo}</h3>
                   {dettaglio && <p class="tappa-dove">{dettaglio}</p>}
                 </>}
@@ -67,12 +98,22 @@ export function Itinerario() {
                 {v.modificata && v.autore && !strada && <small class="tappa-autore">Cambiata da {nomeDi(v.autore)}</small>}
               </button>
               {sposta && !v.saltata ? <span class="tappa-frecce"><button class="btn-icona su" aria-label={`Sposta prima ${v.titolo}`} onClick={() => muovi(voci, v.id, -1)}><Icona n="indietro" m={20} /></button><button class="btn-icona giu" aria-label={`Sposta dopo ${v.titolo}`} onClick={() => muovi(voci, v.id, 1)}><Icona n="indietro" m={20} /></button><span class="btn-icona tappa-presa" aria-hidden="true"><Icona n="trascina" /></span></span>
-                : !strada && !sposta ? <button class="tappa-porta" tabIndex={-1} aria-hidden="true" onClick={() => apri(v.titolo, <FoglioVoce id={v.id} />)} dangerouslySetInnerHTML={{ __html: miniatura(v.illustrazione) }} /> : null}
+                : !strada && !sposta ? <button class="tappa-porta" tabIndex={-1} aria-hidden="true" onClick={(e) => apriTappa(e.currentTarget, v)} dangerouslySetInnerHTML={{ __html: miniatura(v.illustrazione) }} /> : null}
+              {!strada && !sposta && !v.saltata && <Anteprima v={v} />}
             </li>
           );
         })}
       </ol>
       </div>
+      <section class="sezione">
+        <h2>Cambia il programma</h2>
+        <p>Le modifiche arrivano a tutti e si possono annullare.</p>
+      <div class="azioni-giorno">
+        <button class="btn" aria-pressed={sposta} onClick={() => { setSposta(!sposta); if (!sposta) scrollTo({ top: 0, behavior: 'smooth' }); }}><Icona n={sposta ? 'spunta' : 'trascina'} />{sposta ? 'Fatto' : 'Riordina'}</button>
+        <button class="btn" onClick={() => apri('Siamo in ritardo', <FoglioRitardo giorno={g} />)}><Icona n="ritardo" />Ritardo</button>
+        <button class="btn" onClick={() => apri('Aggiungi attività', <ModuloVoce giorno={g} />)}><Icona n="piu" />Aggiungi</button>
+      </div>
+      </section>
       <section class="sezione">
         <h2>Se restate in casa</h2>
         <strong>{giorno.serataInCasa.titolo}</strong>
@@ -112,7 +153,7 @@ export function FoglioRitardo({ giorno }: { giorno: DataISO }) {
 
 const PREN: Record<Luogo['prenotazione'], string> = { obbligatoria: 'Prenotazione obbligatoria', consigliata: 'Meglio prenotare', 'non serve': 'Senza prenotazione', 'da confermare': 'Prenotazione da confermare' };
 
-export function SchedaLuogo({ l, giorno }: { l: Luogo; giorno: DataISO }) {
+export function SchedaLuogo({ l, giorno, senzaMeta }: { l: Luogo; giorno: DataISO; senzaMeta?: boolean }) {
   return (
     <div class="scheda-luogo">
       {l.descrizione && <p>{l.descrizione}</p>}
@@ -126,7 +167,7 @@ export function SchedaLuogo({ l, giorno }: { l: Luogo; giorno: DataISO }) {
       {l.attenzione && <p class="avviso" data-tono="attenzione"><Icona n="avviso" /><span>{l.attenzione}</span></p>}
       <p class="piccolo">{l.stato === 'verificato' ? 'Verificato' : 'Da confermare'}, controllo del {new Date(l.verificatoIl).toLocaleDateString('it-IT')}. {l.fonte.startsWith('http') && <Esterno h={l.fonte}>Fonte</Esterno>}</p>
       <div class="fila azioni">
-        <Esterno h={naviga(l)} class="btn btn-primario"><Icona n="naviga" />Portami lì</Esterno>
+        {!senzaMeta && <Esterno h={naviga(l)} class="btn btn-primario"><Icona n="naviga" />Portami lì</Esterno>}
         {l.telefono && <a class="btn" href={tel(l.telefono)}><Icona n="telefono" />Chiama</a>}
         {l.sito && <Esterno h={l.sito} class="btn"><Icona n="sito" />Sito</Esterno>}
       </div>
@@ -173,20 +214,20 @@ export function FoglioVoce({ id }: { id: string }) {
       <button class="btn btn-quieto" onClick={() => setVista('dettagli')}><Icona n="indietro" />Indietro</button>
     </>
   );
-  const s = v.base?.spostamento, meta = arrivo(v);
+  const s = v.base?.spostamento, meta = arrivo(v), g = guidaDi(v);
   return (
     <>
-      <Illustra id={v.illustrazione} />
+      <Illustra id={v.illustrazione} classe="scena scena-eroe" />
       <p class="quando"><Icona n="orologio" />{giornoLungo(v.giorno)}, {mostraOra(v.inizio)}-{mostraOra(v.fine)}</p>
       {v.saltata && <p class="avviso">Questa attività è saltata.</p>}
       {a && <p class="avviso" data-tono={a.livello === 'chiuso' ? 'errore' : 'attenzione'}><Icona n="avviso" /><span>{a.testo}</span></p>}
-      <p>{v.descrizione}</p>
+      {meta && <Esterno h={naviga(meta)} class="btn btn-primario btn-largo"><Icona n="naviga" />{meta.tipo === 'casa' ? 'Portami a casa' : 'Portami lì'}</Esterno>}
+      {(!g || v.descrizione !== v.base?.descrizione) && <p class="scheda-testo">{v.descrizione}</p>}
+      {g && <Percorso v={v} g={g} />}
       {v.nota && <p class="nota">{v.nota}</p>}
       {v.base?.consigli?.length ? <ul class="punti">{v.base.consigli.map((c) => <li key={c}>{c}</li>)}</ul> : null}
       {s && <p class="piccolo">{s.da} - {s.a}: {s.km} km, {durataTesto(s.minuti)}{s.pedaggio ? `, pedaggio circa ${s.pedaggio.toFixed(2).replace('.', ',')} € ad auto` : ''}{s.stato === 'da confermare' ? ' (stima)' : ''}.</p>}
-      {!v.luogo && meta && <Esterno h={naviga(meta)} class="btn btn-primario btn-largo"><Icona n="naviga" />Portami lì</Esterno>}
-      {v.luogo?.tipo === 'casa' && <Esterno h={naviga(v.luogo)} class="btn btn-primario btn-largo"><Icona n="naviga" />Portami a casa</Esterno>}
-      {v.luogo && v.luogo.tipo !== 'casa' && <><h3>{v.luogo.nome}</h3><SchedaLuogo l={v.luogo} giorno={v.giorno} /></>}
+      {v.luogo && v.luogo.tipo !== 'casa' && <><h3>{v.luogo.nome}</h3><SchedaLuogo l={v.luogo} giorno={v.giorno} senzaMeta /></>}
       <div class="fila azioni">
         {(v.alternative.length > 0 || pianiB.length > 0) && <button class="btn" onClick={() => setVista('cambia')}><Icona n="scambia" />Alternative e voti</button>}
         <button class="btn" onClick={() => setVista('modifica')}><Icona n="modifica" />Modifica</button>

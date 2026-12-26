@@ -26,7 +26,7 @@ export async function attivaPush() {
 
 export function GuidaInstalla() {
   const passi: [string, string][] = iPhone
-    ? [['condividi', 'Apri questa pagina in Safari e tocca Condividi, in basso.'], ['piu', 'Scorri e tocca "Aggiungi alla schermata Home".'], ['spunta', 'Tocca Aggiungi, poi apri l\'app dalla nuova icona.']]
+    ? [['condividi', 'Apri questa pagina in Safari e tocca Condividi. Se non lo vedi, è nel menu con i tre puntini.'], ['piu', 'Scorri e tocca "Aggiungi alla schermata Home".'], ['spunta', 'Tocca Aggiungi, poi apri l\'app dalla nuova icona.']]
     : [['sito', 'Apri questa pagina in Chrome e tocca il menu, in alto a destra.'], ['scarica', 'Tocca "Installa app" o "Aggiungi a schermata Home".'], ['spunta', 'Conferma, poi apri l\'app dalla nuova icona.']];
   return (
     <>

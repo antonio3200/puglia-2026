@@ -10,6 +10,7 @@ import { luminaria } from '../design/luminaria';
 import { icona } from '../design/icone';
 import { avviso, calcolaProgramma, orariTesto, type Voce } from './programma';
 import { durataTesto, giornoCorto, giornoLungo, mostraOra, numeroGiorno } from './tempo';
+import { GUIDE } from '../dati/guide';
 import { MappaSvg, tappeDi } from './viste/MappaSvg';
 
 const v = viaggioJson as unknown as Viaggio, voci = calcolaProgramma(v, []);
@@ -25,7 +26,7 @@ const Scheda = ({ l, g }: { l: Luogo; g: string }) => (
 function Tappa({ x }: { x: Voce }) {
   const strada = x.tipo === 'spostamento', a = avviso(x);
   return <li class={`tappa ${strada ? 'tappa-strada' : ''}`}><time class="tappa-ora">{mostraOra(x.inizio)}{!strada && <small>{durataTesto(x.durata)}</small>}</time><span class="tappa-luce" />
-    <div class="tappa-corpo">{strada ? <><H c="ico" h={icona('auto', 20)} /><span>{x.titolo}</span></> : <details><summary><h3 class="tappa-titolo">{x.titolo}</h3>{x.luogo && <p class="tappa-dove">{x.luogo.nome}</p>}</summary><p>{x.descrizione}</p>{a && <p class="nota">{a.testo}</p>}{x.luogo && x.luogo.tipo !== 'casa' && <Scheda l={x.luogo} g={x.giorno} />}{x.alternative.length > 0 && <><h3>In alternativa</h3>{x.alternative.filter((l) => l.tipo !== 'casa').map((l) => <Scheda key={l.id} l={l} g={x.giorno} />)}</>}</details>}</div>
+    <div class="tappa-corpo">{strada ? <><H c="ico" h={icona('auto', 20)} /><span>{x.titolo}</span></> : <details><summary><h3 class="tappa-titolo">{x.titolo}</h3>{x.luogo && <p class="tappa-dove">{x.luogo.nome}</p>}</summary><p>{x.descrizione}</p>{GUIDE[x.id] && <ol class="punti">{GUIDE[x.id]!.vedi.map((q) => <li key={q.id}><strong>{q.nome}.</strong> {q.testo}{q.storia ? ` ${q.storia}` : ''}{q.pratico ? ` ${q.pratico}` : ''}</li>)}</ol>}{a && <p class="nota">{a.testo}</p>}{x.luogo && x.luogo.tipo !== 'casa' && <Scheda l={x.luogo} g={x.giorno} />}{x.alternative.length > 0 && <><h3>In alternativa</h3>{x.alternative.filter((l) => l.tipo !== 'casa').map((l) => <Scheda key={l.id} l={l} g={x.giorno} />)}</>}</details>}</div>
     {!strada && <H c="tappa-porta" h={miniatura(x.illustrazione)} />}</li>;
 }
 function App() {

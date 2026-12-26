@@ -14,6 +14,7 @@ import type { NomeIcona } from '../../design/icone';
 export function Altro() {
   const docs = rec('documento').filter((d) => !d.dati.perSpesa).length, pren = elencoPrenotazioni().filter((p) => p.d.stato === 'da fare').length;
   const voci: [Pagina, NomeIcona, string, string][] = [
+    ['guida', 'telefono', 'Come funziona', 'L\'app in quattro passi, e il widget'],
     ['biglietti', 'biglietto', 'Biglietti e documenti', docs ? `${docs} ${docs === 1 ? 'salvato' : 'salvati'}` : 'Foto, screenshot e PDF, anche senza rete'],
     ['prenotazioni', 'prenotazione', 'Prenotazioni', pren ? `${pren} ancora da fare` : 'Tutto sistemato'],
     ['auto', 'auto', 'Auto e bagagli', numeroAuto.value === 2 ? '2 auto, 6 persone' : '1 auto, 5 persone'],
@@ -233,7 +234,7 @@ export function Storico() {
 export function ImpostazioniVista() {
   const sei = scenario.value === 'sei', prof = uno('profilo', io.value)?.dati;
   const [t, setT] = useState(prof?.telefono ?? '');
-  const [codW, setCodW] = useState('');
+  
   const [mio, setMio] = useState<string>();
   return (
     <>
@@ -247,12 +248,16 @@ export function ImpostazioniVista() {
         <p class="piccolo">Calendario: dall'itinerario scarichi il file con i promemoria. WhatsApp: ogni attività ha un messaggio già scritto, lo invii tu.</p></section>
       <section class="sezione"><h2>Aspetto</h2><Scelta nome="Tema" valore={tema.value} voci={[['auto', 'Automatico'], ['giorno', 'Giorno'], ['notte', 'Notte']]} cambia={cambiaTema} /></section>
       <section class="sezione"><h2>Il tuo numero</h2><form class="aggiungi" onSubmit={async (e) => { e.preventDefault(); await store.scrivi('profilo', io.value, { telefono: t.trim() || (null as never) }); dillo('Salvato'); }}><input type="tel" aria-label="Il tuo numero di telefono" placeholder="Per i messaggi WhatsApp" value={t} onInput={(e) => setT(e.currentTarget.value)} /><button class="btn">Salva</button></form><p class="piccolo">Lo vede solo il gruppo.</p></section>
-      {store.modalita === 'condivisa' && <section class="sezione"><h2>Widget sulla schermata Home</h2><p>Facoltativo, serve un'app gratuita di appoggio.</p><div class="fila azioni"><button class="btn" onClick={async () => { try { setCodW(await store.creaCodiceWidget()); } catch { dillo('Serve la rete'); } }}><Icona n="chiave" />Crea il mio codice</button><button class="btn" onClick={async () => { try { await store.revocaCodiceWidget(); setCodW(''); dillo('Codice revocato'); } catch { dillo('Serve la rete'); } }}>Revoca</button></div>{codW && <IstruzioniWidget c={codW} />}</section>}
+      {store.modalita === 'condivisa' && <section class="sezione"><h2>Widget sulla schermata Home</h2><PreparaWidget /></section>}
       <section class="sezione"><h2>App</h2><div class="fila azioni"><button class="btn" onClick={() => { void navigator.clipboard?.writeText(location.origin + import.meta.env.BASE_URL); dillo('Link copiato'); }}><Icona n="copia" />Copia il link per il gruppo</button><button class="btn" onClick={() => apri('Metti l\'app sul telefono', <GuidaInstalla />)}><Icona n="scarica" />Come si installa</button><button class="btn" onClick={() => apri('Esci', <Esci />)}>Esci</button><button class="btn" onClick={() => apri('Elimina tutti i dati', <EliminaTutto />)}><Icona n="cestino" />Elimina i dati del viaggio</button></div></section>
     </>
   );
 }
 import { formulaKwgt, scriptWidget } from '../widget-script';
+export function PreparaWidget() {
+  const [codW, setCodW] = useState('');
+  return <><p>Facoltativo, serve un'app gratuita di appoggio.</p><div class="fila azioni"><button class="btn" onClick={async () => { try { setCodW(await store.creaCodiceWidget()); } catch { dillo('Serve la rete'); } }}><Icona n="chiave" />Crea il mio codice</button><button class="btn" onClick={async () => { try { await store.revocaCodiceWidget(); setCodW(''); dillo('Codice revocato'); } catch { dillo('Serve la rete'); } }}>Revoca</button></div>{codW && <IstruzioniWidget c={codW} />}</>;
+}
 function IstruzioniWidget({ c }: { c: string }) {
   return <div class="istruzioni"><h3>iPhone, con Scriptable</h3><ol><li>Installa Scriptable dall'App Store.</li><li>Copia lo script qui sotto.</li><li>In Scriptable tocca + e incolla.</li><li>Tieni premuta la schermata Home, aggiungi il widget Scriptable.</li><li>Tieni premuto il widget, Modifica, e scegli lo script.</li></ol><button class="btn btn-primario" onClick={() => { void navigator.clipboard?.writeText(scriptWidget(c)); dillo('Script copiato'); }}><Icona n="copia" />Copia lo script</button><h3>Android, con KWGT</h3><ol><li>Installa KWGT, basta la versione gratuita.</li><li>Aggiungi alla schermata Home un widget KWGT vuoto e toccalo.</li><li>Crea da zero, tocca + e scegli Testo.</li><li>Nel campo Testo incolla la formula copiata qui sotto.</li><li>Salva con l'icona in alto.</li></ol><button class="btn" onClick={() => { void navigator.clipboard?.writeText(formulaKwgt(c)); dillo('Formula copiata'); }}><Icona n="copia" />Copia la formula</button><p class="piccolo">Il codice è già dentro script e formula e mostra solo i tuoi dati. Il telefono decide quando aggiornare: può essere in ritardo di vari minuti.</p></div>;
 }

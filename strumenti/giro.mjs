@@ -21,14 +21,18 @@ try {
   const ferma = (ms) => p.waitForTimeout(ms), scorri = async (y) => { await p.evaluate((q) => scrollTo({ top: q, behavior: 'smooth' }), y); await p.waitForTimeout(1100); };
   await vai(p, 'oggi', 6500); await scatta(p, 'oggi'); await scorri(500); await ferma(900);
   await vai(p, 'itinerario', 1800); await scorri(0); await scatta(p, 'programma'); await scorri(450);
-  await p.locator('.tappa-corpo', { hasText: /Panzerott/ }).first().evaluate((e) => e.click()); await ferma(1800); await scatta(p, 'tappa'); await p.keyboard.press('Escape'); await ferma(500);
-  await p.getByRole('button', { name: 'Ritardo' }).click(); await ferma(1500); await scatta(p, 'siamo-in-ritardo'); await p.locator('.foglio .btn-primario').click(); await ferma(1500);
+  await scorri(0); await p.locator('.giorni button').nth(1).click(); await ferma(1500); await scorri(330); await p.locator('.tappa', { hasText: 'Polignano a Mare' }).getByRole('button', { name: /da vedere/ }).click(); await ferma(1900); await scatta(p, 'tappa');
+  for (const q of [420, 900, 1500]) { await p.locator('.foglio-corpo').evaluate((e, y) => e.scrollTo({ top: y, behavior: 'smooth' }), q); await ferma(1100); } await scatta(p, 'cosa-vedere');
+  await p.locator('.foglio-corpo').evaluate((e) => e.scrollTo({ top: 380, behavior: 'smooth' })); await ferma(800); for (const x of (await p.getByRole('button', { name: 'Visto', exact: true }).all()).slice(0, 2)) { await x.evaluate((e) => e.click()); await ferma(700); }
+  await p.keyboard.press('Escape'); await ferma(500);
+  await p.getByRole('button', { name: 'Ritardo', exact: true }).evaluate((e) => e.click()); await ferma(1500); await scatta(p, 'siamo-in-ritardo'); await p.locator('.foglio .btn-primario').click(); await ferma(1500);
   await spesa(p, '96,00', 'Pranzo a Trani', 700); await ferma(1200); await scorri(0); await scatta(p, 'spese'); await scorri(420); await ferma(1200); await scatta(p, 'chi-deve-a-chi');
   await vai(p, 'mappa', 2200); await scorri(0); await scatta(p, 'mappa');
   await vai(p, 'biglietti', 1800); await scatta(p, 'biglietti');
   await vai(p, 'prenotazioni', 1800); await scatta(p, 'prenotazioni');
   await vai(p, 'auto', 1800); await scatta(p, 'auto');
-  await vai(p, 'altro', 1800); await scatta(p, 'altro'); await vai(p, 'oggi', 1500);
+  await vai(p, 'altro', 1800); await scatta(p, 'altro');
+  await vai(p, 'guida', 1500); await scatta(p, 'come-funziona'); for (let i = 0; i < 3; i++) { await p.getByRole('button', { name: 'Avanti', exact: true }).click(); await ferma(1600); } await p.getByRole('heading', { name: 'Il widget' }).evaluate((e) => e.scrollIntoView({ behavior: 'smooth' })); await ferma(1500); await scatta(p, 'widget'); await vai(p, 'oggi', 1500);
   const v = p.video(); await c.close(); await v.saveAs(path.join(dir, 'giro.webm')); console.log('durata', Math.round((Date.now() - t0) / 1000), 's, schermate', n);
 } catch (e) { console.log('ERRORE', e.message.slice(0, 400)); }
 await b.close();

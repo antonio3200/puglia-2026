@@ -62,7 +62,7 @@ export const avanzamentoGiorno = (g: DataISO) => {
 };
 
 // ---- navigazione
-export type Pagina = 'oggi' | 'itinerario' | 'spese' | 'mappa' | 'altro' | 'biglietti' | 'prenotazioni' | 'auto' | 'casa' | 'info' | 'storico' | 'impostazioni' | 'widget' | 'giochi';
+export type Pagina = 'oggi' | 'itinerario' | 'spese' | 'mappa' | 'altro' | 'biglietti' | 'prenotazioni' | 'auto' | 'casa' | 'info' | 'storico' | 'impostazioni' | 'giochi' | 'guida';
 const leggi = () => (location.hash.replace(/^#\//, '').split('?')[0] || 'oggi') as Pagina;
 export const pagina = signal<Pagina>(leggi());
 addEventListener('hashchange', () => { pagina.value = leggi(); foglio.value = null; scrollTo(0, 0); });
