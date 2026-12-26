@@ -1,0 +1,4 @@
+/* Sansita ExtraBold e Atkinson Hyperlegible Next, licenza SIL OFL 1.1 (testi in questa cartella).
+   Atkinson: versione modificata, lo zero e' senza barra per leggere meglio prezzi e orari. */
+@font-face{font-family:"Sansita";font-weight:800;font-style:normal;font-display:swap;src:url("./sansita-800.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Next";font-weight:200 800;font-style:normal;font-display:swap;src:url("./atkinson-next.woff2") format("woff2")}

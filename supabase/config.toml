@@ -1,0 +1,14 @@
+# Usato dalla CLI di Supabase. Nessun segreto qui dentro.
+project_id = "puglia-in-viaggio"
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = true
+
+# Le tre funzioni controllano da sole chi chiama: codice del widget o segreto condiviso con il Vault.
+[functions.widget]
+verify_jwt = false
+[functions.invia-notifiche]
+verify_jwt = false
+[functions.pulisci-file]
+verify_jwt = false

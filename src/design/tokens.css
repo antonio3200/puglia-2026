@@ -1,0 +1,58 @@
+/* Notte: blu Adriatico e lampadine accese. Giorno: calce, pietra, telaio bianco contro il cielo. */
+:root{
+  --font-titoli:"Sansita","Atkinson Next",system-ui,sans-serif;
+  --font-testo:"Atkinson Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-numeri:"Atkinson Next",system-ui,sans-serif;
+  --raggio:14px; --raggio-piccolo:9px; --arco:999px 999px 6px 6px;
+  --tocco:48px; --bordo-pagina:18px;
+  --nav:68px;
+  --sicuro-su:env(safe-area-inset-top,0px); --sicuro-giu:env(safe-area-inset-bottom,0px);
+  --esce:cubic-bezier(.2,.8,.2,1); --molla:cubic-bezier(.3,1.45,.5,1);
+}
+:root,:root[data-tema="notte"],[data-tema="notte"]{
+  color-scheme:dark;
+  --sfondo:#0A1B3D; --superficie:#132A57; --superficie-2:#1E3A70;
+  --testo:#F3F6FA; --testo-2:#B4C5DF; --linea:#34528A;
+  --accento:#FFCB52; --accento-testo:#17223F;
+  --pomodoro:#FF8772; --olio:#B4CB62; --mare:#6CC4EA; --luce:#FFD261;
+  --positivo:#B4CB62; --negativo:#FF9380;
+  --legno:#6F8CBC; --spenta:#0A1B3D; --alone:rgba(255,210,97,.26);
+  --ombra:0 14px 34px rgba(2,8,26,.55);
+  --pagina-testo:#F3F6FA; --cielo:#0F2C66; --cielo-2:#26488E; --cielo-testo:#F3F6FA; --cielo-testo-2:#BFD0EA; --cielo-linea:#3D5F9E; --cielo-legno:#7B98C9;
+  --lampada1:#FFD261; --lampada2:#FF8A73; --lampada3:#8FE0F5; --lampada4:#C5E06A;
+  --velo:rgba(3,9,28,.68);
+  --notte:1; --giorno:0;
+  /* inchiostri delle illustrazioni */
+  --i-cielo:#122F6B; --i-cielo2:#1E4A8C; --i-cielo3:#2F67A6;
+  --i-mare:#0D3A6C; --i-mare2:#1A5C93; --i-mare3:#5FA9CF;
+  --i-pietra:#F2DDB0; --i-pietra2:#C9A574; --i-pietra3:#7D6A78;
+  --i-calce:#E4ECF6; --i-calce2:#A6BBDA; --i-calce3:#5F7DB0;
+  --i-tetto:#8E9BB8; --i-tetto2:#5C6A8F; --i-tetto3:#3B4870;
+  --i-verde:#7C9A55; --i-verde2:#3F6350; --i-terra:#2A3F68; --i-terra2:#1B2D54;
+  --i-buio:#101B3B; --i-lume:#FFD261; --i-segno:#14204A;
+  --i-rosso:#EE5B45; --i-rosso2:#B5383A; --i-oro:#F0B95A; --i-oro2:#C67F35; --i-oro3:#8A4F2B;
+  --i-latte:#FFF6E3; --i-legno:#A8754A; --i-legno2:#6E4838;
+}
+:root[data-tema="giorno"],[data-tema="giorno"]{
+  color-scheme:light;
+  --sfondo:#E8EEF3; --superficie:#FFFFFF; --superficie-2:#D5E0EA;
+  --testo:#0E2145; --testo-2:#40557A; --linea:#A9BACC;
+  --accento:#0B4C96; --accento-testo:#FFFFFF;
+  --pomodoro:#B22E1E; --olio:#4B6714; --mare:#0B6496; --luce:#F2A900;
+  --positivo:#416010; --negativo:#B02A1B;
+  --legno:#6C829E; --spenta:#FFFFFF; --alone:rgba(242,169,0,.24);
+  --ombra:0 12px 28px rgba(14,33,69,.20);
+  --pagina-testo:#0E2145; --cielo:#0B4C96; --cielo-2:#2766AE; --cielo-testo:#FFFFFF; --cielo-testo-2:#D3E4F6; --cielo-linea:#5E90C8; --cielo-legno:#DCEBFA;
+  --lampada1:#F2A900; --lampada2:#D8432F; --lampada3:#1589C4; --lampada4:#6E9420;
+  --velo:rgba(14,33,69,.55);
+  --notte:0; --giorno:1;
+  --i-cielo:#6DB7E3; --i-cielo2:#9CD0EC; --i-cielo3:#CBE7F3;
+  --i-mare:#0F6FAE; --i-mare2:#2F97CB; --i-mare3:#C4E9F4;
+  --i-pietra:#FBF0D8; --i-pietra2:#E0C795; --i-pietra3:#A98F72;
+  --i-calce:#FFFFFF; --i-calce2:#D3E0EC; --i-calce3:#93AECB;
+  --i-tetto:#B3B7BD; --i-tetto2:#868D99; --i-tetto3:#5D6675;
+  --i-verde:#8AA548; --i-verde2:#4F7036; --i-terra:#D9C08C; --i-terra2:#B4955F;
+  --i-buio:#33425F; --i-lume:#4C6488; --i-segno:#2B3A5C;
+  --i-rosso:#DE4632; --i-rosso2:#A82B25; --i-oro:#F3BE5E; --i-oro2:#CF8636; --i-oro3:#8F522A;
+  --i-latte:#FFFAEE; --i-legno:#B98150; --i-legno2:#7C5036;
+}

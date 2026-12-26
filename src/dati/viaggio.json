@@ -1,0 +1,2828 @@
+{
+  "id": "puglia-2026",
+  "titolo": "Puglia sotto le luci",
+  "fuso": "Europe/Rome",
+  "persone": [
+    {
+      "id": "antonio",
+      "nome": "Antonio"
+    },
+    {
+      "id": "valentina",
+      "nome": "Valentina"
+    },
+    {
+      "id": "filippo",
+      "nome": "Filippo"
+    },
+    {
+      "id": "giulio",
+      "nome": "Giulio"
+    },
+    {
+      "id": "raffaella",
+      "nome": "Raffaella"
+    },
+    {
+      "id": "fabiana",
+      "nome": "Fabiana",
+      "inForse": true
+    }
+  ],
+  "giorni": [
+    {
+      "data": "2026-12-29",
+      "titolo": "Da Pescara a Bari",
+      "sottotitolo": "Barletta, Trani e il panzerotto",
+      "illustrazione": "trani",
+      "alba": "07:17",
+      "tramonto": "16:31",
+      "serataInCasa": {
+        "titolo": "Aperitivo barese in casa",
+        "idee": [
+          "Taralli, olive, burrata e focaccia del mattino",
+          "Gioco del tabù a squadre",
+          "Brindisi di arrivo"
+        ],
+        "spesa": [
+          "taralli",
+          "olive",
+          "burrata",
+          "stracciatella",
+          "vino Primitivo",
+          "birra"
+        ]
+      }
+    },
+    {
+      "data": "2026-12-30",
+      "titolo": "Borghi e luci",
+      "sottotitolo": "Polignano, Alberobello, Locorotondo",
+      "illustrazione": "alberobello",
+      "alba": "07:17",
+      "tramonto": "16:32",
+      "serataInCasa": {
+        "titolo": "Serata trulli sul divano",
+        "idee": [
+          "Tombola di Natale",
+          "Carte pugliesi: scopa e briscola",
+          "Racconto delle foto più belle"
+        ],
+        "spesa": [
+          "friselle",
+          "pomodorini",
+          "olio",
+          "cartellate",
+          "panettone",
+          "spumante"
+        ]
+      }
+    },
+    {
+      "data": "2026-12-31",
+      "titolo": "Bari Vecchia e ritorno",
+      "sottotitolo": "San Nicola, orecchiette, focaccia",
+      "illustrazione": "bari-vecchia",
+      "alba": "07:17",
+      "tramonto": "16:33",
+      "serataInCasa": {
+        "titolo": "Ultimo brindisi prima di Capodanno",
+        "idee": [
+          "Conti del viaggio e saluti",
+          "Spesa da portare a casa"
+        ],
+        "spesa": [
+          "taralli da portare a casa",
+          "vino",
+          "cime di rapa",
+          "orecchiette"
+        ]
+      }
+    }
+  ],
+  "luoghi": [
+    {
+      "id": "casa",
+      "nome": "Casa a San Giorgio",
+      "tipo": "casa",
+      "citta": "Bari",
+      "lat": 41.0965,
+      "lon": 16.9564,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Casa+a+San+Giorgio%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.openstreetmap.org/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "descrizione": "Posizione approssimativa.",
+      "attenzione": "Indirizzo, orari di check-in e check-out da confermare."
+    },
+    {
+      "id": "fiore",
+      "nome": "Panificio Fiore",
+      "tipo": "panificio",
+      "citta": "Bari",
+      "lat": 41.1297,
+      "lon": 16.87095,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Panificio+Fiore%2C+Strada+Palazzo+di+Citt%C3%A0+38%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "09:00",
+              "14:00"
+            ],
+            [
+              "17:30",
+              "20:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "09:00",
+              "14:00"
+            ],
+            [
+              "17:30",
+              "20:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "09:00",
+              "14:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.google.com/maps/search/?api=1&query=Panificio+Fiore+Bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Strada Palazzo di Città 38",
+      "piatti": [
+        "focaccia barese"
+      ],
+      "prezzo": "3-6 € a persona",
+      "prezzoStima": 5,
+      "descrizione": "La focaccia a Bari Vecchia.",
+      "attenzione": "Il 31 possibile fila."
+    },
+    {
+      "id": "cosimo-mauro",
+      "nome": "Pizzeria Di Cosimo Mauro (Poggiofranco)",
+      "tipo": "pizzeria",
+      "citta": "Bari",
+      "lat": 41.10593,
+      "lon": 16.86701,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Di+Cosimo+Mauro+%28Poggiofranco%29%2C+Via+Giovanni+Modugno+1%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "18:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "18:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.telebari.it/attualita/194702-la-pizzeria-di-cosimo-di-poggiofranco-riapre-a-febbraio-rinnovata-faremo-i-panzerotti-giganti.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Giovanni Modugno 1",
+      "telefono": "080 321 3236",
+      "piatti": [
+        "panzerotto gigante fritto"
+      ],
+      "prezzo": "8-15 € a persona",
+      "prezzoStima": 12,
+      "descrizione": "Il locale storico dei panzerotti giganti. Dal 2025 è gestito dalla famiglia di Largo Albicocca.",
+      "attenzione": "Alcune guide riportano altri numeri (080 504 1513, 080 521 8740). Orari del 31 non verificati. Recensioni recenti discordanti sul servizio."
+    },
+    {
+      "id": "cosimo-albicocca",
+      "nome": "Pizzeria Di Cosimo (Largo Albicocca)",
+      "tipo": "pizzeria",
+      "citta": "Bari",
+      "lat": 41.12736,
+      "lon": 16.86792,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Pizzeria+Di+Cosimo+%28Largo+Albicocca%29%2C+Largo+Albicocca+19%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "18:00",
+              "23:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "18:00",
+              "25:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "11:30",
+              "17:30"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://discoverbari.it/dove-mangiare-panzerotti-bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Largo Albicocca 19",
+      "telefono": "328 203 9609",
+      "piatti": [
+        "panzerotto fritto, anche XL"
+      ],
+      "prezzo": "8-15 € a persona",
+      "prezzoStima": 10,
+      "descrizione": "La sede di Bari Vecchia, stessa famiglia."
+    },
+    {
+      "id": "barletta-castello",
+      "nome": "Castello Svevo di Barletta",
+      "tipo": "monumento",
+      "citta": "Barletta",
+      "lat": 41.32103,
+      "lon": 16.28681,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Castello+Svevo+di+Barletta%2C+Piazza+Castello%2C+Barletta",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://barlettamusei.it/orari_polo.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Piazza Castello",
+      "prezzo": "6 €, ridotto 3 €",
+      "prezzoStima": 6,
+      "descrizione": "Castello, museo civico e sotterranei. Chiuso il lunedì.",
+      "attenzione": "Biglietteria chiusa 45 minuti prima."
+    },
+    {
+      "id": "barletta-cattedrale",
+      "nome": "Cattedrale di Santa Maria Maggiore",
+      "tipo": "monumento",
+      "citta": "Barletta",
+      "lat": 41.32053,
+      "lon": 16.28623,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Cattedrale+di+Santa+Maria+Maggiore%2C+Via+Duomo%2C+Barletta",
+      "orari": {},
+      "prenotazione": "non serve",
+      "fonte": "https://www.google.com/maps/search/?api=1&query=Cattedrale+di+Barletta",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Via Duomo",
+      "descrizione": "A due passi dal castello."
+    },
+    {
+      "id": "colosso",
+      "nome": "Colosso di Barletta",
+      "tipo": "monumento",
+      "citta": "Barletta",
+      "lat": 41.31929,
+      "lon": 16.2822,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Colosso+di+Barletta%2C+Corso+Vittorio+Emanuele%2C+Barletta",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.google.com/maps/search/?api=1&query=Colosso+di+Barletta",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Corso Vittorio Emanuele",
+      "descrizione": "La statua bronzea, sempre visibile."
+    },
+    {
+      "id": "trani-porto",
+      "nome": "Porto di Trani",
+      "tipo": "borgo",
+      "citta": "Trani",
+      "lat": 41.28139,
+      "lon": 16.42132,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Porto+di+Trani%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.openstreetmap.org/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "descrizione": "Passeggiata sul porto e centro storico."
+    },
+    {
+      "id": "trani-cattedrale",
+      "nome": "Cattedrale di Trani",
+      "tipo": "monumento",
+      "citta": "Trani",
+      "lat": 41.28221,
+      "lon": 16.41848,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Cattedrale+di+Trani%2C+Piazza+Duomo+1%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "09:00",
+              "12:30"
+            ],
+            [
+              "15:30",
+              "18:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "09:00",
+              "12:30"
+            ],
+            [
+              "15:30",
+              "18:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "09:00",
+              "12:30"
+            ],
+            [
+              "15:30",
+              "18:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.cattedraletrani.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Piazza Duomo 1",
+      "telefono": "0883 500293",
+      "attenzione": "Il sito della cattedrale indica l'orario invernale 15:30-18:00 (non fino alle 19)."
+    },
+    {
+      "id": "caccianferno",
+      "nome": "Osteria Caccianferno",
+      "tipo": "ristorante",
+      "citta": "Trani",
+      "lat": 41.28164,
+      "lon": 16.41861,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Osteria+Caccianferno%2C+Via+San+Nicola+9%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:00",
+              "14:30"
+            ],
+            [
+              "19:30",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "http://osteriacaccianferno.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via San Nicola 9",
+      "telefono": "0883 585978",
+      "piatti": [
+        "cucina pugliese",
+        "carne"
+      ],
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30
+    },
+    {
+      "id": "frangipane",
+      "nome": "Osteria Frangipane",
+      "tipo": "ristorante",
+      "citta": "Trani",
+      "lat": 41.28057,
+      "lon": 16.41862,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Osteria+Frangipane%2C+Via+Arcangelo+Prologo+23%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "13:00",
+              "14:30"
+            ],
+            [
+              "20:00",
+              "22:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://guide.michelin.com/en/puglia/trani/restaurant/osteria-frangipane",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Arcangelo Prologo 23",
+      "telefono": "349 697 2155",
+      "piatti": [
+        "baccalà mantecato",
+        "cucina di mare"
+      ],
+      "prezzo": "35-45 € a persona",
+      "prezzoStima": 40,
+      "attenzione": "Guida Michelin e Google riportano orari e indirizzi diversi (anche Via Maraldo 5)."
+    },
+    {
+      "id": "casalinga",
+      "nome": "Trattoria La Casalinga",
+      "tipo": "ristorante",
+      "citta": "Trani",
+      "lat": 41.27726,
+      "lon": 16.41819,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Trattoria+La+Casalinga%2C+Via+Mario+Pagano+172%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.tripadvisor.com/Restaurant_Review-g608901-d15234331-Reviews-Trattoria_La_Casalinga-Trani_Province_of_Barletta_Andria_Trani_Puglia.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Via Mario Pagano 172",
+      "telefono": "392 415 8538",
+      "prezzo": "20-30 € a persona",
+      "prezzoStima": 25
+    },
+    {
+      "id": "queenpuglia",
+      "nome": "Queenpuglia",
+      "tipo": "ristorante",
+      "citta": "Trani",
+      "lat": 41.27749,
+      "lon": 16.42248,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Queenpuglia%2C+Via+San+Giorgio+5%2C+Trani",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:00",
+              "15:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.queenpuglia.com/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Via San Giorgio 5",
+      "telefono": "353 322 3425",
+      "prezzo": "10-20 € a persona",
+      "prezzoStima": 15,
+      "piatti": [
+        "street food pugliese"
+      ],
+      "attenzione": "Contraddizione: Google lo dà chiuso tutti i giorni, Tripadvisor aperto. Chiamare prima."
+    },
+    {
+      "id": "albero-ferrarese",
+      "nome": "Albero di Natale in piazza del Ferrarese",
+      "tipo": "evento",
+      "citta": "Bari",
+      "lat": 41.12693,
+      "lon": 16.87175,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Albero+di+Natale+in+piazza+del+Ferrarese%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.comune.bari.it/-/in-piazza-del-ferrarese-torna-il-grande-albero-di-natale-con-50mila-luci-colorate-sabato-5-dicembre-l-accensione",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "descrizione": "Il grande albero con oltre 50 mila luci."
+    },
+    {
+      "id": "casette-muraglia",
+      "nome": "Mercatino sulla Muraglia",
+      "tipo": "evento",
+      "citta": "Bari",
+      "lat": 41.1283,
+      "lon": 16.8722,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Mercatino+sulla+Muraglia%2C+Via+Venezia%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "10:00",
+              "22:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "10:00",
+              "22:30"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.comune.bari.it/-/natale-a-bari-2026-il-vero-dono-sei-tu-presentato-il-cartellone-con-oltre-200-eventi-per-il-lungo-mese-di-festa.-domani-il-via-con-l-accensione-dell-albero-in-piazza-del-ferrarese",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Venezia",
+      "descrizione": "22 casette di artigianato e prodotti tipici."
+    },
+    {
+      "id": "villaggio-gusto",
+      "nome": "Villaggio del Gusto in piazza Umberto",
+      "tipo": "evento",
+      "citta": "Bari",
+      "lat": 41.12063,
+      "lon": 16.8699,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Villaggio+del+Gusto+in+piazza+Umberto%2C+Piazza+Umberto+I%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://quotidianodipuglia.it/schede/bari_natale_mercatini_casetta_babbo_natale_mostra_presepi-il_villaggio-2-9926515.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza Umberto I",
+      "descrizione": "Casette, street food e giostre."
+    },
+    {
+      "id": "uascezze",
+      "nome": "La Uascezze",
+      "tipo": "ristorante",
+      "citta": "Bari",
+      "lat": 41.12877,
+      "lon": 16.87184,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=La+Uascezze%2C+Corte+Sant%27Agostino+2%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "19:45",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "19:45",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "19:45",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://uascezze.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Corte Sant'Agostino 2",
+      "telefono": "320 628 4295",
+      "prezzo": "20-30 € a persona",
+      "prezzoStima": 25,
+      "piatti": [
+        "cucina casalinga pugliese"
+      ]
+    },
+    {
+      "id": "cecchina",
+      "nome": "La Cecchina Bari Vecchia",
+      "tipo": "ristorante",
+      "citta": "Bari",
+      "lat": 41.12809,
+      "lon": 16.87133,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=La+Cecchina+Bari+Vecchia%2C+Piazza+Mercantile+31%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "18:30",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "18:30",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://ristorantebarivecchialacecchina.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza Mercantile 31",
+      "telefono": "080 521 4147",
+      "prezzo": "30-40 € a persona",
+      "prezzoStima": 35,
+      "piatti": [
+        "antipasti di mare"
+      ]
+    },
+    {
+      "id": "locanda-federico",
+      "nome": "La Locanda di Federico",
+      "tipo": "ristorante",
+      "citta": "Bari",
+      "lat": 41.12838,
+      "lon": 16.87231,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=La+Locanda+di+Federico%2C+Piazza+Mercantile+63%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:30"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:30"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "http://lalocandadifederico.com/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza Mercantile 63",
+      "telefono": "080 522 7705",
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30,
+      "piatti": [
+        "cucina tipica di mare e di terra"
+      ]
+    },
+    {
+      "id": "frizzcafe",
+      "nome": "Frizzcafé Torre a Mare",
+      "tipo": "colazione",
+      "citta": "Torre a Mare",
+      "lat": 41.08808,
+      "lon": 17.00118,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Frizzcaf%C3%A9+Torre+a+Mare%2C+Piazza+della+Torre+62%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "15:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "08:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "08:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://frizzcafe.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Piazza della Torre 62",
+      "telefono": "080 645 6901",
+      "prezzo": "4-7 € a persona",
+      "prezzoStima": 5,
+      "piatti": [
+        "cornetti",
+        "pasticciotto"
+      ]
+    },
+    {
+      "id": "mistral",
+      "nome": "Mistral Cafè",
+      "tipo": "colazione",
+      "citta": "Torre a Mare",
+      "lat": 41.08735,
+      "lon": 16.99978,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Mistral+Caf%C3%A8%2C+Piazza+Vittorio+Veneto+13%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-30": {
+          "fasce": [
+            [
+              "05:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "05:00",
+              "24:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://wanderlog.com/place/details/3267848/mistral-caf%C3%A8",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza Vittorio Veneto 13",
+      "telefono": "080 975 1634",
+      "prezzo": "4-6 € a persona",
+      "prezzoStima": 5,
+      "piatti": [
+        "cornetti farciti"
+      ]
+    },
+    {
+      "id": "miramare",
+      "nome": "Bar Miramare",
+      "tipo": "colazione",
+      "citta": "Torre a Mare",
+      "lat": 41.0886,
+      "lon": 17.0016,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Bar+Miramare%2C+Via+Giacomo+Leopardi+54%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "06:00",
+              "23:55"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-30": {
+          "fasce": [],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "06:00",
+              "23:55"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://gelatomaps.com/it/gelateria/miramare-torre-a-mare-bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Via Giacomo Leopardi 54",
+      "telefono": "080 543 0252",
+      "prezzo": "4-6 € a persona",
+      "prezzoStima": 5,
+      "descrizione": "Sul mare.",
+      "attenzione": "Chiuso il mercoledì."
+    },
+    {
+      "id": "lama-monachile",
+      "nome": "Lama Monachile",
+      "tipo": "borgo",
+      "citta": "Polignano a Mare",
+      "lat": 40.99325,
+      "lon": 17.21385,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Lama+Monachile%2C+Polignano+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.openstreetmap.org/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "descrizione": "La cala, le terrazze e il centro storico."
+    },
+    {
+      "id": "porta-picc",
+      "nome": "La Locanda Porta Picc",
+      "tipo": "ristorante",
+      "citta": "Polignano a Mare",
+      "lat": 40.99561,
+      "lon": 17.22088,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=La+Locanda+Porta+Picc%2C+Via+Anemone+34%2F36%2C+Polignano+a+Mare",
+      "orari": {
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:00",
+              "15:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://lalocandaportapicc.com/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Anemone 34/36",
+      "telefono": "388 194 5973",
+      "piatti": [
+        "pesce",
+        "primi di mare"
+      ],
+      "prezzo": "30-40 € a persona",
+      "prezzoStima": 35,
+      "attenzione": "Di solito il mercoledì è chiusa. Per il 30 risultava aperta in via eccezionale: chiamare prima."
+    },
+    {
+      "id": "antiche-mura",
+      "nome": "Antiche Mura",
+      "tipo": "ristorante",
+      "citta": "Polignano a Mare",
+      "lat": 40.99536,
+      "lon": 17.21978,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Antiche+Mura%2C+Via+Roma+11%2C+Polignano+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "14:00"
+            ],
+            [
+              "19:30",
+              "22:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "14:00"
+            ],
+            [
+              "19:30",
+              "22:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "http://ristoranteantichemura.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Roma 11",
+      "telefono": "080 424 2476",
+      "prezzo": "30-40 € a persona",
+      "prezzoStima": 35,
+      "piatti": [
+        "pesce",
+        "cucina pugliese"
+      ]
+    },
+    {
+      "id": "cuccundeo",
+      "nome": "Trattoria Il Cuccundeo",
+      "tipo": "ristorante",
+      "citta": "Polignano a Mare",
+      "lat": 40.99456,
+      "lon": 17.21932,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Trattoria+Il+Cuccundeo%2C+Piazza+Aldo+Moro+14%2C+Polignano+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:45",
+              "14:30"
+            ],
+            [
+              "19:00",
+              "23:15"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:45",
+              "14:30"
+            ],
+            [
+              "19:00",
+              "23:15"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale: una telefonata prima di andare."
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "12:45",
+              "14:30"
+            ],
+            [
+              "19:00",
+              "23:15"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.cuccundeo.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza Aldo Moro 14",
+      "telefono": "080 425 1085",
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30,
+      "piatti": [
+        "crudo di mare",
+        "pizza"
+      ]
+    },
+    {
+      "id": "rione-monti",
+      "nome": "Rione Monti e Aia Piccola",
+      "tipo": "borgo",
+      "citta": "Alberobello",
+      "lat": 40.7822,
+      "lon": 17.2366,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Rione+Monti+e+Aia+Piccola%2C+Alberobello",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.openstreetmap.org/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "descrizione": "I trulli. Con il buio si accende Arboris (6/12-6/1)."
+    },
+    {
+      "id": "villaggio-alberobello",
+      "nome": "Villaggio enogastronomico",
+      "tipo": "evento",
+      "citta": "Alberobello",
+      "lat": 40.78426,
+      "lon": 17.23744,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Villaggio+enogastronomico%2C+Piazza+del+Popolo%2C+Alberobello",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "17:00",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "17:00",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://iltaccodibacco.it/puglia/eventi/337095.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza del Popolo",
+      "descrizione": "Casette del gusto, artigianato e pista di ghiaccio, dalle 17."
+    },
+    {
+      "id": "locorotondo-pinocchio",
+      "nome": "Luci di Natale: Le avventure di Pinocchio",
+      "tipo": "evento",
+      "citta": "Locorotondo",
+      "lat": 40.75297,
+      "lon": 17.32852,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Luci+di+Natale%3A+Le+avventure+di+Pinocchio%2C+Locorotondo",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://lucidinatalealocorotondo.it/info-utili",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "descrizione": "16 scene di luce nel centro storico, accese 16-23. Ingresso libero."
+    },
+    {
+      "id": "vecchio-arco",
+      "nome": "Trattoria Al Vecchio Arco",
+      "tipo": "ristorante",
+      "citta": "Locorotondo",
+      "lat": 40.7531,
+      "lon": 17.32898,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Trattoria+Al+Vecchio+Arco%2C+Via+Antonio+Bruno+5%2C+Locorotondo",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:00",
+              "15:30"
+            ],
+            [
+              "18:00",
+              "23:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:00",
+              "15:30"
+            ],
+            [
+              "18:00",
+              "23:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://alvecchioarco.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Antonio Bruno 5",
+      "telefono": "080 972 1763",
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30,
+      "piatti": [
+        "cucina tipica della Valle d'Itria"
+      ]
+    },
+    {
+      "id": "rosone",
+      "nome": "Osteria Il Rosone",
+      "tipo": "ristorante",
+      "citta": "Locorotondo",
+      "lat": 40.7533,
+      "lon": 17.3279,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Osteria+Il+Rosone%2C+Via+Eroi+di+Dogali+6%2C+Locorotondo",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.osteriailrosone.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Eroi di Dogali 6",
+      "telefono": "080 431 1433",
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30
+    },
+    {
+      "id": "tre-santi",
+      "nome": "Ai Tre Santi",
+      "tipo": "ristorante",
+      "citta": "Locorotondo",
+      "lat": 40.75363,
+      "lon": 17.32928,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Ai+Tre+Santi%2C+Via+Dottor+Guarnieri+51%2C+Locorotondo",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "14:30"
+            ],
+            [
+              "19:30",
+              "22:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "14:30"
+            ],
+            [
+              "19:30",
+              "22:30"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://facebook.com/Ristorante-Ai-Tre-Santi-2269677483346738/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Dottor Guarnieri 51",
+      "telefono": "080 403 1391",
+      "prezzo": "25-35 € a persona",
+      "prezzoStima": 30
+    },
+    {
+      "id": "casa-orecchietta",
+      "nome": "Casa Orecchietta",
+      "tipo": "ristorante",
+      "citta": "Locorotondo",
+      "lat": 40.7537,
+      "lon": 17.3275,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Casa+Orecchietta%2C+Via+Cavour+19%2C+Locorotondo",
+      "orari": {
+        "2026-12-30": {
+          "fasce": [
+            [
+              "18:45",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://lucidinatalealocorotondo.it/mangiare-bere",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Cavour 19",
+      "telefono": "080 245 6450",
+      "prezzo": "20-30 € a persona",
+      "prezzoStima": 25,
+      "piatti": [
+        "orecchiette"
+      ]
+    },
+    {
+      "id": "donghia",
+      "nome": "Macelleria Braceria D'Onghia",
+      "tipo": "ristorante",
+      "citta": "Alberobello",
+      "lat": 40.78371,
+      "lon": 17.2312,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Macelleria+Braceria+D%27Onghia%2C+Vico+Barsenta+55%2C+Alberobello",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.tripadvisor.co.uk/Restaurant_Review-g580227-d17794766-Reviews-Macelleria_Braceria_D_onghia-Alberobello_Province_of_Bari_Puglia.html",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Vico Barsenta 55",
+      "telefono": "339 404 2384",
+      "prezzo": "20-30 € a persona",
+      "prezzoStima": 25,
+      "piatti": [
+        "carne alla brace",
+        "bombette"
+      ],
+      "attenzione": "Altra fonte riporta il numero 080 523 8308."
+    },
+    {
+      "id": "san-nicola",
+      "nome": "Basilica di San Nicola",
+      "tipo": "monumento",
+      "citta": "Bari",
+      "lat": 41.13027,
+      "lon": 16.87019,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Basilica+di+San+Nicola%2C+Largo+Abate+Elia+13%2C+Bari",
+      "orari": {
+        "2026-12-31": {
+          "fasce": [
+            [
+              "07:00",
+              "20:30"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.google.com/maps/search/?api=1&query=Basilica+di+San+Nicola+Bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Largo Abate Elia 13",
+      "descrizione": "La basilica del santo patrono."
+    },
+    {
+      "id": "cattedrale-bari",
+      "nome": "Cattedrale di San Sabino",
+      "tipo": "monumento",
+      "citta": "Bari",
+      "lat": 41.12855,
+      "lon": 16.86908,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Cattedrale+di+San+Sabino%2C+Piazza+dell%27Odegitria%2C+Bari",
+      "orari": {},
+      "prenotazione": "non serve",
+      "fonte": "https://www.google.com/maps/search/?api=1&query=Cattedrale+di+San+Sabino+Bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Piazza dell'Odegitria",
+      "descrizione": "La cattedrale di Bari Vecchia."
+    },
+    {
+      "id": "arco-basso",
+      "nome": "Strada delle orecchiette",
+      "tipo": "borgo",
+      "citta": "Bari",
+      "lat": 41.12708,
+      "lon": 16.86723,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Strada+delle+orecchiette%2C+Strada+Arco+Basso%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "09:00",
+              "13:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "09:00",
+              "13:00"
+            ]
+          ],
+          "stato": "da confermare"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "09:00",
+              "13:00"
+            ]
+          ],
+          "stato": "da confermare"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.openstreetmap.org/",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Strada Arco Basso",
+      "descrizione": "Le signore che fanno le orecchiette a mano."
+    },
+    {
+      "id": "parcheggio-battisti",
+      "nome": "Parcheggio Battisti (Gestipark)",
+      "tipo": "parcheggio",
+      "citta": "Bari",
+      "lat": 41.12052,
+      "lon": 16.86758,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Parcheggio+Battisti+%28Gestipark%29%2C+Via+Scipione+Crisanzio+1%2FB%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.interparking.it/it/parcheggi/bari/park-battisti",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Scipione Crisanzio 1/B",
+      "prezzo": "2 € l'ora, 20 € 24 ore",
+      "descrizione": "Coperto, custodito, aperto 24 ore. Circa 10 minuti a piedi da Bari Vecchia."
+    },
+    {
+      "id": "osteria-porto",
+      "nome": "Osteria del Porto",
+      "tipo": "ristorante",
+      "citta": "Torre a Mare",
+      "lat": 41.0884,
+      "lon": 17.00136,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Osteria+del+Porto%2C+Piazza+della+Torre+71%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "15:30"
+            ],
+            [
+              "20:00",
+              "22:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "15:30"
+            ],
+            [
+              "20:00",
+              "22:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "12:30",
+              "15:30"
+            ],
+            [
+              "20:00",
+              "22:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.osteriadelportobari.it/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Piazza della Torre 71",
+      "telefono": "080 543 0156",
+      "prezzo": "15-25 € a persona",
+      "prezzoStima": 20,
+      "piatti": [
+        "cucina di mare"
+      ],
+      "attenzione": "Sito: cena 20-23:30. Google: 19:30-22. Indicata la fascia comune."
+    },
+    {
+      "id": "transatlantico",
+      "nome": "Transatlantico",
+      "tipo": "ristorante",
+      "citta": "Torre a Mare",
+      "lat": 41.08762,
+      "lon": 17.00268,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Transatlantico%2C+Via+Paolo+Gargano+1%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "12:30",
+              "15:00"
+            ],
+            [
+              "19:30",
+              "23:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://restaurantguru.it/Antichi-Sapori-Bari",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Paolo Gargano 1",
+      "telefono": "080 543 1267",
+      "prezzo": "40-50 € a persona",
+      "prezzoStima": 45,
+      "piatti": [
+        "crudo e pesce"
+      ]
+    },
+    {
+      "id": "spesa-piu",
+      "nome": "King Spesa Più",
+      "tipo": "spesa",
+      "citta": "Torre a Mare",
+      "lat": 41.08658,
+      "lon": 17.00023,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=King+Spesa+Pi%C3%B9%2C+Via+San+Nicola+7%2C+Torre+a+Mare",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.spesapiusupermercati.it/negozi/torre-a-mare",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via San Nicola 7",
+      "telefono": "080 947 0974",
+      "descrizione": "Supermercato vicino a casa.",
+      "attenzione": "Il 31 possibile chiusura anticipata."
+    },
+    {
+      "id": "md-oberdan",
+      "nome": "MD via Oberdan",
+      "tipo": "spesa",
+      "citta": "Bari",
+      "lat": 41.11698,
+      "lon": 16.88692,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=MD+via+Oberdan%2C+Via+Guglielmo+Oberdan+6%2C+Bari",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "stato": "da confermare",
+          "nota": "Orario settimanale abituale, non specifico del 31."
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://mdspa.it/punti-vendita/Puglia/BA-Bari/1099-BARI",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Guglielmo Oberdan 6",
+      "descrizione": "Discount con parcheggio, verso il centro."
+    },
+    {
+      "id": "farmacia-colella",
+      "nome": "Farmacia Colella",
+      "tipo": "farmacia",
+      "citta": "Torre a Mare",
+      "lat": 41.088,
+      "lon": 16.999,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Farmacia+Colella%2C+Via+Valle+e+Giglioli+19%2C+Torre+a+Mare",
+      "orari": {},
+      "prenotazione": "non serve",
+      "fonte": "https://farmaciaditurno.it/ba/torre-a-mare/2880",
+      "verificatoIl": "2026-12-26",
+      "stato": "da confermare",
+      "indirizzo": "Via Valle e Giglioli 19",
+      "descrizione": "Farmacia vicino a casa."
+    },
+    {
+      "id": "guardia-medica",
+      "nome": "Guardia medica Torre a Mare",
+      "tipo": "sanita",
+      "citta": "Torre a Mare",
+      "lat": 41.0886,
+      "lon": 16.9985,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Guardia+medica+Torre+a+Mare%2C+Via+Principe+di+Piemonte+22%2C+Torre+a+Mare",
+      "orari": {},
+      "prenotazione": "non serve",
+      "fonte": "https://www.sanita.puglia.it/web/asl-bari/continuita-assistenziale",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "indirizzo": "Via Principe di Piemonte 22",
+      "telefono": "080 584 2737",
+      "descrizione": "Continuità assistenziale: notti, sabato, prefestivi e festivi."
+    },
+    {
+      "id": "castel-del-monte",
+      "nome": "Castel del Monte",
+      "tipo": "monumento",
+      "citta": "Andria",
+      "lat": 41.08474,
+      "lon": 16.27111,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Castel+del+Monte%2C+Andria",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "09:00",
+              "17:45"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "09:00",
+              "17:45"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "09:00",
+              "17:45"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://casteldelmonte.cultura.gov.it/orari-di-apertura/",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "prezzo": "10-12 € (le fonti non concordano)",
+      "prezzoStima": 12,
+      "attenzione": "Ultimo ingresso 17:00. Parcheggio a pagamento con navetta."
+    },
+    {
+      "id": "illuminandia",
+      "nome": "Illuminandia a Monopoli",
+      "tipo": "evento",
+      "citta": "Monopoli",
+      "lat": 40.95205,
+      "lon": 17.29933,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Illuminandia+a+Monopoli%2C+Monopoli",
+      "orari": {
+        "2026-12-29": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-30": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        },
+        "2026-12-31": {
+          "fasce": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "non serve",
+      "fonte": "https://www.comune.monopoli.ba.it/Novita/Comunicati/Tutte-le-informazioni-per-vivere-il-parco-dedicato-a-Pinocchio",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "prezzo": "gratis",
+      "descrizione": "Parco di luminarie dal tramonto a mezzanotte."
+    },
+    {
+      "id": "grotte-castellana",
+      "nome": "Grotte di Castellana",
+      "tipo": "monumento",
+      "citta": "Castellana Grotte",
+      "lat": 40.87635,
+      "lon": 17.14849,
+      "mappe": "https://www.google.com/maps/search/?api=1&query=Grotte+di+Castellana%2C+Castellana+Grotte",
+      "orari": {
+        "2026-12-30": {
+          "fasce": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "stato": "verificato"
+        }
+      },
+      "prenotazione": "consigliata",
+      "fonte": "https://www.grottedicastellana.it/orari",
+      "verificatoIl": "2026-12-26",
+      "stato": "verificato",
+      "prezzo": "25 € completo, 22 € breve",
+      "prezzoStima": 25,
+      "descrizione": "Visita guidata a orari fissi: completa 10, 11, 12, 14, 15, 16. Dentro 14-18 gradi.",
+      "attenzione": "Online non si compra il giorno stesso."
+    }
+  ],
+  "attivita": [
+    {
+      "id": "mar-viaggio-andata",
+      "giorno": "2026-12-29",
+      "inizio": "07:45",
+      "durata": 190,
+      "titolo": "Da Pescara a Barletta",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "A14 verso sud, con 20 minuti di sosta per la colazione. Pedaggio stimato 18,10 €, auto.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Pescara",
+        "a": "Barletta",
+        "km": 256,
+        "minuti": 170,
+        "stato": "da confermare",
+        "fonte": "https://calcolopercorso.it/it/distanza/Pescara/Barletta",
+        "pedaggio": 18.1
+      }
+    },
+    {
+      "id": "mar-barletta",
+      "giorno": "2026-12-29",
+      "inizio": "11:00",
+      "durata": 90,
+      "titolo": "Barletta: castello, cattedrale, Colosso",
+      "tipo": "visita",
+      "alternative": [
+        "barletta-cattedrale",
+        "colosso"
+      ],
+      "descrizione": "Castello Svevo, poi cattedrale e Colosso a piedi.",
+      "illustrazione": "barletta",
+      "luogo": "barletta-castello",
+      "consigli": [
+        "La cattedrale chiude di solito a metà giornata: vederla prima del castello se trovate aperto."
+      ]
+    },
+    {
+      "id": "mar-barletta-trani",
+      "giorno": "2026-12-29",
+      "inizio": "12:35",
+      "durata": 20,
+      "titolo": "Da Barletta a Trani",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Strada statale, pochi minuti.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Barletta",
+        "a": "Trani",
+        "km": 13,
+        "minuti": 20,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mar-pranzo-trani",
+      "giorno": "2026-12-29",
+      "inizio": "13:00",
+      "durata": 80,
+      "titolo": "Pranzo a Trani",
+      "tipo": "pasto",
+      "alternative": [
+        "frangipane",
+        "casalinga",
+        "queenpuglia"
+      ],
+      "descrizione": "Osteria in centro. Prenotare.",
+      "illustrazione": "tavola",
+      "luogo": "caccianferno",
+      "prenotare": {
+        "entro": "2026-12-27",
+        "priorita": 2,
+        "nota": "Tavolo per 5 o 6 alle 13:00"
+      }
+    },
+    {
+      "id": "mar-porto-trani",
+      "giorno": "2026-12-29",
+      "inizio": "14:25",
+      "durata": 60,
+      "titolo": "Porto e centro di Trani",
+      "tipo": "visita",
+      "alternative": [],
+      "descrizione": "Il porto, le barche e il centro storico.",
+      "illustrazione": "trani",
+      "luogo": "trani-porto"
+    },
+    {
+      "id": "mar-cattedrale-trani",
+      "giorno": "2026-12-29",
+      "inizio": "15:30",
+      "durata": 65,
+      "titolo": "Cattedrale sul mare al tramonto",
+      "tipo": "visita",
+      "alternative": [],
+      "descrizione": "Entrare alle 15:30, poi tramonto sul piazzale verso le 16:30.",
+      "illustrazione": "trani",
+      "luogo": "trani-cattedrale"
+    },
+    {
+      "id": "mar-trani-casa",
+      "giorno": "2026-12-29",
+      "inizio": "16:45",
+      "durata": 50,
+      "titolo": "Da Trani a casa",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "SS16 verso Bari e oltre.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Trani",
+        "a": "San Giorgio",
+        "km": 60,
+        "minuti": 50,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mar-casa",
+      "giorno": "2026-12-29",
+      "inizio": "17:40",
+      "durata": 105,
+      "titolo": "Check-in e riposo",
+      "tipo": "casa",
+      "alternative": [],
+      "descrizione": "Valigie, doccia, un attimo di calma.",
+      "illustrazione": "casa",
+      "luogo": "casa",
+      "consigli": [
+        "Se vi va, spesa da King Spesa Più a Torre a Mare (8-21)."
+      ]
+    },
+    {
+      "id": "mar-casa-cosimo",
+      "giorno": "2026-12-29",
+      "inizio": "19:30",
+      "durata": 12,
+      "titolo": "Da casa a Cosimo",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Parcheggio in zona, poi panzerotto.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "San Giorgio",
+        "a": "Bari Poggiofranco",
+        "km": 10,
+        "minuti": 12,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mar-panzerotto",
+      "giorno": "2026-12-29",
+      "inizio": "19:45",
+      "durata": 75,
+      "titolo": "Panzerotto gigante da Cosimo",
+      "tipo": "pasto",
+      "alternative": [
+        "cosimo-albicocca",
+        "uascezze",
+        "cecchina",
+        "locanda-federico"
+      ],
+      "descrizione": "La sede storica dei panzerotti giganti, a Poggiofranco. Se è pieno, c'è la sede di Largo Albicocca a Bari Vecchia.",
+      "illustrazione": "panzerotto",
+      "luogo": "cosimo-mauro",
+      "fissa": true
+    },
+    {
+      "id": "mar-cosimo-luci",
+      "giorno": "2026-12-29",
+      "inizio": "21:05",
+      "durata": 8,
+      "titolo": "Verso Bari Vecchia",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Parcheggiare al Battisti (2 € l'ora).",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Bari Poggiofranco",
+        "a": "Piazza del Ferrarese",
+        "km": 3,
+        "minuti": 8,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mar-luci-bari",
+      "giorno": "2026-12-29",
+      "inizio": "21:15",
+      "durata": 65,
+      "titolo": "Luci di Bari",
+      "tipo": "evento",
+      "alternative": [
+        "casette-muraglia",
+        "villaggio-gusto"
+      ],
+      "descrizione": "Albero in piazza del Ferrarese, casette sulla Muraglia fino alle 22:30, Villaggio del Gusto.",
+      "illustrazione": "bari",
+      "luogo": "albero-ferrarese"
+    },
+    {
+      "id": "mar-rientro",
+      "giorno": "2026-12-29",
+      "inizio": "22:25",
+      "durata": 12,
+      "titolo": "Rientro a casa",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Buonanotte.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Piazza del Ferrarese",
+        "a": "San Giorgio",
+        "km": 8,
+        "minuti": 12,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mer-colazione",
+      "giorno": "2026-12-30",
+      "inizio": "09:00",
+      "durata": 50,
+      "titolo": "Colazione a Torre a Mare",
+      "tipo": "pasto",
+      "alternative": [
+        "mistral",
+        "casa"
+      ],
+      "descrizione": "Cornetto vista mare.",
+      "illustrazione": "colazione",
+      "luogo": "frizzcafe"
+    },
+    {
+      "id": "mer-torre-polignano",
+      "giorno": "2026-12-30",
+      "inizio": "10:00",
+      "durata": 25,
+      "titolo": "Da Torre a Mare a Polignano",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "SS16 verso sud.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Torre a Mare",
+        "a": "Polignano a Mare",
+        "km": 25,
+        "minuti": 25,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mer-polignano",
+      "giorno": "2026-12-30",
+      "inizio": "10:30",
+      "durata": 125,
+      "titolo": "Polignano a Mare",
+      "tipo": "visita",
+      "alternative": [],
+      "descrizione": "Lama Monachile, terrazze sul mare, centro storico.",
+      "illustrazione": "polignano",
+      "luogo": "lama-monachile"
+    },
+    {
+      "id": "mer-pranzo",
+      "giorno": "2026-12-30",
+      "inizio": "12:45",
+      "durata": 75,
+      "titolo": "Pranzo a Polignano",
+      "tipo": "pasto",
+      "alternative": [
+        "antiche-mura",
+        "cuccundeo"
+      ],
+      "descrizione": "Pesce nel centro storico.",
+      "illustrazione": "tavola",
+      "luogo": "porta-picc",
+      "prenotare": {
+        "entro": "2026-12-27",
+        "priorita": 1,
+        "nota": "Chiedere conferma dell'apertura di mercoledì 30"
+      }
+    },
+    {
+      "id": "mer-polignano-alberobello",
+      "giorno": "2026-12-30",
+      "inizio": "14:20",
+      "durata": 32,
+      "titolo": "Da Polignano ad Alberobello",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Entroterra verso la Valle d'Itria.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Polignano a Mare",
+        "a": "Alberobello",
+        "km": 32,
+        "minuti": 32,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mer-alberobello",
+      "giorno": "2026-12-30",
+      "inizio": "15:00",
+      "durata": 155,
+      "titolo": "Alberobello tra trulli e luci",
+      "tipo": "visita",
+      "alternative": [
+        "villaggio-alberobello"
+      ],
+      "descrizione": "Rione Monti e Aia Piccola con l'ultima luce, poi Arboris e il villaggio in piazza del Popolo dalle 17.",
+      "illustrazione": "alberobello",
+      "luogo": "rione-monti"
+    },
+    {
+      "id": "mer-alberobello-locorotondo",
+      "giorno": "2026-12-30",
+      "inizio": "17:40",
+      "durata": 15,
+      "titolo": "Da Alberobello a Locorotondo",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Il 30 il parcheggio non va prenotato.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Alberobello",
+        "a": "Locorotondo",
+        "km": 9,
+        "minuti": 15,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "mer-locorotondo",
+      "giorno": "2026-12-30",
+      "inizio": "18:00",
+      "durata": 80,
+      "titolo": "Pinocchio a Locorotondo",
+      "tipo": "evento",
+      "alternative": [],
+      "descrizione": "16 scene di luce tra i vicoli bianchi.",
+      "illustrazione": "locorotondo",
+      "luogo": "locorotondo-pinocchio"
+    },
+    {
+      "id": "mer-cena",
+      "giorno": "2026-12-30",
+      "inizio": "19:30",
+      "durata": 105,
+      "titolo": "Cena a Locorotondo",
+      "tipo": "pasto",
+      "alternative": [
+        "rosone",
+        "tre-santi",
+        "casa-orecchietta",
+        "donghia"
+      ],
+      "descrizione": "Trattoria nel borgo. Prenotare.",
+      "illustrazione": "tavola",
+      "luogo": "vecchio-arco",
+      "prenotare": {
+        "entro": "2026-12-27",
+        "priorita": 1,
+        "nota": "Tavolo per 5 o 6 alle 19:30"
+      }
+    },
+    {
+      "id": "mer-rientro",
+      "giorno": "2026-12-30",
+      "inizio": "21:25",
+      "durata": 55,
+      "titolo": "Rientro a casa",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Guida serale, meglio con calma.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Locorotondo",
+        "a": "San Giorgio",
+        "km": 61,
+        "minuti": 55,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "gio-colazione",
+      "giorno": "2026-12-31",
+      "inizio": "08:30",
+      "durata": 40,
+      "titolo": "Colazione a Torre a Mare",
+      "tipo": "pasto",
+      "alternative": [
+        "miramare",
+        "mistral"
+      ],
+      "descrizione": "Ultima colazione sul mare.",
+      "illustrazione": "colazione",
+      "luogo": "frizzcafe"
+    },
+    {
+      "id": "gio-checkout",
+      "giorno": "2026-12-31",
+      "inizio": "09:10",
+      "durata": 30,
+      "titolo": "Valigie e check-out",
+      "tipo": "casa",
+      "alternative": [],
+      "descrizione": "Controllare l'orario di check-out.",
+      "illustrazione": "casa",
+      "luogo": "casa"
+    },
+    {
+      "id": "gio-casa-bari",
+      "giorno": "2026-12-31",
+      "inizio": "09:42",
+      "durata": 15,
+      "titolo": "Verso Bari centro",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "Auto con i bagagli al parcheggio coperto Battisti. Niente ZTL di Bari Vecchia. Piazza Libertà, corso Vittorio Emanuele e via Cairoli hanno divieti per il Capodanno.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "San Giorgio",
+        "a": "Parcheggio Battisti",
+        "km": 9,
+        "minuti": 15,
+        "stato": "da confermare",
+        "fonte": "https://router.project-osrm.org/"
+      }
+    },
+    {
+      "id": "gio-bari-vecchia",
+      "giorno": "2026-12-31",
+      "inizio": "10:00",
+      "durata": 100,
+      "titolo": "Bari Vecchia",
+      "tipo": "visita",
+      "alternative": [
+        "cattedrale-bari",
+        "arco-basso",
+        "parcheggio-battisti"
+      ],
+      "descrizione": "San Nicola, cattedrale, strada delle orecchiette, lungomare.",
+      "illustrazione": "bari-vecchia",
+      "luogo": "san-nicola"
+    },
+    {
+      "id": "gio-focaccia",
+      "giorno": "2026-12-31",
+      "inizio": "11:45",
+      "durata": 50,
+      "titolo": "Focaccia da Fiore",
+      "tipo": "pasto",
+      "alternative": [],
+      "descrizione": "Ultima tappa golosa. Fiore chiude alle 14.",
+      "illustrazione": "focaccia",
+      "luogo": "fiore",
+      "fissa": true
+    },
+    {
+      "id": "gio-viaggio-ritorno",
+      "giorno": "2026-12-31",
+      "inizio": "13:00",
+      "durata": 218,
+      "titolo": "Da Bari a Pescara",
+      "tipo": "spostamento",
+      "alternative": [],
+      "descrizione": "A14 verso nord, sosta di 20 minuti. Pedaggio stimato 23,40 €.",
+      "illustrazione": "strada",
+      "spostamento": {
+        "da": "Bari",
+        "a": "Pescara",
+        "km": 309,
+        "minuti": 198,
+        "stato": "da confermare",
+        "fonte": "https://calcolopercorso.it/it/distanza/Pescara/Barletta",
+        "pedaggio": 23.4
+      }
+    }
+  ],
+  "pianiB": [
+    {
+      "id": "pb-partenza-tranquilla",
+      "giorno": "2026-12-29",
+      "sostituisce": "mar-barletta",
+      "titolo": "Partire più tardi e saltare Barletta",
+      "descrizione": "Partenza da Pescara verso le 9:30, dritti a Trani per pranzo.",
+      "durata": 0,
+      "illustrazione": "strada",
+      "perche": "Per chi vuole dormire di più."
+    },
+    {
+      "id": "pb-castel-del-monte",
+      "giorno": "2026-12-29",
+      "sostituisce": "mar-barletta",
+      "titolo": "Castel del Monte",
+      "descrizione": "Il castello ottagonale di Federico II, poi Trani.",
+      "durata": 90,
+      "illustrazione": "castel-del-monte",
+      "perche": "Se preferite un castello unico al posto di Barletta.",
+      "luogo": "castel-del-monte"
+    },
+    {
+      "id": "pb-grotte",
+      "giorno": "2026-12-30",
+      "sostituisce": "mer-polignano",
+      "titolo": "Grotte di Castellana",
+      "descrizione": "Visita guidata delle 10:00 o 11:00.",
+      "durata": 120,
+      "illustrazione": "grotte",
+      "perche": "Se piove o c'è vento forte.",
+      "luogo": "grotte-castellana"
+    },
+    {
+      "id": "pb-illuminandia",
+      "giorno": "2026-12-30",
+      "sostituisce": "mer-locorotondo",
+      "titolo": "Illuminandia a Monopoli",
+      "descrizione": "Le luci di Pinocchio a Monopoli, gratis.",
+      "durata": 90,
+      "illustrazione": "monopoli",
+      "perche": "Alternativa a Locorotondo, sulla via del ritorno.",
+      "luogo": "illuminandia"
+    },
+    {
+      "id": "pb-cena-casa-mare",
+      "giorno": "2026-12-30",
+      "sostituisce": "mer-cena",
+      "titolo": "Cena vicino a casa",
+      "descrizione": "Rientro dopo Locorotondo e cena a Torre a Mare entro le 22.",
+      "durata": 90,
+      "illustrazione": "torre-a-mare",
+      "perche": "Se siete stanchi di guidare la sera. Partire da Locorotondo entro le 19:30.",
+      "luogo": "transatlantico"
+    },
+    {
+      "id": "pb-pranzo-cosimo-31",
+      "giorno": "2026-12-31",
+      "sostituisce": "gio-focaccia",
+      "titolo": "Pranzo da Cosimo a Bari Vecchia",
+      "descrizione": "Panzerotto in Largo Albicocca, aperto 11:30-17:30.",
+      "durata": 45,
+      "illustrazione": "panzerotto",
+      "perche": "Se la fila da Fiore è troppo lunga.",
+      "luogo": "cosimo-albicocca"
+    }
+  ],
+  "info": [
+    {
+      "id": "emergenza-112",
+      "categoria": "emergenza",
+      "titolo": "Emergenze",
+      "testo": "Numero unico 112 per ambulanza, polizia, vigili del fuoco.",
+      "fonte": "https://www.sanita.puglia.it/web/asl-bari/continuita-assistenziale",
+      "stato": "verificato",
+      "telefono": "112"
+    },
+    {
+      "id": "guardia-medica",
+      "categoria": "sanita",
+      "titolo": "Guardia medica Torre a Mare",
+      "testo": "Via Principe di Piemonte 22. Notti, sabato, prefestivi e festivi. Il 31 è prefestivo.",
+      "fonte": "https://www.sanita.puglia.it/web/asl-bari/continuita-assistenziale",
+      "stato": "verificato",
+      "telefono": "080 584 2737",
+      "citta": "Torre a Mare"
+    },
+    {
+      "id": "farmacia-turno",
+      "categoria": "farmacia",
+      "titolo": "Farmacie di turno",
+      "testo": "La più vicina: Farmacia Colella, Via Valle e Giglioli 19. Controllare il turno prima di uscire.",
+      "fonte": "https://farmaciaditurno.org/comune/bari/torre-a-mare",
+      "stato": "da confermare",
+      "link": "https://farmaciaditurno.org/comune/bari/torre-a-mare",
+      "citta": "Torre a Mare"
+    },
+    {
+      "id": "park-trani",
+      "categoria": "parcheggio",
+      "titolo": "Parcheggio a Trani",
+      "testo": "Piazza Castello, vicino alla cattedrale: circa 0,80 € l'ora, 4 € al giorno.",
+      "fonte": "https://moveo.telepass.com/dove-parcheggiare-trani",
+      "stato": "da confermare",
+      "citta": "Trani"
+    },
+    {
+      "id": "park-bari",
+      "categoria": "parcheggio",
+      "titolo": "Parcheggio a Bari",
+      "testo": "Gestipark sotto piazza Cesare Battisti: coperto, 24 ore, 2 € l'ora, 20 € al giorno.",
+      "fonte": "https://www.interparking.it/it/parcheggi/bari/park-battisti",
+      "stato": "verificato",
+      "citta": "Bari"
+    },
+    {
+      "id": "capodanno-divieti",
+      "categoria": "ztl",
+      "titolo": "Bari: divieti di Capodanno",
+      "testo": "Dal 27/12 al 4/1 divieto di fermata in piazza Libertà, corso Vittorio Emanuele (tra via Cairoli e via Andrea da Bari) e via Cairoli.",
+      "fonte": "https://bari.repubblica.it/cronaca/2026/12/25/news/capodanno_in_piazza_a_bari_tutti_i_divieti_per_le_auto_a_partire_da_domani_fino_al_4_gennaio-425825130",
+      "stato": "verificato",
+      "citta": "Bari"
+    },
+    {
+      "id": "ztl-bari-vecchia",
+      "categoria": "ztl",
+      "titolo": "ZTL Bari Vecchia",
+      "testo": "Non entrare in auto a Bari Vecchia: ci sono varchi controllati. Lasciare l'auto fuori.",
+      "fonte": "https://www.comune.bari.it/",
+      "stato": "da confermare",
+      "citta": "Bari"
+    },
+    {
+      "id": "park-polignano",
+      "categoria": "parcheggio",
+      "titolo": "Parcheggio a Polignano",
+      "testo": "Strisce blu circa 1,50 € l'ora (piazza Aldo Moro). Area del cimitero un po' più comoda da trovare libera. Centro storico pedonale.",
+      "fonte": "https://www.comune.polignanoamare.ba.it/Novita/Avvisi/Guida-parcheggi-Polignano-a-Mare",
+      "stato": "da confermare",
+      "citta": "Polignano a Mare"
+    },
+    {
+      "id": "park-alberobello",
+      "categoria": "parcheggio",
+      "titolo": "Parcheggio ad Alberobello",
+      "testo": "Strisce blu 2 € l'ora, 16 € per 24 ore. Arrivare presto nel pomeriggio.",
+      "fonte": "https://halleyweb.com/alberobello/de/attachment.php?serialDocumento=027WEL020254G&mosdoc=0",
+      "stato": "da confermare",
+      "citta": "Alberobello"
+    },
+    {
+      "id": "park-locorotondo",
+      "categoria": "parcheggio",
+      "titolo": "Parcheggio a Locorotondo",
+      "testo": "Il 30 non serve prenotare (obbligo il 26, 27 e il 2, 3, 5, 6 gennaio). Sotterraneo di piazza Aldo Moro, circa 1 € l'ora. Navetta ogni 20 minuti 14-23.",
+      "fonte": "https://lucidinatalealocorotondo.it/info-utili",
+      "stato": "verificato",
+      "citta": "Locorotondo"
+    },
+    {
+      "id": "carburante",
+      "categoria": "carburante",
+      "titolo": "Carburante",
+      "testo": "Media self su strada al 25/12: benzina 1,865 €, gasolio 2,122 €. In autostrada 1,911 e 2,162. Fare il pieno fuori autostrada.",
+      "fonte": "https://www.tomshw.it/automotive/il-gasolio-cala-a-2-122-euro-litro-e-resta-piu-caro",
+      "stato": "verificato"
+    },
+    {
+      "id": "vestiti",
+      "categoria": "vestiti",
+      "titolo": "Cosa mettere",
+      "testo": "Sera fredda e ventosa sul mare. Strati, giacca antivento, scarpe comode con suola che non scivola sul basolato. Guardare il meteo il 28.",
+      "fonte": "https://www.meteoam.it/",
+      "stato": "da confermare"
+    }
+  ],
+  "budget": [
+    {
+      "id": "budget-carburante",
+      "categoria": "carburante",
+      "titolo": "Carburante",
+      "stato": "da confermare",
+      "perAuto": 119,
+      "nota": "795 km, 8 l/100 km a benzina (Skoda Yeti). A gasolio circa 110 €."
+    },
+    {
+      "id": "budget-pedaggi",
+      "categoria": "pedaggi",
+      "titolo": "Pedaggi A14",
+      "stato": "da confermare",
+      "perAuto": 42,
+      "nota": "Pescara-Barletta 18,10 € e Bari-Pescara 23,40 €."
+    },
+    {
+      "id": "budget-parcheggi",
+      "categoria": "parcheggi",
+      "titolo": "Parcheggi",
+      "stato": "da confermare",
+      "perAuto": 25,
+      "nota": "Trani, Bari, Polignano, Alberobello, Locorotondo."
+    },
+    {
+      "id": "budget-pranzi",
+      "categoria": "cibo",
+      "titolo": "Pranzi",
+      "stato": "da confermare",
+      "perPersona": 70
+    },
+    {
+      "id": "budget-cene",
+      "categoria": "cibo",
+      "titolo": "Cene",
+      "stato": "da confermare",
+      "perPersona": 42
+    },
+    {
+      "id": "budget-colazioni",
+      "categoria": "cibo",
+      "titolo": "Colazioni e caffè",
+      "stato": "da confermare",
+      "perPersona": 15
+    },
+    {
+      "id": "budget-ingressi",
+      "categoria": "ingressi",
+      "titolo": "Ingressi",
+      "stato": "da confermare",
+      "perPersona": 6,
+      "nota": "Castello di Barletta. Le luci sono gratis."
+    },
+    {
+      "id": "budget-spesa",
+      "categoria": "spesa",
+      "titolo": "Spesa in casa",
+      "stato": "da confermare",
+      "fisso": 60,
+      "nota": "Aperitivi per tutto il gruppo."
+    },
+    {
+      "id": "budget-casa",
+      "categoria": "casa",
+      "titolo": "Alloggio",
+      "stato": "da confermare",
+      "nota": "Importo non noto: inserirlo nelle spese."
+    }
+  ],
+  "carburante": {
+    "kmTotali": 795,
+    "prezzoBenzina": 1.865,
+    "prezzoDiesel": 2.122,
+    "fonte": "https://www.tomshw.it/automotive/il-gasolio-cala-a-2-122-euro-litro-e-resta-piu-caro",
+    "stato": "verificato"
+  },
+  "bagagliConsigliati": {
+    "comune": [
+      "Carte da gioco e tombola",
+      "Caricabatterie multiplo e cavo auto",
+      "Kit farmaci di base",
+      "Apribottiglie",
+      "Borsa per la spesa e focaccia",
+      "Telepass o contanti per il casello"
+    ],
+    "personale": [
+      "Documento e tessera sanitaria",
+      "Giacca antivento",
+      "Maglione",
+      "Scarpe comode",
+      "Guanti e cappello",
+      "Pigiama e ricambi per 2 notti",
+      "Spazzolino e beauty",
+      "Power bank"
+    ]
+  }
+}

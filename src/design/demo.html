@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it" data-tema="notte">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design, pagina dimostrativa</title>
+<link rel="stylesheet" href="./base.css">
+<style>
+.demo-comandi{position:sticky;top:0;z-index:25;display:flex;gap:6px;overflow-x:auto;margin-inline:calc(var(--bordo-pagina)*-1);padding:8px var(--bordo-pagina);background:var(--sfondo)}
+.demo-comandi>*{flex:none}
+.demo-icone{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px;text-align:center;font-size:.8125rem;line-height:1.15;overflow-wrap:anywhere}
+.demo-icone svg{margin:0 auto 6px}
+.demo-scene figure+figure{margin-top:16px}
+.demo-scene figcaption{margin-top:6px}
+</style>
+</head>
+<body>
+<main class="pagina" id="pagina"></main>
+<nav class="barra-nav" id="barra"></nav>
+<script type="module">
+import { icona, NOMI_ICONE } from './icone.ts';
+import { illustrazione, miniatura, ILLUSTRAZIONI } from './illustrazioni.ts';
+import { luminaria } from './luminaria.ts';
+import { apertura } from './apertura.ts';
+import { contaFino, coriandoli, galletto, vibra, chiudiFoglio, trascinaFoglio } from './effetti.ts';
+
+const q = new URLSearchParams(location.search);
+if (q.get('tema')) document.documentElement.dataset.tema = q.get('tema');
+const i = icona, $ = (s, r = document) => r.querySelector(s);
+
+$('#barra').innerHTML = [['oggi', 'Oggi'], ['itinerario', 'Programma'], ['spese', 'Spese'], ['mappa', 'Mappa'], ['altro', 'Altro']]
+  .map(([n, t], k) => `<a href="#${n}" ${k ? '' : 'aria-current="page"'}>${i(n)}<span>${t}</span></a>`).join('');
+
+$('#pagina').innerHTML = `
+<!-- ================= OGGI: struttura da copiare ================= -->
+<section class="widget" aria-label="Il tuo riepilogo">
+  <div class="widget-testa"><span>Ciao Filippo</span><span class="stato-rete" data-stato="ok">Aggiornato</span></div>
+  <p class="widget-quando">Alle 11:30, <b>tra 25 minuti</b></p>
+  <h1 class="widget-titolo">Cattedrale di Trani</h1>
+  <p class="widget-dove">Piazza Duomo, 8 minuti a piedi</p>
+  <div class="widget-azioni"><a class="btn btn-primario" href="#">${i('naviga')}Portami lì</a><button class="btn">${i('biglietto')}Biglietti</button></div>
+  <dl class="widget-conti"><div><dt>Hai pagato</dt><dd class="importo">84,50 €</dd></div><div><dt>Media a testa</dt><dd class="importo">72,00 €</dd></div></dl>
+  <p class="widget-saldo">Devi ricevere <b class="importo positivo" id="saldo">12,50 €</b></p>
+  <div class="widget-luci">${luminaria({ archi: 7, accese: 2.6 })}</div>
+  <p class="widget-giornata">2 tappe su 7</p>
+</section>
+
+<section class="sezione">
+  <div class="scena scena-larga" role="img" aria-label="Il castello di Barletta">${illustrazione('barletta')}</div>
+  <p class="tenue" style="margin-top:14px">Adesso, fino alle 11:10</p>
+  <h2 class="titolo-1">Castello di Barletta</h2>
+  <p style="margin-top:6px">Giro esterno dei bastioni, poi il fossato. Se piove si entra.</p>
+  <div class="fila" style="margin-top:14px"><button class="btn btn-quieto">${i('ritardo')}Siamo in ritardo</button><button class="btn btn-quieto">${i('salta')}Salta</button></div>
+</section>
+
+<section class="sezione">
+  <h2>Che tempo fa a Trani</h2>
+  <ol class="meteo">${[['11', 'sole', 11, 5], ['12', 'sole', 12, 5], ['13', 'nuvole', 12, 20], ['14', 'nuvole', 12, 30], ['15', 'pioggia', 11, 70], ['16', 'vento', 10, 25], ['17', 'nebbia', 9, 10]].map(([h, m, g, p], k) => `<li data-meteo="${m}" ${k ? '' : 'aria-current="true"'}><time>${h}</time>${i('meteo-' + m, 26)}<b>${g}°</b><small>${p}%</small></li>`).join('')}</ol>
+</section>
+<!-- ================= fine OGGI ================= -->
+
+<div class="sezione"></div>
+<div class="demo-comandi"><button class="btn" id="tema">${i('sole')}Tema</button><button class="btn" id="apri">Apertura</button><button class="btn" id="foglio">Foglio</button><button class="btn" id="cori">Coriandoli</button><button class="btn" id="brinda">Brindisi</button></div>
+
+<section class="sezione vt-giorno" id="programma">
+  <div class="giorni" role="tablist"><button role="tab" aria-selected="true">mar<b>29</b></button><button role="tab" aria-selected="false">mer<b>30</b></button><button role="tab" aria-selected="false">gio<b>31</b></button></div>
+  <ol class="giornata" style="margin-top:20px">
+    <li class="tappa" data-stato="fatta"><time class="tappa-ora">08:30<small>45 min</small></time><span class="tappa-luce"></span><div class="tappa-corpo"><h3 class="tappa-titolo">Colazione</h3><p class="tappa-dove">Bar sul corso, Barletta</p></div><div class="tappa-porta">${miniatura('colazione')}</div></li>
+    <li class="tappa" aria-current="step"><time class="tappa-ora">09:30<small>90 min</small></time><span class="tappa-luce"></span><div class="tappa-corpo"><h3 class="tappa-titolo">Castello di Barletta</h3><p class="tappa-dove">Piazza Castello</p><div class="tappa-note"><span class="chip">${i('spunta', 16)}Prenotato</span></div></div><button class="btn-icona tappa-presa" aria-label="Sposta">${i('trascina')}</button><div class="scena tappa-scena">${illustrazione('barletta')}</div><div class="tappa-azioni"><button class="btn btn-primario">${i('naviga')}Naviga</button><button class="btn">${i('scambia')}Alternative</button></div></li>
+    <li class="tappa tappa-strada"><time class="tappa-ora"></time><span class="tappa-luce"></span><div class="tappa-corpo">${i('auto', 20)}13 km, 18 minuti</div></li>
+    <li class="tappa"><time class="tappa-ora">11:30<small>75 min</small></time><span class="tappa-luce"></span><div class="tappa-corpo"><h3 class="tappa-titolo">Cattedrale di Trani</h3><p class="tappa-dove">Piazza Duomo</p></div><div class="tappa-porta">${miniatura('trani')}</div></li>
+    <li class="tappa" data-stato="saltata"><time class="tappa-ora">13:00<small>saltata</small></time><span class="tappa-luce"></span><div class="tappa-corpo"><h3 class="tappa-titolo">Castel del Monte</h3><p class="tappa-dove">Andria</p></div><div class="tappa-porta">${miniatura('castel-del-monte')}</div></li>
+    <li class="tappa"><time class="tappa-ora">20:30<small>2 h</small></time><span class="tappa-luce"></span><div class="tappa-corpo"><h3 class="tappa-titolo">Panzerotto gigante</h3><p class="tappa-dove">Bari</p></div><div class="tappa-porta">${miniatura('panzerotto')}</div></li>
+  </ol>
+</section>
+
+<section class="sezione">
+  <h2>Saldi</h2>
+  <ul>${[['Antonio', 'A', 1, 41.2, 0.9], ['Valentina', 'V', 2, 12.5, 0.28], ['Filippo', 'F', 3, 0, 0], ['Giulio', 'G', 4, -18.7, -0.42], ['Fabiana', 'F', 6, -35, -0.78]].map(([n, l, c, e, s]) => `<li class="saldo"><span class="persona" data-n="${c}">${l}</span><strong>${n}</strong><span class="importo ${e > 0 ? 'positivo' : e < 0 ? 'negativo' : ''}">${e > 0 ? '+' : ''}${e.toFixed(2).replace('.', ',')} €</span><span class="saldo-asta" style="--quota:${s}"></span></li>`).join('')}</ul>
+  <div style="margin-top:14px"><div class="bonifico"><span>Fabiana paga <b>Antonio</b></span><span class="importo">35,00 €</span></div><div class="bonifico"><span>Giulio paga <b>Valentina</b></span><span class="importo">12,50 €</span></div></div>
+</section>
+
+<section class="sezione">
+  <h2>Moduli e scelte</h2>
+  <label class="campo campo-importo"><span>Quanto</span><input inputmode="decimal" value="34,00 €"></label>
+  <label class="campo"><span>Per cosa</span><input placeholder="Focaccia, benzina, parcheggio"></label>
+  <label class="campo"><span>Categoria</span><select><option>Cibo</option><option>Carburante</option></select></label>
+  <label class="campo"><span>Codice del gruppo</span><input aria-invalid="true" value="ABC"><em class="campo-errore" style="font-style:normal">Il codice ha sei caratteri.</em></label>
+  <div class="fila" style="margin-top:16px"><button class="chip" aria-pressed="true">Antonio</button><button class="chip" aria-pressed="false">Valentina</button><button class="chip" aria-pressed="true">Giulio</button><button class="chip" disabled>Raffaella</button></div>
+  <div class="scelta" role="tablist" style="margin-top:14px"><button role="tab" aria-selected="true">Uguale</button><button role="tab" aria-selected="false">Su misura</button></div>
+  <button class="btn btn-primario btn-largo" style="margin-top:16px">Salva la spesa</button>
+  <div class="fila" style="margin-top:8px"><button class="btn">Normale</button><button class="btn btn-quieto">Quieto</button><button class="btn btn-pericolo">Elimina</button><button class="btn" disabled>Spento</button></div>
+</section>
+
+<section class="sezione">
+  <h2>Elenchi</h2>
+  <ul class="lista">
+    <li class="riga">${i('telefono')}<div class="riga-testo"><strong>Farmacia di turno</strong><small>Aperta fino alle 20:00</small></div><button class="btn-icona" aria-label="Apri">${i('avanti')}</button></li>
+    <li class="riga">${i('campanella')}<div class="riga-testo"><strong>Avvisami prima di partire</strong><small>30 minuti prima di ogni tappa</small></div><button class="interruttore" role="switch" aria-checked="true" aria-label="Avvisi"></button></li>
+    <li class="riga">${i('wifi')}<div class="riga-testo"><strong>Scarica solo con il wifi</strong></div><button class="interruttore" role="switch" aria-checked="false" aria-label="Solo wifi"></button></li>
+    <li class="riga" data-fatta><button class="accendi" role="checkbox" aria-checked="true" aria-label="Fatto"></button><div class="riga-testo"><strong>Caricatore dell'auto</strong><small>Lo porta Giulio</small></div></li>
+    <li class="riga"><button class="accendi" role="checkbox" aria-checked="false" aria-label="Fatto"></button><div class="riga-testo"><strong>Scarpe comode</strong></div></li>
+  </ul>
+</section>
+
+<section class="sezione">
+  <h2>Messaggi</h2>
+  <p class="avviso" data-tono="attenzione">${i('avviso')}<span>Martedì il castello chiude alle 19:00. Conviene andarci prima di cena.</span></p>
+  <p class="avviso" data-tono="errore" style="margin-top:8px">${i('offline')}<span>Il file non è partito. Riprova quando c'è rete.</span></p>
+  <p class="avviso" data-tono="bene" style="margin-top:8px">${i('spunta')}<span>Tutti i biglietti sono salvati sul telefono.</span></p>
+  <div class="fila" style="margin-top:12px;gap:18px"><span class="stato-rete" data-stato="ok">Aggiornato</span><span class="stato-rete" data-stato="coda">3 in attesa</span><span class="stato-rete" data-stato="offline">Senza rete</span></div>
+  <div style="margin-top:16px"><div class="biglietto"><div><h3>Grotte di Castellana</h3><small>Mercoledì 30, ore 10:00, 5 persone</small></div><button aria-label="Mostra il codice">${i('qr', 40)}</button></div></div>
+  <div class="vuoto">${luminaria({ archi: 5, accese: 0 })}<h3>Nessuna spesa, per ora</h3><p>La prima è quasi sempre il caffè in autostrada.</p><button class="btn btn-primario">${i('piu')}Aggiungi spesa</button></div>
+</section>
+
+<section class="sezione demo-scene"><h2>Illustrazioni</h2>${ILLUSTRAZIONI.map((x) => `<figure><div class="scena">${illustrazione(x)}</div><figcaption><small>${x}</small></figcaption></figure>`).join('')}</section>
+<section class="sezione"><h2>Icone</h2><div class="demo-icone">${NOMI_ICONE.map((n) => `<div>${i(n)}${n}</div>`).join('')}</div></section>
+<section class="sezione" id="gallo" style="height:120px"><h2>Bari Vecchia</h2></section>`;
+
+const h = document.documentElement;
+$('#tema').onclick = () => { h.dataset.tema = h.dataset.tema === 'notte' ? 'giorno' : 'notte'; };
+const apri = async () => { const c = document.createElement('div'); document.body.append(c); await apertura(c, { titolo: 'Puglia in viaggio', sottotitolo: '29, 30 e 31 dicembre' }); c.remove(); };
+$('#apri').onclick = apri;
+$('#cori').onclick = (e) => coriandoli(e.currentTarget);
+$('#brinda').onclick = () => { $('.brindisi')?.remove(); document.body.insertAdjacentHTML('beforeend', '<div class="brindisi" role="status"><span>Spesa eliminata</span><button>Annulla</button></div>'); $('.brindisi button').onclick = () => $('.brindisi').remove(); };
+$('#foglio').onclick = () => {
+  document.body.insertAdjacentHTML('beforeend', `<div class="velo"><div role="dialog" aria-modal="true" aria-labelledby="ft" class="foglio"><button class="foglio-maniglia" aria-label="Chiudi"></button><div class="foglio-corpo"><h2 id="ft">Nuova spesa</h2><label class="campo campo-importo"><span>Quanto</span><input inputmode="decimal" placeholder="0,00"></label><label class="campo"><span>Per cosa</span><input></label><div class="fila" style="margin-top:14px"><button class="chip" aria-pressed="true">Cibo</button><button class="chip" aria-pressed="false">Casa</button><button class="chip" aria-pressed="false">Parcheggi</button></div></div><div class="foglio-azioni"><button class="btn">Annulla</button><button class="btn btn-primario">Salva</button></div></div></div>`);
+  const v = $('.velo'), via = async () => { await chiudiFoglio(v); v.remove(); };
+  trascinaFoglio($('.foglio', v), via);
+  v.onclick = (e) => { if (e.target === v || e.target.closest('.foglio-azioni button')) via(); };
+};
+document.querySelectorAll('.giorni button').forEach((b, n, tutti) => { b.onclick = () => {
+  const prima = [...tutti].findIndex((x) => x.getAttribute('aria-selected') === 'true');
+  h.dataset.verso = n < prima ? 'indietro' : 'avanti';
+  const fa = () => tutti.forEach((x, m) => x.setAttribute('aria-selected', String(m === n)));
+  document.startViewTransition ? document.startViewTransition(fa) : fa();
+}; });
+document.querySelectorAll('[aria-checked]').forEach((b) => { b.onclick = () => { vibra(); b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); }; });
+document.querySelectorAll('.chip[aria-pressed]').forEach((b) => { b.onclick = () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+contaFino($('#saldo'), 0, 12.5, (n) => n.toFixed(2).replace('.', ',') + ' €');
+galletto($('#gallo'));
+if (q.has('apertura')) apri();
+</script>
+</body>
+</html>

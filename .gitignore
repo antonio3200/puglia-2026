@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-emergenza
+.env
+.env.*
+!.env.example
+privato/
+collaudo/screenshot/
+test-results
+playwright-report
+supabase/.temp
+.dev-db
