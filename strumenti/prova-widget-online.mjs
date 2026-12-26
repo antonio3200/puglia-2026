@@ -9,7 +9,7 @@ const b = await chromium.launch({ executablePath: exe }), c = await b.newContext
 await c.addInitScript(() => localStorage.setItem('puglia-apertura', '1')); await c.grantPermissions(['clipboard-read', 'clipboard-write']); const p = await c.newPage(); p.setDefaultTimeout(9000);
 const vai = async (h) => { await p.evaluate((x) => { location.hash = '#/' + x; }, h); await p.waitForTimeout(900); };
 try {
-  await p.goto('https://antonio3200.github.io/puglia-2026/'); await p.getByLabel('Codice del gruppo').fill(CODICE); await p.locator('#app').getByRole('button', { name: 'Entra' }).click(); await p.getByRole('button', { name: /^Antonio/ }).click(); await p.waitForTimeout(2500); await p.keyboard.press('Escape');
+  await p.goto('https://vacanza-bari-2026.vercel.app/'); await p.getByLabel('Codice del gruppo').fill(CODICE); await p.locator('#app').getByRole('button', { name: 'Entra' }).click(); await p.getByRole('button', { name: /^Antonio/ }).click(); await p.waitForTimeout(2500); await p.keyboard.press('Escape');
   if (!(await p.locator('.barra-nav').count())) await p.locator('button.btn-primario').first().click(); await p.waitForSelector('.barra-nav');
   await vai('spese'); await p.locator('.btn-pollice').click(); await p.getByLabel('Importo in euro').fill('60'); await p.getByLabel('Per cosa').fill('Prova'); await p.locator('.foglio-azioni .btn-primario').click(); await p.waitForTimeout(4000);
   await vai('impostazioni'); await p.getByRole('button', { name: 'Crea il mio codice' }).click(); await p.getByRole('button', { name: 'Copia lo script' }).click(); const s = await p.evaluate(() => navigator.clipboard.readText()), cod = /['"]([A-Za-z0-9_-]{16,})['"]/.exec(s)?.[1];
