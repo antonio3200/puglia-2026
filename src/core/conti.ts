@@ -61,6 +61,20 @@ export function quote(s: Spesa): Partial<Record<PersonaId, number>> {
   return r;
 }
 
+/**
+ * Divide in proporzione alle "parti" di ciascuno: 2 parti pagano il doppio di 1. La somma è sempre il totale.
+ * I centesimi avanzati vanno a chi ci ha perso di più nell'arrotondamento; a pari merito vale lo stesso giro di "quote",
+ * quindi con una parte a testa il risultato è identico alla divisione in parti uguali.
+ */
+export function dividiInParti(centesimi: number, parti: Partial<Record<PersonaId, number>>): Partial<Record<PersonaId, number>> {
+  const chi = PERSONE.filter((p) => (parti[p] ?? 0) > 0), tutte = chi.reduce((t, p) => t + parti[p]!, 0);
+  if (!interoValido(centesimi) || centesimi < 0 || !chi.length || !chi.every((p) => interoValido(parti[p]))) throw new RangeError('La divisione in parti non è valida');
+  const righe = chi.map((p, i) => ({ p, base: Math.floor((centesimi * parti[p]!) / tutte), resto: (centesimi * parti[p]!) % tutte, giro: (i - (Math.floor(centesimi / chi.length) % chi.length) + chi.length) % chi.length }));
+  let avanzo = centesimi - righe.reduce((t, x) => t + x.base, 0);
+  for (const x of [...righe].sort((a, b) => b.resto - a.resto || a.giro - b.giro)) { if (avanzo <= 0) break; x.base++; avanzo--; }
+  return Object.fromEntries(righe.map((x) => [x.p, x.base]));
+}
+
 const attivi = <T extends { eliminato: boolean }>(v: readonly T[]) => v.filter((r) => !r.eliminato);
 
 /**

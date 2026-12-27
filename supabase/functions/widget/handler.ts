@@ -1,11 +1,13 @@
 // Il riquadro sulla schermata del telefono: prossima tappa e conti di una persona, in sola lettura.
 // Codice in "x-codice-widget" (meglio: non resta nei registri) o in ?c=. Con ?formato=testo risponde a righe, per KWGT.
 import { type Ambiente, json, rpc } from '../_shared/ambiente.ts';
-import { formattaEuro, riepilogo, testoSaldo } from '../_shared/conti.ts';
+import { bonifici, formattaEuro, riepilogo, saldi, testoSaldo } from '../_shared/conti.ts';
 import type { PersonaId, Rec } from '../_shared/tipi.ts';
 
 interface Tappa { titolo: string; inizio: string; fine: string; luogo: string }
-interface Dati { esito: 'ok' | 'sconosciuto' | 'troppe'; persona: PersonaId; persone: PersonaId[]; voci: Rec[]; prossime: Tappa[] }
+interface Dati { esito: 'ok' | 'sconosciuto' | 'troppe'; persona: PersonaId; persone: PersonaId[]; voci: Rec[]; prossime: Tappa[]; banda?: { consegnate: number; mia: string | null } }
+
+const nome = (p: string) => p[0]!.toUpperCase() + p.slice(1);
 
 const FUSO = 'Europe/Rome';
 const formato = (opz: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('it-IT', { timeZone: FUSO, ...opz });
@@ -43,8 +45,12 @@ export async function gestisci(req: Request, a: Ambiente, adesso = new Date()): 
   const t = adesso.getTime();
   const prossima = pulita(d.prossime.find((x) => Date.parse(x.inizio) > t));
   const inCorso = pulita(d.prossime.findLast((x) => Date.parse(x.inizio) <= t && Date.parse(x.fine) > t));
+  // il prossimo bonifico che riguarda questa persona
+  const mio = bonifici(saldi(spese, rimborsi)).filter((b) => b.da === d.persona || b.a === d.persona).sort((x, y) => y.centesimi - x.centesimi)[0];
+  const mossa = !mio ? '' : mio.da === d.persona ? `Dai ${formattaEuro(mio.centesimi)} a ${nome(mio.a)}` : `${nome(mio.da)} ti deve ${formattaEuro(mio.centesimi)}`;
   return rispondi(
-    { prossima, inCorso, pagato, media, saldo, testoSaldo: testoSaldo(saldo), aggiornato: adesso.toISOString() },
+    // tutte le tappe: senza rete il widget passa da solo alla successiva
+    { tappe: d.prossime.map(pulita), mossa, banda: d.banda ?? null, prossima, inCorso, pagato, media, saldo, testoSaldo: testoSaldo(saldo), aggiornato: adesso.toISOString() },
     [
       prossima ? `${quando(new Date(prossima.inizio), adesso)} ${prossima.titolo}` : 'Nessuna tappa in programma',
       prossima?.luogo ?? '',

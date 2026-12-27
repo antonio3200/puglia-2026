@@ -56,3 +56,18 @@
   --i-rosso:#DE4632; --i-rosso2:#A82B25; --i-oro:#F3BE5E; --i-oro2:#CF8636; --i-oro3:#8F522A;
   --i-latte:#FFFAEE; --i-legno:#B98150; --i-legno2:#7C5036;
 }
+/* I campi: il colore di sezione, con il suo accento e la sua trama */
+:root{--campo:#0B4C96;--campo-testo:#FFFFFF;--campo-testo-2:#D3E4F6;--trama:var(--trama-chianche);--misura:var(--misura-chianche);--trama-forza:.17}
+:root[data-tema="notte"]{--campo:#123A7C}
+:root[data-campo="oro"]{--campo:#F6B732;--campo-testo:#0E2145;--campo-testo-2:#3A3A3E;--trama:var(--trama-quadretti);--misura:var(--misura-quadretti);--trama-forza:.13}
+:root[data-campo="oro"][data-tema="giorno"]{--accento:#0E2145}
+:root[data-campo="oro"][data-tema="notte"]{--campo:#E3A52B}
+:root[data-campo="mare"]{--campo:#0A6C96;--campo-testo-2:#D0EAF5;--trama:var(--trama-onde);--misura:var(--misura-onde);--trama-forza:.24}
+:root[data-campo="mare"][data-tema="giorno"]{--accento:#0A6488;--sfondo:#E4F0F3;--superficie-2:#CFE3E9;--linea:#9FBFCA}
+:root[data-campo="mare"][data-tema="notte"]{--campo:#0D5678}
+:root[data-campo="verde"]{--campo:#55701B;--campo-testo-2:#E6EFCC;--trama:var(--trama-ulivo);--misura:var(--misura-ulivo);--trama-forza:.2}
+:root[data-campo="verde"][data-tema="giorno"]{--accento:#466011;--sfondo:#EDF1E4;--superficie-2:#DCE4CA;--linea:#B2BF97}
+:root[data-campo="verde"][data-tema="notte"]{--campo:#45591C}
+:root[data-campo="rosso"]{--campo:#B93426;--campo-testo-2:#FBDDD4;--trama:var(--trama-rosoni);--misura:var(--misura-rosoni);--trama-forza:.2}
+:root[data-campo="rosso"][data-tema="giorno"]{--accento:#A32A1E;--sfondo:#F6ECEA;--superficie-2:#EBD8D4;--linea:#D0AFA9}
+:root[data-campo="rosso"][data-tema="notte"]{--campo:#8E2D25}

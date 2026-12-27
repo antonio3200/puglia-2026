@@ -1,12 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { icona, type NomeIcona } from '../design/icone';
-import { illustrazione } from '../design/illustrazioni';
+import { illustrazione, miniatura } from '../design/illustrazioni';
 import { luminaria } from '../design/luminaria';
 import { contaFino } from '../design/effetti';
 import type { IllustrazioneId, Luogo, PersonaId } from '../tipi';
 import { formattaEuro } from '../core';
-import { apri, chiudi, foglio, messaggio, nomeDi, statoRete, store, uno, viaggio } from './stato';
+import { apri, chiudi, foglio, messaggio, nomeDi, pagina, statoRete, store, uno, viaggio, type Pagina } from './stato';
 
 export const Icona = ({ n, m = 22 }: { n: NomeIcona; m?: number }) => <span class="ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icona(n, m) }} />;
 export const Illustra = ({ id, alt, classe = 'scena' }: { id: IllustrazioneId; alt?: string; classe?: string }) => <div class={classe} role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} dangerouslySetInnerHTML={{ __html: illustrazione(id) }} />;
@@ -82,11 +82,17 @@ export function Persone({ scelte, cambia, tra, una, nome }: { scelte: PersonaId[
   );
 }
 export const Campo = ({ e, children, aiuto }: { e: string; children: ComponentChildren; aiuto?: string }) => <label class="campo"><span>{e}</span>{children}{aiuto && <small>{aiuto}</small>}</label>;
+/** La finestra ad arco in testa a ogni sezione */
+const FIGURE: Partial<Record<Pagina, IllustrazioneId>> = {
+  spese: 'tavola', mappa: 'torre-a-mare', altro: 'bari-vecchia', guida: 'polignano', biglietti: 'castel-del-monte', prenotazioni: 'panzerotto',
+  auto: 'strada', casa: 'casa', info: 'bari', storico: 'locorotondo', giochi: 'focaccia', impostazioni: 'alberobello',
+};
 export const Testata = ({ t, s, children, indietro }: { t: string; s?: ComponentChildren; children?: ComponentChildren; indietro?: boolean }) => (
-  <header class="testata">
+  <header class="testata" data-foto={!!FIGURE[pagina.value]}>
     {indietro && <a class="btn-icona" href="#/altro" aria-label="Torna ad Altro"><Icona n="indietro" /></a>}
     <div class="testata-testo"><h1>{t}</h1>{s && <p>{s}</p>}</div>
     {children}
+    {FIGURE[pagina.value] && <div class="testata-figura" aria-hidden="true" dangerouslySetInnerHTML={{ __html: miniatura(FIGURE[pagina.value]!) }} />}
   </header>
 );
 export const Vuoto = ({ icona: i, t, children }: { icona: NomeIcona; t: string; children?: ComponentChildren }) => <div class="vuoto"><Luci archi={3} accese={0} /><h3>{t}</h3>{children && <p>{children}</p>}</div>;

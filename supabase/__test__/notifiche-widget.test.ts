@@ -195,6 +195,7 @@ describe('widget', () => {
     expect(r).toEqual({
       prossima: { titolo: 'Panzerotto da Cosimo', inizio: expect.any(String), fine: expect.any(String), luogo: 'Pizzeria di Cosimo' },
       inCorso: { titolo: 'Trani', inizio: expect.any(String), fine: expect.any(String), luogo: 'Porto' },
+      tappe: expect.any(Array), mossa: expect.stringMatching(/ ti deve [\d,]+ €$/), banda: { consegnate: 0, mia: null },
       pagato: 5000, media: 1600, saldo: 3400, testoSaldo: 'Devi ricevere 34,00 €', aggiornato: '2026-12-29T16:00:00.000Z',
     });
     expect(new Date(r.prossima.inizio).toISOString()).toBe('2026-12-29T18:45:00.000Z');

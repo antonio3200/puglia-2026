@@ -26,7 +26,7 @@ export function toccoSegreto() {
 }
 
 const FRASI: [string, string][] = [
-  ['Buongiorno, un tavolo per cinque', 'Uè, sìm cìnghe. E tenìme fame da Vasto.'],
+  ['Buongiorno, siamo la prenotazione di prima', 'Uè, sìm nu. E tenìme fame da Vasto.'],
   ['Dov\'è il parcheggio?', 'Dove vedi il posto, quello non è.'],
   ['Quanto manca?', 'Cinque minuti. Nel senso barese: portati un libro.'],
   ['È buona questa focaccia', 'Traduzione non necessaria: annuire in silenzio e chiederne un\'altra.'],

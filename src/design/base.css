@@ -1,5 +1,6 @@
 @import "./font/font.css";
 @import "./tokens.css";
+@import "./trame.css";
 
 /* ---------- Reset e tipografia ---------- */
 *,*::before,*::after{box-sizing:border-box}

@@ -66,6 +66,11 @@ export interface Store {
   pianificaNotifiche(lista: NotificaPianificata[]): Promise<void>;
   creaCodiceWidget(): Promise<string>;
   revocaCodiceWidget(): Promise<void>;
+  banda(): Promise<StatoBanda>;
+  riscattaParte(): Promise<StatoBanda>;
+  consegnaParte(suono: string): Promise<StatoBanda>;
+  suonoBanda(strumento: string): Promise<string | null>;
+  telefonoPronto(via?: boolean): Promise<StatoBanda>;
   pubblicaWidget(prossime: ProssimaWidget[]): Promise<void>;
   eliminaTutto(codice: string): Promise<void>;
   /** ferma timer e connessioni (prove e ricarica a caldo) */
@@ -73,6 +78,17 @@ export interface Store {
 }
 
 /** Riga come la manda il database. */
+export interface StatoBanda {
+  adesso: string;
+  mia: { strumento: string; titolo: string; testo: string; registra: string; consegnata: boolean } | null;
+  prese: number;
+  /** strumento: quando è stato consegnato. Mai da chi, prima del concerto. */
+  suoni: Record<string, number>;
+  pronta: boolean;
+  telefoni: number;
+  attacco: string | null;
+  chi: Record<string, { persona: PersonaId; titolo: string }> | null;
+}
 interface Riga { tipo: TipoRecord; id: string; dati: Campi; eliminato: boolean; autore: PersonaId; aggiornato_il: string; versione: number }
 interface RigaStorico extends Effetto { op_id: string; tipo: TipoRecord; id: string; autore: PersonaId; quando: string; annullata: boolean; versione: number }
 interface Novita { esito: 'ok' | 'non_membro'; epoca: number; versione: number; azzera: boolean; altro: boolean; righe: Riga[]; rimossi: { tipo: TipoRecord; id: string }[] }
@@ -819,6 +835,13 @@ class StoreViaggio implements Store {
 
   creaCodiceWidget() { return this.chiedi((r) => r.rpc<string>('crea_codice_widget')); }
   revocaCodiceWidget() { return this.chiedi(async (r) => { await r.rpc('revoca_codice_widget'); }); }
+
+  // La banda: lo stato arriva sempre dal server, che è l'unico a sapere chi ha quale parte
+  banda() { return this.chiedi((r) => r.rpc<StatoBanda>('banda')); }
+  riscattaParte() { return this.chiedi((r) => r.rpc<StatoBanda>('riscatta_parte')); }
+  consegnaParte(suono: string) { return this.chiedi((r) => r.rpc<StatoBanda>('consegna_parte', { p_suono: suono })); }
+  suonoBanda(strumento: string) { return this.chiedi((r) => r.rpc<string | null>('suono_banda', { p_strumento: strumento })); }
+  telefonoPronto(via = false) { return this.chiedi((r) => r.rpc<StatoBanda>('telefono_pronto', { p_via: via })); }
 
   async chiudi() {
     this.chiuso = true;

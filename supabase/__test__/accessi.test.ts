@@ -9,7 +9,7 @@ afterAll(() => s.chiudi());
 beforeEach(() => s.azzera());
 
 const FUNZIONI_APP = ['applica', 'cambiamenti', 'storico', 'persone_libere', 'entra', 'esci', 'elimina_tutto', 'iscrivi_push', 'cancella_push',
-  'pianifica_notifiche', 'notifica_di_prova', 'crea_codice_widget', 'revoca_codice_widget', 'pubblica_widget'];
+  'pianifica_notifiche', 'notifica_di_prova', 'crea_codice_widget', 'revoca_codice_widget', 'pubblica_widget', 'banda', 'riscatta_parte', 'consegna_parte', 'suono_banda', 'telefono_pronto'];
 const FUNZIONI_SERVIZIO = ['file_da_cancellare', 'file_cancellati', 'prendi_notifiche', 'esito_notifiche', 'dati_widget'];
 
 describe('permessi, letti dal catalogo del database', () => {

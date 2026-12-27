@@ -6,6 +6,7 @@ import { carburantePrevisto, vociBudget, budgetPrevisto } from '../budget';
 import { giornoLungo, mostraOra } from '../tempo';
 import { elencoPrenotazioni } from '../prenotazioni';
 import { comprimi, leggiQr, pagine } from '../file';
+import { PreparaWidget } from './PreparaWidget';
 import { Campo, Esterno, Icona, Persone, Scelta, Testata, tel, useModulo, Vuoto, whatsapp } from '../pezzi';
 import { attivaPush, cambiaNome, GuidaInstalla, pushAttive } from './Avvio';
 import { tema, cambiaTema } from '../tema';
@@ -14,17 +15,19 @@ import type { NomeIcona } from '../../design/icone';
 export function Altro() {
   const docs = rec('documento').filter((d) => !d.dati.perSpesa).length, pren = elencoPrenotazioni().filter((p) => p.d.stato === 'da fare').length;
   const voci: [Pagina, NomeIcona, string, string][] = [
-    ['guida', 'telefono', 'Come funziona', 'L\'app in quattro passi, e il widget'],
+    ['banda', 'nota', 'La banda', 'Una parte segreta a testa, un gran finale insieme'],
+    ['guida', 'info', 'Come funziona', 'L\'app in quattro passi, e il widget'],
     ['biglietti', 'biglietto', 'Biglietti e documenti', docs ? `${docs} ${docs === 1 ? 'salvato' : 'salvati'}` : 'Foto, screenshot e PDF, anche senza rete'],
     ['prenotazioni', 'prenotazione', 'Prenotazioni', pren ? `${pren} ancora da fare` : 'Tutto sistemato'],
     ['auto', 'auto', 'Auto e bagagli', numeroAuto.value === 2 ? '2 auto, 6 persone' : '1 auto, 5 persone'],
     ['casa', 'casa', 'Casa', 'Indirizzo, Wi-Fi, lista della spesa'],
-    ['info', 'info', 'Info utili', 'Numeri, farmacie, parcheggi, ZTL'],
+    ['info', 'farmacia', 'Info utili', 'Numeri, farmacie, parcheggi, ZTL'],
     ['storico', 'storico', 'Chi ha cambiato cosa', 'Ogni modifica si può annullare'],
     ['giochi', 'stella', 'Campanile', 'Pescara contro Bari, da veri signori'],
     ['impostazioni', 'gruppo', 'Impostazioni', 'Fabiana, notifiche, tema'],
   ];
-  return <><Testata t="Altro" /><ul class="indice">{voci.map(([p, i, t, s]) => <li key={p}><a href={`#/${p}`}><Icona n={i} m={26} /><span><strong>{t}</strong><small>{s}</small></span><Icona n="avanti" m={18} /></a></li>)}</ul></>;
+  const campo: Partial<Record<Pagina, string>> = { biglietti: 'rosso', prenotazioni: 'rosso', auto: 'verde', casa: 'mare', giochi: 'rosso', banda: 'oro' };
+  return <><Testata t="Altro" s="Biglietti, auto, casa e il resto" /><ul class="indice">{voci.map(([p, i, t, s]) => <li key={p}><a href={`#/${p}`} data-tinta={campo[p] ?? 'blu'}><Icona n={i} m={24} /><span><strong>{t}</strong><small>{s}</small></span><Icona n="avanti" m={18} /></a></li>)}</ul></>;
 }
 
 // ---------------- Biglietti
@@ -252,14 +255,6 @@ export function ImpostazioniVista() {
       <section class="sezione"><h2>App</h2><div class="fila azioni"><button class="btn" onClick={() => { void navigator.clipboard?.writeText(location.origin + import.meta.env.BASE_URL); dillo('Link copiato'); }}><Icona n="copia" />Copia il link per il gruppo</button><button class="btn" onClick={() => apri('Metti l\'app sul telefono', <GuidaInstalla />)}><Icona n="scarica" />Come si installa</button><button class="btn" onClick={() => apri('Esci', <Esci />)}>Esci</button><button class="btn" onClick={() => apri('Elimina tutti i dati', <EliminaTutto />)}><Icona n="cestino" />Elimina i dati del viaggio</button></div></section>
     </>
   );
-}
-import { formulaKwgt, scriptWidget } from '../widget-script';
-export function PreparaWidget() {
-  const [codW, setCodW] = useState('');
-  return <><p>Facoltativo, serve un'app gratuita di appoggio.</p><div class="fila azioni"><button class="btn" onClick={async () => { try { setCodW(await store.creaCodiceWidget()); } catch { dillo('Serve la rete'); } }}><Icona n="chiave" />Crea il mio codice</button><button class="btn" onClick={async () => { try { await store.revocaCodiceWidget(); setCodW(''); dillo('Codice revocato'); } catch { dillo('Serve la rete'); } }}>Revoca</button></div>{codW && <IstruzioniWidget c={codW} />}</>;
-}
-function IstruzioniWidget({ c }: { c: string }) {
-  return <div class="istruzioni"><h3>iPhone, con Scriptable</h3><ol><li>Installa Scriptable dall'App Store.</li><li>Copia lo script qui sotto.</li><li>In Scriptable tocca + e incolla.</li><li>Tieni premuta la schermata Home, aggiungi il widget Scriptable.</li><li>Tieni premuto il widget, Modifica, e scegli lo script.</li></ol><button class="btn btn-primario" onClick={() => { void navigator.clipboard?.writeText(scriptWidget(c)); dillo('Script copiato'); }}><Icona n="copia" />Copia lo script</button><h3>Android, con KWGT</h3><ol><li>Installa KWGT, basta la versione gratuita.</li><li>Aggiungi alla schermata Home un widget KWGT vuoto e toccalo.</li><li>Crea da zero, tocca + e scegli Testo.</li><li>Nel campo Testo incolla la formula copiata qui sotto.</li><li>Salva con l'icona in alto.</li></ol><button class="btn" onClick={() => { void navigator.clipboard?.writeText(formulaKwgt(c)); dillo('Formula copiata'); }}><Icona n="copia" />Copia la formula</button><p class="piccolo">Il codice è già dentro script e formula e mostra solo i tuoi dati. Il telefono decide quando aggiornare: può essere in ritardo di vari minuti.</p></div>;
 }
 function Esci() { return <><p>Su questo telefono spariscono dati e biglietti salvati. Per rientrare basta scegliere di nuovo il tuo nome.</p>{statoRete.value.inCoda > 0 && <p class="avviso" data-tono="attenzione"><Icona n="avviso" /><span>Hai {statoRete.value.inCoda} modifiche non ancora inviate: uscendo si perdono.</span></p>}<div class="foglio-azioni"><button class="btn" onClick={chiudi}>Resto</button><button class="btn btn-primario" onClick={async () => { await store.esci({ perdiModifiche: true }); chiudi(); vai('oggi'); }}>Esci</button></div></>; }
 function EliminaTutto() {

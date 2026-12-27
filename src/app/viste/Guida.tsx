@@ -7,7 +7,7 @@ import { Esterno, Icona, Illustra, Luci, Testata } from '../pezzi';
 import { GUIDE, type Guida, type Vedi } from '../../dati/guide';
 import { coriandoli, vibra } from '../../design/effetti';
 import { GuidaInstalla } from './Avvio';
-import { PreparaWidget } from './Altro';
+import { AnteprimaWidget, PreparaWidget } from './PreparaWidget';
 
 /** Il racconto vale solo se la tappa porta ancora nel posto per cui è stato scritto */
 export const guidaDi = (v: Voce): Guida | undefined => { const g = GUIDE[v.id]; return g && g.luogo === v.luogo?.id && v.titolo === (v.base?.titolo ?? v.titolo) ? g : undefined; };
@@ -129,14 +129,10 @@ export function ComeFunziona() {
       </section>
       <section class="sezione">
         <h2>Il widget</h2>
-        <div class="widget-finto" aria-hidden="true"><div><small>Tra 40 minuti</small><strong>Cattedrale di Trani</strong><small>Devi dare 12,40 €</small></div><i /><i /><i /><i /></div>
-        <p>È un riquadro da tenere sulla schermata Home, come quello del meteo. Mostra la prossima tappa e il tuo saldo senza aprire l'app. I dati nell'immagine sono di esempio.</p>
-        <p><strong>Non è obbligatorio.</strong> L'app fa già tutto da sola: il widget serve solo a risparmiare un tocco. Richiede un'altra app gratuita, Scriptable su iPhone o KWGT su Android, e qualche minuto per prepararlo.</p>
-        <div class="fila azioni">
-          <Esterno class="btn" h="https://apps.apple.com/it/app/scriptable/id1405459188"><Icona n="scarica" />Scriptable, iPhone</Esterno>
-          <Esterno class="btn" h="https://play.google.com/store/apps/details?id=org.kustom.widget"><Icona n="scarica" />KWGT, Android</Esterno>
-          {store.modalita === 'condivisa' && <button class="btn btn-primario" onClick={() => apri('Prepara il widget', <PreparaWidget />)}><Icona n="chiave" />Preparalo passo per passo</button>}
-        </div>
+        <AnteprimaWidget />
+        <p>Un riquadro sulla schermata Home, come quello del meteo: prossima tappa, saldo e gli archi della giornata che si accendono. Qui sopra c'è il tuo, con i dati di adesso.</p>
+        <p>Si può anche farne a meno: l'app fa già tutto. Serve un'app gratuita di appoggio e cinque minuti.</p>
+        {store.modalita === 'condivisa' && <button class="btn btn-primario btn-largo" onClick={() => apri('Prepara il widget', <PreparaWidget />)}>Metti il mio sulla Home</button>}
       </section>
     </>
   );

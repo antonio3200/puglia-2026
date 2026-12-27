@@ -38,6 +38,8 @@ export async function avviaServer({ porta = 54999, codice = 'PROVA-2026', durata
   for (const f of readdirSync(qui('migrations')).filter((x) => x.endsWith('.sql')).sort()) {
     await pg.exec(readFileSync(qui(`migrations/${f}`), 'utf8'));
   }
+  // le parti vere stanno solo nel database: qui bastano testi finti
+  await pg.exec(`insert into privato.missioni select s || n, s, 'Prova ' || n, 'Testo di prova per ' || s || '.', 'Un suono qualsiasi.' from unnest(array['grancassa', 'rullante', 'piatti', 'clarinetto', 'flicorno', 'bombardino']) s, generate_series(1, 2) n`);
   const firmaJwt = randomBytes(32);
   const chiaveSegreta = `sb_secret_${randomBytes(12).toString('hex')}`;
   const segreto = randomBytes(16).toString('hex');
@@ -51,7 +53,7 @@ export async function avviaServer({ porta = 54999, codice = 'PROVA-2026', durata
   const azzera = async () => {
     await pg.exec(`
       truncate public.record, public.operazioni, privato.membri, privato.tentativi, privato.file_da_cancellare, privato.iscrizioni_push,
-        privato.notifiche, privato.notifiche_inviate, privato.codici_widget, privato.programma_widget, storage.objects, net.richieste;
+        privato.notifiche, privato.notifiche_inviate, privato.codici_widget, privato.programma_widget, privato.banda, privato.concerti, storage.objects, net.richieste;
       delete from auth.users;
       update privato.persone set codice_hash = null;
       update privato.viaggi set epoca = epoca + 1;`);

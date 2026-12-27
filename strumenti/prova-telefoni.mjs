@@ -12,7 +12,7 @@ const vai = async (t, h) => { await t.p.evaluate((x) => { location.hash = '#/' +
 const entra = async (t, chi) => { const { p } = t; await p.goto(`${U}?ora=2026-12-29T14:40`); await p.getByRole('button', { name: new RegExp('^' + chi) }).click(); await p.waitForTimeout(1500 * LENTO); await p.screenshot({ path: `${dir}/scelto-${chi}.png` });
   ok(`${chi}: nessun codice`, !(await p.getByText(/codice personale/i).count()));
   if (!(await p.locator('.barra-nav').count())) await p.locator('button.btn-primario').first().click(); await p.waitForSelector('.barra-nav'); };
-const spesa = async (t, imp, nome) => { await vai(t, 'spese'); await t.p.locator('.btn-pollice').click(); await t.p.getByLabel('Importo in euro').fill(imp); await t.p.getByLabel('Per cosa').fill(nome); await t.p.locator('.foglio-azioni .btn-primario').click(); await t.p.waitForTimeout(700); };
+const spesa = async (t, imp, nome) => { await vai(t, 'spese'); await t.p.locator('.btn-pollice').click(); await t.p.getByLabel('Importo in euro').fill(imp); await t.p.getByLabel('Perché').fill(nome); await t.p.locator('.foglio-azioni .btn-primario').click(); await t.p.waitForTimeout(700); };
 const conta = (t, testo) => t.p.locator('.pagina').getByText(testo, { exact: true }).count();
 try {
   const A = await telefono('A'), B = await telefono('B');

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PersonaId, Rec, Rimborso, Spesa } from '../../tipi';
 import {
-  PERSONE, bonifici, csvSpese, formattaEuro, leggiEuro, quote, riepilogo, saldi, testoSaldo,
+  PERSONE, bonifici, csvSpese, dividiInParti, formattaEuro, leggiEuro, quote, riepilogo, saldi, testoSaldo,
 } from '../conti';
 
 const CINQUE: PersonaId[] = ['antonio', 'valentina', 'filippo', 'giulio', 'raffaella'];
@@ -260,6 +260,18 @@ describe('euro', () => {
     expect(testoSaldo(-1600)).toBe('Devi dare 16,00 €');
     expect(testoSaldo(0)).toBe('Sei in pari');
   });
+});
+
+describe('divisione in parti', () => {
+  const uno = (chi: PersonaId[]) => Object.fromEntries(chi.map((p) => [p, 1]));
+  it('una parte a testa è identica alle parti uguali', () => {
+    for (let c = 1; c < 3000; c++) for (const chi of [SEI, CINQUE, SEI.slice(1, 4), SEI.slice(2, 4)]) expect(dividiInParti(c, uno(chi))).toEqual(quote(spesa({ centesimi: c, partecipanti: chi }).dati));
+  });
+  it('due parti pagano il doppio e la somma torna sempre', () => {
+    expect(dividiInParti(9000, { antonio: 2, filippo: 1 })).toEqual({ antonio: 6000, filippo: 3000 });
+    for (let c = 1; c < 4000; c += 3) { const q = dividiInParti(c, { antonio: 2, valentina: 1, giulio: 3, fabiana: 1 }); expect(Object.values(q).reduce((a, b) => a + b!, 0)).toBe(c); for (const [p, n] of [['antonio', 2], ['valentina', 1], ['giulio', 3]] as const) expect(Math.abs(q[p]! - (c * n) / 7)).toBeLessThan(1); }
+  });
+  it('rifiuta divisioni senza senso', () => { for (const x of [{}, { antonio: 0 }, { antonio: 1.5 }]) expect(() => dividiInParti(100, x)).toThrow(RangeError); });
 });
 
 describe('csv', () => {

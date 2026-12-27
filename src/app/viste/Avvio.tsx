@@ -2,7 +2,7 @@ import { signal } from '@preact/signals';
 import { useState } from 'preact/hooks';
 import type { PersonaId } from '../../tipi';
 import { apri, chiudi, dillo, io, messaggio, momento, nomeDi, statoRete, store, vai, viaggio } from '../stato';
-import { Icona, Luci } from '../pezzi';
+import { Icona, Luci, Tondo } from '../pezzi';
 
 // ---- installazione e preparazione offline
 export const offlinePronta = signal(false);
@@ -68,7 +68,7 @@ export function Accesso() {
   const entra = async (persona: PersonaId) => {
     if (attesa) return;
     setAttesa(persona); setErrore('');
-    try { await store.entra({ persona }); vai('oggi'); dillo(`Nome scelto: ${nomeDi(persona)}`, () => void cambiaNome(), 'Non sono io'); }
+    try { vai('oggi'); await store.entra({ persona }); dillo(`Nome scelto: ${nomeDi(persona)}`, () => void cambiaNome(), 'Non sono io'); }
     catch (e) { setErrore(!navigator.onLine ? 'Per il primo accesso serve la rete.' : e instanceof Error ? e.message : 'Qualcosa non va, riprova.'); }
     setAttesa(undefined);
   };
@@ -77,7 +77,7 @@ export function Accesso() {
       <Luci archi={5} accese={attesa ? 5 : 3} />
       <h1>{viaggio.titolo}</h1>
       <p>Chi sei?</p>
-      <ul class="chi-sei">{viaggio.persone.map((p) => <li key={p.id}><button class="btn btn-largo" disabled={!!attesa} onClick={() => void entra(p.id)}><Icona n="persona" />{p.nome}</button></li>)}</ul>
+      <ul class="chi-sei">{viaggio.persone.map((p) => <li key={p.id}><button disabled={!!attesa} aria-busy={attesa === p.id} onClick={() => void entra(p.id)}><Tondo p={p.id} />{p.nome}</button></li>)}</ul>
       {errore && <p class="avviso" data-tono="attenzione" role="alert"><Icona n="avviso" /><span>{errore}</span></p>}
     </main>
   );

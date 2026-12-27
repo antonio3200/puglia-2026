@@ -14,6 +14,7 @@ import { ModuloSpesa } from './Spese';
 import { Preparazione } from './Avvio';
 import { Galletto } from './Giochi';
 import { TreGiorni } from './Guida';
+import { InvitoBanda } from './Banda';
 
 const TAPPE_METEO = ['Trani', 'Bari', 'Polignano a Mare', 'Alberobello', 'Locorotondo', 'Barletta'];
 export const meteo = signal(leggiMeteo());
@@ -88,6 +89,7 @@ export function Oggi() {
   return (
     <>
             <Widget />
+      <InvitoBanda />
       {fase === 'prima' && <TreGiorni />}
       {fase === 'prima' && urgenti > 0 && <section class="sezione"><h2>Da prenotare subito</h2><ul class="lista">{daFare.slice(0, 3).map(({ id, d, voce }) => <li class="riga" key={id}><span class="riga-testo"><strong>{d.titolo}</strong><small>{voce ? `${giornoLungo(voce.giorno)}, ${mostraOra(voce.inizio)}` : ''}{d.chi ? `, ci pensa ${nomeDi(d.chi)}` : ''}</small></span><button class="btn" onClick={() => vai('prenotazioni')}>Vedi</button></li>)}</ul></section>}
       {fase === 'finito' ? (

@@ -13,13 +13,16 @@ import { Spese } from './viste/Spese';
 import { Mappa } from './viste/Mappa';
 import { Altro, Auto, Biglietti, Casa, ImpostazioniVista, Info, Prenotazioni, Storico } from './viste/Altro';
 import { Giochi, toccoSegreto, trasferta } from './viste/Giochi';
+import { Banda } from './viste/Banda';
 import { Accesso, offlinePronta } from './viste/Avvio';
 import { avviaPianificazione } from './pianifica';
 import { FoglioVoce } from './viste/Itinerario';
 import type { NomeIcona } from '../design/icone';
 import type { ComponentType } from 'preact';
 
-const VISTE: Record<string, ComponentType> = { oggi: Oggi, itinerario: Itinerario, spese: Spese, mappa: Mappa as ComponentType, altro: Altro, biglietti: Biglietti, prenotazioni: Prenotazioni, auto: Auto, casa: Casa, info: Info, storico: Storico, impostazioni: ImpostazioniVista, giochi: Giochi, guida: ComeFunziona };
+const VISTE: Record<string, ComponentType> = { oggi: Oggi, itinerario: Itinerario, spese: Spese, mappa: Mappa as ComponentType, altro: Altro, biglietti: Biglietti, prenotazioni: Prenotazioni, auto: Auto, casa: Casa, info: Info, storico: Storico, impostazioni: ImpostazioniVista, giochi: Giochi, guida: ComeFunziona, banda: Banda };
+/** Ogni sezione ha il colore di una lampadina: si riconosce prima di leggere il titolo */
+const CAMPI: Partial<Record<Pagina, string>> = { spese: 'oro', mappa: 'mare', casa: 'mare', auto: 'verde', prenotazioni: 'rosso', biglietti: 'rosso', giochi: 'rosso' };
 const NAV: [Pagina, NomeIcona, string][] = [['oggi', 'oggi', 'Oggi'], ['itinerario', 'itinerario', 'Programma'], ['spese', 'spese', 'Spese'], ['mappa', 'mappa', 'Mappa'], ['altro', 'altro', 'Altro']];
 
 import { ComeFunziona } from './viste/Guida';
@@ -28,10 +31,11 @@ function App() {
   useEffect(() => { document.documentElement.dataset.trasferta = String(trasferta.value); }, [trasferta.value]);
   if (!sessione.value) return <><Accesso /><Foglio /><Brindisi /></>;
   const V = VISTE[pagina.value] ?? Oggi, p = pagina.value in VISTE ? pagina.value : 'oggi';
-  const attiva = NAV.some(([k]) => k === p) ? p : 'altro';
+  document.documentElement.dataset.campo = CAMPI[p as Pagina] ?? 'blu';
+  const attiva = NAV.some(([k]) => k === p) ? p : p === 'banda' ? 'oggi' : 'altro';
   return (
     <>
-      {p !== 'oggi' && <div class="rete-angolo"><StatoRete /></div>}
+      {p !== 'oggi' && p !== 'banda' && <div class="rete-angolo"><StatoRete /></div>}
       <main key={p} class={`pagina pagina-${p}`} onClick={(e) => { if ((e.target as HTMLElement).closest('.widget-luci')) toccoSegreto(); }}><V /></main>
       <nav class="barra-nav" aria-label="Sezioni" style={{ '--qui': NAV.findIndex(([k]) => k === attiva) }}><i class="nav-arco" aria-hidden="true" />{NAV.map(([k, i, t]) => <a key={k} href={`#/${k}`} aria-current={k === attiva ? 'page' : undefined}><Icona n={i} m={24} /><span>{t}</span></a>)}</nav>
       <Foglio /><Brindisi />
