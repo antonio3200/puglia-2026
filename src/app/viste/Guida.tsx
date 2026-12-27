@@ -4,6 +4,7 @@ import { apri, dillo, giornoAttivo, giorni, momento, programma, store, vai, viag
 import type { Voce } from '../programma';
 import { durataTesto, giornoLungo, mostraOra } from '../tempo';
 import { Esterno, Icona, Illustra, Luci, Testata } from '../pezzi';
+import { FOTO } from '../../dati/foto';
 import { GUIDE, type Guida, type Vedi } from '../../dati/guide';
 import { coriandoli, vibra } from '../../design/effetti';
 import { GuidaInstalla } from './Avvio';
@@ -19,6 +20,18 @@ const segna = (k: string, si: boolean) => { const s = new Set(visti.value); if (
 export const vistiDi = (id: string, g: Guida) => g.vedi.filter((x) => visti.value.has(`${id}:${x.id}`)).length;
 
 const portami = (x: Vedi) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${encodeURIComponent(x.cerca)}`;
+
+/** La foto vera del posto, con chi l'ha scattata: serve a riconoscerlo da lontano */
+function Foto({ k, nome }: { k: string; nome: string }) {
+  const f = FOTO[k], [rotta, setRotta] = useState(false);
+  if (!f || rotta) return null;
+  return (
+    <figure class="sosta-foto" data-alta={!!f.alta}>
+      <img src={`${import.meta.env.BASE_URL}foto/${k.replace(':', '-')}.webp`} alt={f.cosa ?? nome} width={f.alta ? 640 : 720} height={f.alta ? 800 : 480} loading="lazy" decoding="async" style={{ backgroundColor: f.fondo }} onError={() => setRotta(true)} />
+      <figcaption>{f.cosa ? `${f.cosa}. ` : ''}Foto di <Esterno h={f.pagina}>{f.autore}</Esterno>, {f.lurl ? <Esterno h={f.lurl}>{f.licenza}</Esterno> : f.licenza}, ritagliata</figcaption>
+    </figure>
+  );
+}
 
 /** Cosa vedere, in ordine di cammino. Ogni "Visto" accende un arco della luminaria */
 export function Percorso({ v, g }: { v: Voce; g: Guida }) {
@@ -38,6 +51,7 @@ export function Percorso({ v, g }: { v: Voce; g: Guida }) {
                 <span class="sosta-numero" aria-hidden="true">{si ? <Icona n="spunta" m={20} /> : i + 1}</span>
                 <div class="sosta-corpo">
                   <h4>{x.nome}</h4><small>{x.min} minuti</small>
+                  <Foto k={k} nome={x.nome} />
                   <p>{x.testo}</p>
                   {x.storia && <p class="sosta-storia">{x.storia}</p>}
                   {x.pratico && <p class="sosta-pratico"><Icona n="info" m={18} /><span>{x.pratico}</span></p>}

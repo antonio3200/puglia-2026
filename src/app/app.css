@@ -414,3 +414,11 @@ body{background:transparent}
 :root[data-tema="notte"] .invito-banda{background:#1B3A78}
 .pagina p a:not([class]),.pagina summary{color:var(--accento)}
 .prenotazioni>li:first-child{border-top:0;padding-top:0}
+
+/* ---------- Foto delle soste ---------- */
+.sosta-foto{margin:10px 0 0}
+.sosta-foto img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--raggio)}
+.sosta-foto figcaption{margin-top:5px;font-size:.8125rem;line-height:1.35;color:var(--testo-2)}
+.sosta-foto figcaption a{color:inherit}
+:root[data-tema="notte"] .sosta-foto img{filter:brightness(.88)}
+.sosta-foto[data-alta="true"] img{aspect-ratio:4/5}

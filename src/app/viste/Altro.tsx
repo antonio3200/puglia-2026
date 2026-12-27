@@ -195,7 +195,6 @@ export function Casa() {
     <>
       <Testata indietro t={c.nome ?? 'La casa'} s="Vicino a Torre a Mare, due notti" />
       {!c.indirizzo && <p class="avviso" data-tono="attenzione"><Icona n="avviso" /><span>Manca l'indirizzo esatto. Per ora la mappa usa Bari-San Giorgio, posizione approssimativa. Ce l'ha chi ha prenotato.</span></p>}
-      {scenario.value === 'sei' && <p class="avviso" data-tono="attenzione"><Icona n="persona" /><span>La prenotazione è per 5: con Fabiana va aggiunto il sesto ospite, prima di partire.</span></p>}
       <section class="sezione"><dl class="fatti">{piene.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}<button class="btn-icona" aria-label={`Copia ${k}`} onClick={() => { void navigator.clipboard?.writeText(v!); dillo('Copiato'); }}><Icona n="copia" m={18} /></button></dd></div>)}</dl>
         <div class="fila azioni"><Esterno class="btn btn-primario" h={c.indirizzo ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.indirizzo)}` : luogo?.mappe ?? '#'}><Icona n="naviga" />Portami a casa</Esterno><button class="btn" onClick={() => apri('Dati della casa', <ModuloCasa c={c} />)}><Icona n="modifica" />{piene.length ? 'Modifica' : 'Inserisci i dati'}</button>{c.telefonoHost && <a class="btn" href={tel(c.telefonoHost)}><Icona n="telefono" />Host</a>}{c.link && <Esterno class="btn" h={c.link}><Icona n="sito" />Annuncio</Esterno>}</div>
       </section>

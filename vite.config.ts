@@ -16,7 +16,7 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       injectManifest: {
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2,json}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,webp,woff2,json}'],
         maximumFileSizeToCacheInBytes: 4_000_000,
       },
       manifest: {
