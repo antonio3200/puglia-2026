@@ -8,7 +8,7 @@ export type Stato = 'verificato' | 'da confermare';
 
 // ---------- Contenuti (src/dati/viaggio.json, sola lettura, pubblici) ----------
 
-export interface Persona { id: PersonaId; nome: string; inForse?: boolean }
+export interface Persona { id: PersonaId; nome: string; daCasa?: boolean }
 
 export interface OrarioGiorno {
   fasce: [Ora, Ora][]; // vuoto = chiuso

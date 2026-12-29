@@ -40,7 +40,7 @@ describe('script per iPhone', () => {
 
   it('mostra la prossima tappa, il saldo, la mossa e gli archi del giorno', async () => {
     const r = await gira('medium', '2026-12-29T18:00:00Z');
-    expect(r.testo).toContain('Panzerotto'); expect(r.testo).toContain('Ricevi 34,00 €'); expect(r.testo).toContain('Valentina ti deve'); expect(r.testo).toContain('Banda: 3 su 6');
+    expect(r.testo).toContain('Panzerotto'); expect(r.testo).toContain('Ricevi 34,00 €'); expect(r.testo).toContain('Valentina ti deve'); expect(r.testo).toContain('Banda: 3 su 4');
     expect([r.archi, r.accesi]).toEqual([2, 1]);
   });
   it('senza rete va avanti da solo con i dati salvati e lo dice', async () => {

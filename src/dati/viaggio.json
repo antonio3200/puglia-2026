@@ -5,11 +5,13 @@
   "persone": [
     {
       "id": "antonio",
-      "nome": "Antonio"
+      "nome": "Antonio",
+      "daCasa": true
     },
     {
       "id": "valentina",
-      "nome": "Valentina"
+      "nome": "Valentina",
+      "daCasa": true
     },
     {
       "id": "filippo",
@@ -25,8 +27,7 @@
     },
     {
       "id": "fabiana",
-      "nome": "Fabiana",
-      "inForse": true
+      "nome": "Fabiana"
     }
   ],
   "giorni": [
@@ -2133,7 +2134,7 @@
       "prenotare": {
         "entro": "2026-12-27",
         "priorita": 2,
-        "nota": "Tavolo per 6 alle 13:00"
+        "nota": "Tavolo per 4 alle 13:00"
       }
     },
     {
@@ -2433,7 +2434,7 @@
       "prenotare": {
         "entro": "2026-12-27",
         "priorita": 1,
-        "nota": "Tavolo per 6 alle 19:30"
+        "nota": "Tavolo per 4 alle 19:30"
       }
     },
     {

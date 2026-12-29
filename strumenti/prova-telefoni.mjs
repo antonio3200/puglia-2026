@@ -16,7 +16,7 @@ const spesa = async (t, imp, nome) => { await vai(t, 'spese'); await t.p.locator
 const conta = (t, testo) => t.p.locator('.pagina').getByText(testo, { exact: true }).count();
 try {
   const A = await telefono('A'), B = await telefono('B');
-  const A2 = await telefono('A2'); await A.p.goto(U); await A.p.getByText('Chi sei?').waitFor(); ok('dal link corto si vedono subito i sei nomi', (await A.p.locator('.chi-sei button').count()) === 6 && !(await A.p.locator('input').count())); await A.p.screenshot({ path: `${dir}/ingresso.png` });
+  const A2 = await telefono('A2'); await A.p.goto(U); await A.p.getByText('Chi sei?').waitFor(); ok('dal link corto si vedono subito i quattro nomi', (await A.p.locator('.chi-sei button').count()) === 4 && !(await A.p.locator('input').count())); await A.p.screenshot({ path: `${dir}/ingresso.png` });
   const premi = async (n) => { await A2.p.getByRole('button', { name: n }).click(); await A2.p.getByText('Chi sei?').waitFor(); };
   await A2.p.goto(U); await A2.p.getByRole('button', { name: /^Filippo/ }).click(); await A2.p.getByText('Nome scelto: Filippo').waitFor(); await A2.p.screenshot({ path: `${dir}/nome-sbagliato.png` }); await premi('Non sono io'); ok('nome sbagliato: si torna alla scelta', true);
   await A2.p.getByRole('button', { name: /^Filippo/ }).click(); await A2.p.waitForSelector('.barra-nav'); await vai(A2, 'impostazioni'); await A2.p.screenshot({ path: `${dir}/impostazioni.png` }); await premi(/Non sono Filippo/); ok('cambio nome anche dalle impostazioni', true);
@@ -38,12 +38,8 @@ try {
   for (const t of [A, B]) await t.c.setOffline(false); await A.p.waitForTimeout(5000 * LENTO);
   for (const t of [A, B]) { await vai(t, 'spese'); ok(`${t.nome}: ogni spesa una volta sola`, (await conta(t, 'Offline di A')) === 1 && (await conta(t, 'Offline di B')) === 1 && (await conta(t, 'Taralli')) === 1); }
   ok('totale uguale sui due telefoni', (await A.p.locator('.pagina').innerText()).includes('100,00') && (await B.p.locator('.pagina').innerText()).includes('100,00')); await B.p.screenshot({ path: `${dir}/fine-spese-B.png` });
-  // Fabiana non cambia le spese già fatte
-const saldi = async () => { await vai(A, 'spese'); return JSON.stringify((await A.p.locator('.saldo').allInnerTexts()).filter((x) => !/Fabiana/.test(x))); };
-  const cambia = async () => { await vai(A, 'impostazioni'); await A.p.getByRole('switch').first().click(); await A.p.waitForTimeout(1500 * LENTO); };
-  const quanti = async (n) => { await B.p.waitForTimeout(1500 * LENTO); await vai(B, 'prenotazioni'); return new RegExp(`${n} persone`).test(await B.p.locator('.pagina').innerText()); };
-  const prima = await saldi(); ok('si parte in 6', await quanti(6)); await vai(B, 'auto'); const auto = await B.p.locator('.pagina').innerText(); ok('Skoda Yeti e Toyota Yaris, 3 per auto', /Skoda Yeti\s+Antonio, Valentina, Giulio/.test(auto) && /Toyota Yaris\s+Filippo, Raffaella, Fabiana|Toyota Yaris\s+Fabiana, Raffaella, Filippo/.test(auto)); await B.p.screenshot({ path: `${dir}/auto-B.png` });
-  await cambia(); ok('B passa a 5 persone', await quanti(5)); ok('togliere Fabiana non cambia i saldi', (await saldi()) === prima); await cambia(); ok('B torna a 6 persone', await quanti(6)); ok('rimetterla non cambia i saldi', (await saldi()) === prima);
+  // partono in quattro con una sola auto; Antonio segue da casa
+  await vai(B, 'prenotazioni'); ok('si parte in 4', /4 persone/.test(await B.p.locator('.pagina').innerText())); await vai(B, 'auto'); const auto = await B.p.locator('.pagina').innerText(); ok('tutti sulla Yeti', /Skoda Yeti\s+Filippo, Giulio, Raffaella, Fabiana/.test(auto) && !/Yaris/.test(auto)); await B.p.screenshot({ path: `${dir}/auto-B.png` });
   // spostando un'attività cambia la prossima
   await vai(A, 'itinerario'); await A.p.getByRole('button', { name: 'Ritardo', exact: true }).click(); await A.p.locator('.foglio .btn-primario').click(); await A.p.waitForTimeout(2500); await vai(B, 'oggi'); await B.p.waitForTimeout(800); ok('il ritardo sposta la prossima tappa su B', /16:00/.test(await B.p.locator('.widget').innerText()));
 } catch (e) { err.push('SCRIPT ' + e.message.slice(0, 500)); for (const [i, c] of b.contexts().entries()) await c.pages()[0]?.screenshot({ path: `${dir}/errore-${i}.png` }).catch(() => {}); }

@@ -48,15 +48,16 @@ const luci = (p: Punto[], colore: string, on: boolean, w = 4.6) => on
   : `<path d="${lampade(p)}" stroke="var(--i-calce3)" stroke-width="${w * 0.66}" stroke-linecap="round" opacity=".8"/>`;
 const tra = (a: Punto, b: Punto, n: number): Punto[] => Array.from({ length: n }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / (n - 1), a[1] + ((b[1] - a[1]) * i) / (n - 1)]);
 
-export function cassarmonica(presenti: readonly Strumento[]): string {
-  const c = (s: Strumento) => presenti.includes(s), tutti = presenti.length === 6;
+/** Con la banda al completo si accendono tutte le luci, anche sopra i leggii di chi manca */
+export function cassarmonica(presenti: readonly Strumento[], posti = 6): string {
+  const tutti = presenti.length >= posti, c = (s: Strumento) => tutti || presenti.includes(s);
   const su = 128, r = LATO / 2 - 3;
   let fondo = '', davanti = '', gente = '';
   PALCO.forEach((s, i) => {
     const x = centro(i), on = c(s), col = COLORI[i % 4]!;
     fondo += `<path d="M${x - r - 3} ${PIEDI}V${su}a${r + 3} ${r + 3} 0 0 1 ${2 * r + 6} 0V${PIEDI}z" fill="${on ? 'var(--i-cielo2)' : 'var(--i-buio)'}"/>`;
     if (on) fondo += `<path d="M${x - 20} ${PIEDI}L${x - 5} ${su - 20}h10l${15} ${PIEDI - su + 20}z" fill="var(--i-lume)" opacity=".13"/>`;
-    gente += on ? musicista(s, i) : leggio(i);
+    gente += presenti.includes(s) ? musicista(s, i) : leggio(i);
     davanti += `<path d="M${x - r - 1} ${su + 1}a${r + 1} ${r + 1} 0 0 1 ${2 * r + 2} 0" fill="none" stroke="var(--i-calce)" stroke-width="5"/>${luci(suArco(x, su + 1, r + 1, 180, 360, 9), col, on, 4)}`;
   });
   let colonne = '';
@@ -65,7 +66,7 @@ export function cassarmonica(presenti: readonly Strumento[]): string {
     colonne += `<path d="M${x - 3.4} ${su}h6.8l.7 ${PIEDI - su}h-8.2z" fill="var(--i-calce)"/><path d="M${x + 1} ${su}h2.4l.7 ${PIEDI - su}h-3z" fill="var(--i-calce2)"/><path d="M${x - 6} ${su - 3}h12v5h-12zM${x - 6.4} ${PIEDI - 6}h12.8v6h-12.8z" fill="var(--i-oro)"/>${luci(tra([x, su + 12], [x, PIEDI - 14], 8), COLORI[(i + 1) % 4]!, on, 3.2)}`;
   }
   // la cupola a spicchi, che si accende un poco alla volta
-  const spicchi = [-1, -0.62, -0.22, 0.22, 0.62, 1], quante = presenti.length;
+  const spicchi = [-1, -0.62, -0.22, 0.22, 0.62, 1], quante = tutti ? 6 : presenti.length;
   const cup = (k: number) => `M${195 + 118 * k} 90C${195 + 126 * k} 56 ${195 + 40 * k} 50 ${195 + 7 * k} 22`;
   const cupola = `<path d="M77 90C69 56 155 50 188 22h14C235 50 321 56 313 90z" fill="var(--i-mare)"/>`
     + [1, 3].map((i) => `<path d="${cup(spicchi[i]!)}L${195 + 7 * spicchi[i + 1]!} 22C${195 + 40 * spicchi[i + 1]!} 50 ${195 + 126 * spicchi[i + 1]!} 56 ${195 + 118 * spicchi[i + 1]!} 90z" fill="var(--i-mare2)"/>`).join('')

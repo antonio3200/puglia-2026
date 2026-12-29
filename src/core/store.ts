@@ -80,6 +80,8 @@ export interface Store {
 /** Riga come la manda il database. */
 export interface StatoBanda {
   adesso: string;
+  /** quanti suonano: chi e' in viaggio */
+  posti?: number;
   mia: { strumento: string; titolo: string; testo: string; registra: string; consegnata: boolean } | null;
   prese: number;
   /** strumento: quando è stato consegnato. Mai da chi, prima del concerto. */

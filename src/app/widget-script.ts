@@ -82,7 +82,7 @@ else {
       const dx = corpo.addStack(); dx.layoutVertically(); dx.size = new Size(118, 0);
       for (const t of dopo.filter((t) => !viaggio(t) && t !== mostra).slice(0, taglia === "large" ? 6 : 2)) { testo(dx, hhmm(t.inizio), Font.semiboldSystemFont(11), ORO, 1); testo(dx, t.titolo, Font.systemFont(12), CHIARO, taglia === "large" ? 2 : 1); dx.addSpacer(4); }
       if (d.mossa) testo(dx, d.mossa, Font.systemFont(11), TENUE, 2);
-      if (d.banda && d.banda.consegnate) testo(dx, "Banda: " + d.banda.consegnate + " su 6", Font.systemFont(11), TENUE, 1);
+      if (d.banda && d.banda.consegnate) testo(dx, "Banda: " + d.banda.consegnate + " su " + (d.banda.posti || 4), Font.systemFont(11), TENUE, 1);
     }
     w.addSpacer();
     if (vecchio) testo(w, "Conti delle " + hhmm(d.aggiornato), Font.systemFont(9), TENUE, 1);

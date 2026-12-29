@@ -422,3 +422,5 @@ body{background:transparent}
 .sosta-foto figcaption a{color:inherit}
 :root[data-tema="notte"] .sosta-foto img{filter:brightness(.88)}
 .sosta-foto[data-alta="true"] img{aspect-ratio:4/5}
+.da-casa{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin-top:26px;font-size:.9375rem}
+.accesso .chi-sei{grid-template-columns:repeat(2,1fr);max-width:270px;margin-inline:auto}.da-casa .btn{color:inherit}

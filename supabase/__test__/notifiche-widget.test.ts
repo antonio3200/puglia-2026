@@ -195,28 +195,25 @@ describe('widget', () => {
     expect(r).toEqual({
       prossima: { titolo: 'Panzerotto da Cosimo', inizio: expect.any(String), fine: expect.any(String), luogo: 'Pizzeria di Cosimo' },
       inCorso: { titolo: 'Trani', inizio: expect.any(String), fine: expect.any(String), luogo: 'Porto' },
-      tappe: expect.any(Array), mossa: expect.stringMatching(/ ti deve [\d,]+ €$/), banda: { consegnate: 0, mia: null },
-      pagato: 5000, media: 1600, saldo: 3400, testoSaldo: 'Devi ricevere 34,00 €', aggiornato: '2026-12-29T16:00:00.000Z',
+      tappe: expect.any(Array), mossa: expect.stringMatching(/ ti deve [\d,]+ €$/), banda: { posti: 4, consegnate: 0, mia: null },
+      pagato: 5000, media: 2000, saldo: 3400, testoSaldo: 'Devi ricevere 34,00 €', aggiornato: '2026-12-29T16:00:00.000Z',
     });
     expect(new Date(r.prossima.inizio).toISOString()).toBe('2026-12-29T18:45:00.000Z');
     const righe = (await c.leggi(token, 'record?tipo=eq.spesa&eliminato=eq.false')).corpo as Rec<'spesa'>[];
-    expect(r).toMatchObject((({ pagato, media, saldo }) => ({ pagato, media, saldo }))(riepilogo('antonio', righe, [], ['antonio', 'valentina', 'filippo', 'giulio', 'raffaella'])));
+    expect(r).toMatchObject((({ pagato, media, saldo }) => ({ pagato, media, saldo }))(riepilogo('antonio', righe, [], ['filippo', 'giulio', 'raffaella', 'fabiana'])));
     expect(JSON.stringify(r)).not.toMatch(/SEGRETO|TITOLO-SPESA/);
-    // scenario da sei: cambia solo la media
-    await c.applica(token, 'impostazioni', 'impostazioni', { scenario: 'sei' });
-    expect(await (await alle(codice, '2026-12-29T16:00:00Z')).json()).toMatchObject({ media: 1333, saldo: 3400 });
   });
 
-  it('senza scelte si parte in 6', async () => {
+  it('la media è su chi è in viaggio, qualunque sia la vecchia scelta', async () => {
     const { codice } = await prepara(null);
-    expect(await (await alle(codice, '2026-12-29T16:00:00Z')).json()).toMatchObject({ media: 1333, saldo: 3400 });
+    expect(await (await alle(codice, '2026-12-29T16:00:00Z')).json()).toMatchObject({ media: 2000, saldo: 3400 });
   });
 
   it('a righe per KWGT, in ora italiana', async () => {
     const { codice } = await prepara();
     const r = await alle(codice, '2026-12-29T16:05:00Z', '&formato=testo');
     expect(r.headers.get('content-type')).toBe('text/plain; charset=utf-8');
-    expect((await r.text()).split('\n')).toEqual(['19:45 Panzerotto da Cosimo', 'Pizzeria di Cosimo', 'Pagato 50,00 €, media 16,00 €', 'Devi ricevere 34,00 €', 'Aggiornato alle 17:05']);
+    expect((await r.text()).split('\n')).toEqual(['19:45 Panzerotto da Cosimo', 'Pizzeria di Cosimo', 'Pagato 50,00 €, media 20,00 €', 'Devi ricevere 34,00 €', 'Aggiornato alle 17:05']);
     expect((await (await alle(codice, '2026-12-29T22:00:00Z', '&formato=testo')).text()).split('\n')[0]).toBe('mer 09:00 Polignano');
     expect((await (await alle(codice, '2027-01-02T10:00:00Z', '&formato=testo')).text()).split('\n').slice(0, 2)).toEqual(['Nessuna tappa in programma', '']);
   });

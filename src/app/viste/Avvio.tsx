@@ -77,7 +77,8 @@ export function Accesso() {
       <Luci archi={5} accese={attesa ? 5 : 3} />
       <h1>{viaggio.titolo}</h1>
       <p>Chi sei?</p>
-      <ul class="chi-sei">{viaggio.persone.map((p) => <li key={p.id}><button disabled={!!attesa} aria-busy={attesa === p.id} onClick={() => void entra(p.id)}><Tondo p={p.id} />{p.nome}</button></li>)}</ul>
+      <ul class="chi-sei">{viaggio.persone.filter((p) => !p.daCasa).map((p) => <li key={p.id}><button disabled={!!attesa} aria-busy={attesa === p.id} onClick={() => void entra(p.id)}><Tondo p={p.id} />{p.nome}</button></li>)}</ul>
+      <p class="da-casa">Segui da casa? {viaggio.persone.filter((p) => p.daCasa).map((p) => <button class="btn btn-quieto" key={p.id} disabled={!!attesa} onClick={() => void entra(p.id)}>{p.nome}</button>)}</p>
       {errore && <p class="avviso" data-tono="attenzione" role="alert"><Icona n="avviso" /><span>{errore}</span></p>}
     </main>
   );

@@ -176,13 +176,13 @@ function voce(c: BaseAudioContext, x: Float32Array, intonata: boolean): Voce {
 }
 
 /** Prepara tutte le note nel contesto dato. Restituisce come fermarle e quanto dura. */
-function programma(c: BaseAudioContext, suoni: Suoni, inizio: number, opz: { solo?: Strumento; supplenti?: boolean }): { ferma: () => void; durata: number } {
+function programma(c: BaseAudioContext, suoni: Suoni, inizio: number, opz: { solo?: readonly Strumento[]; supplenti?: boolean }): { ferma: () => void; durata: number } {
   const p = partitura(), uscita = c.createGain(), limite = c.createDynamicsCompressor();
   uscita.gain.value = opz.solo ? 1.1 : 0.8;
   uscita.connect(limite).connect(c.destination);
   const voci: Partial<Record<Strumento, Voce>> = {};
   for (const s of STRUMENTI) {
-    if (opz.solo && s !== opz.solo) continue;
+    if (opz.solo && !opz.solo.includes(s)) continue;
     const x = suoni[s] ?? (opz.supplenti ? supplente(s) : undefined);
     if (x) voci[s] = voce(c, x, INTONATI.includes(s));
   }
@@ -216,7 +216,7 @@ function programma(c: BaseAudioContext, suoni: Suoni, inizio: number, opz: { sol
 }
 
 /** Suona tra "tra" secondi. "suNota" serve a far saltare i musicisti a tempo. */
-export function suona(suoni: Suoni, opz: { tra?: number; solo?: Strumento; supplenti?: boolean; suNota?: (s: Strumento) => void; fine?: () => void } = {}): () => void {
+export function suona(suoni: Suoni, opz: { tra?: number; solo?: readonly Strumento[]; supplenti?: boolean; suNota?: (s: Strumento) => void; fine?: () => void } = {}): () => void {
   const c = accendiAudio(), tra = opz.tra ?? 0.15;
   const { ferma, durata } = programma(c, suoni, c.currentTime + tra, opz);
   const timer: number[] = [];
@@ -224,7 +224,7 @@ export function suona(suoni: Suoni, opz: { tra?: number; solo?: Strumento; suppl
     const visti = new Set<string>();
     for (const n of partitura().note) {
       const k = `${n.chi}${Math.round(n.quando / (4 * SEDICESIMO))}`; // un salto per quarto: di più diventa un tremolio
-      if (visti.has(k) || (opz.solo && n.chi !== opz.solo) || (!suoni[n.chi] && !opz.supplenti)) continue;
+      if (visti.has(k) || (opz.solo && !opz.solo.includes(n.chi)) || (!suoni[n.chi] && !opz.supplenti)) continue;
       visti.add(k);
       timer.push(window.setTimeout(() => opz.suNota!(n.chi), (tra + n.quando) * 1000));
     }

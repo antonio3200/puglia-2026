@@ -1,7 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import type { CategoriaSpesa, PersonaId, Rec, Rimborso, Spesa } from '../../tipi';
 import { bonifici, csvSpese, dividiInParti, erroreDivisione, formattaEuro, leggiEuro, quote, riepilogo, saldi } from '../../core';
-import { apri, chiudi, dillo, equipaggi, giorni, io, nomeAuto, nomeDi, nuovoId, numeroAuto, oggi, persone, rec, scenario, store, togli, viaggio } from '../stato';
+import { apri, chiudi, dillo, equipaggi, giorni, io, nomeAuto, nomeDi, nuovoId, numeroAuto, oggi, persone, rec, store, togli, viaggio } from '../stato';
 import { giornoLungo } from '../tempo';
 import { scaricaFile } from '../calendario';
 import { budgetPrevisto } from '../budget';

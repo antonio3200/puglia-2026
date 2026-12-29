@@ -1,4 +1,4 @@
-import type { Attivita, DataISO, IllustrazioneId, Luogo, ModificaAttivita, Ora, PersonaId, Rec, Scenario, TipoAttivita, Viaggio } from '../tipi';
+import type { Attivita, DataISO, IllustrazioneId, Luogo, ModificaAttivita, Ora, PersonaId, Rec, TipoAttivita, Viaggio } from '../tipi';
 import { istante, minuti, mostraOra, oraDa } from './tempo';
 
 export interface Voce {
@@ -99,4 +99,5 @@ export function riordina(voci: Voce[], ordine: string[]): Cambio[] {
   return cambi;
 }
 
-export const personeDi = (v: Viaggio, s: Scenario): PersonaId[] => v.persone.filter((p) => s === 'sei' || !p.inForse).map((p) => p.id);
+/** Chi parte. Chi segue da casa entra nell'app ma non conta in spese, auto e banda */
+export const personeDi = (v: Viaggio): PersonaId[] => v.persone.filter((p) => !p.daCasa).map((p) => p.id);

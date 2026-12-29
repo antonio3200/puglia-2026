@@ -8,12 +8,12 @@ beforeAll(async () => { s = await avviaServer({ porta: 0, silenzioso: true }); c
 afterAll(() => s.chiudi());
 beforeEach(() => s.azzera());
 
-const SEI = ['antonio', 'valentina', 'filippo', 'giulio', 'raffaella', 'fabiana'];
+const IN_VIAGGIO = ['filippo', 'giulio', 'raffaella', 'fabiana'];
 const SUONO = 'QUJD'.repeat(700);
-const tutti = async () => Promise.all(SEI.map(async (p) => ({ p, token: (await c.membro(p)).token })));
+const tutti = async () => Promise.all(IN_VIAGGIO.map(async (p) => ({ p, token: (await c.membro(p)).token })));
 
 describe('la banda', () => {
-  it('sei tagliandi, sei strumenti diversi, e ripetere non ripesca', async () => {
+  it('quattro tagliandi, quattro strumenti diversi, e ripetere non ripesca', async () => {
     const g = await tutti(), presi: string[] = [];
     for (const { token } of g) {
       const a = (await c.rpc(token, 'riscatta_parte')).corpo;
@@ -22,7 +22,7 @@ describe('la banda', () => {
       expect(a.mia.testo.length).toBeGreaterThan(5);
       presi.push(a.mia.strumento);
     }
-    expect(new Set(presi).size).toBe(6);
+    expect(new Set(presi).size).toBe(4);
   });
 
   it('gli altri vedono quanti hanno consegnato, mai chi né cosa', async () => {
@@ -33,9 +33,15 @@ describe('la banda', () => {
     const visto = (await c.rpc(g[1]!.token, 'banda')).corpo;
     expect(Object.keys(visto.suoni)).toEqual([mio.strumento]);
     expect(visto.chi).toBeNull();
-    expect(JSON.stringify(visto)).not.toContain('antonio');
+    expect(JSON.stringify(visto)).not.toContain('filippo');
     expect(JSON.stringify(visto)).not.toContain(mio.titolo);
     for (const t of ['banda', 'missioni', 'concerti']) expect((await c.leggi(g[1]!.token, t)).stato).toBeGreaterThanOrEqual(400);
+  });
+
+  it('chi segue da casa vede il palco ma non ha una parte', async () => {
+    const { token } = await c.membro('antonio');
+    expect((await c.rpc(token, 'banda')).corpo).toMatchObject({ posti: 4, mia: null, pronta: false });
+    for (const [f, d] of [['riscatta_parte', {}], ['telefono_pronto', { p_via: true }]] as const) expect((await c.rpc(token, f, d)).stato).toBeGreaterThanOrEqual(400);
   });
 
   it('senza tagliando non si consegna, e i file enormi restano fuori', async () => {
@@ -45,18 +51,18 @@ describe('la banda', () => {
     for (const x of ['', 'corto', 'A'.repeat(300_000)]) expect((await c.rpc(a!.token, 'consegna_parte', { p_suono: x })).stato).toBeGreaterThanOrEqual(400);
   });
 
-  it('al sesto telefono pronto parte un attacco uguale per tutti, poi si scopre chi era chi', async () => {
+  it('al quarto telefono pronto parte un attacco uguale per tutti, poi si scopre chi era chi', async () => {
     const g = await tutti();
     for (const { token } of g) { await c.rpc(token, 'riscatta_parte'); await c.rpc(token, 'consegna_parte', { p_suono: SUONO }); }
-    for (const { token } of g.slice(0, 5)) expect((await c.rpc(token, 'telefono_pronto', { p_via: false })).corpo.attacco).toBeNull();
-    const ultimo = (await c.rpc(g[5]!.token, 'telefono_pronto', { p_via: false })).corpo;
+    for (const { token } of g.slice(0, 3)) expect((await c.rpc(token, 'telefono_pronto', { p_via: false })).corpo.attacco).toBeNull();
+    const ultimo = (await c.rpc(g[3]!.token, 'telefono_pronto', { p_via: false })).corpo;
     const primo = (await c.rpc(g[0]!.token, 'banda')).corpo;
     expect(ultimo.attacco).toBeTruthy();
     expect(primo.attacco).toBe(ultimo.attacco);
     expect(Date.parse(ultimo.attacco) - Date.parse(ultimo.adesso)).toBeGreaterThan(5000);
     await s.pg.query(`update privato.concerti set attacco = now() - interval '5 minutes'`);
     const dopo = (await c.rpc(g[0]!.token, 'banda')).corpo;
-    expect(Object.values(dopo.chi as Record<string, { persona: string }>).map((x) => x.persona).sort()).toEqual([...SEI].sort());
+    expect(Object.values(dopo.chi as Record<string, { persona: string }>).map((x) => x.persona).sort()).toEqual([...IN_VIAGGIO].sort());
   }, 20_000);
 
   it('eliminare tutto porta via anche la banda', async () => {

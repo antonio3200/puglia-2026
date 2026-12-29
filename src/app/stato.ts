@@ -30,8 +30,9 @@ export const inProva = !!prova;
 
 // ---- derivati
 export const impostazioni = computed<Impostazioni>(() => uno('impostazioni', 'impostazioni')?.dati ?? {});
-export const scenario = computed<Scenario>(() => impostazioni.value.scenario ?? 'sei');
-export const persone = computed(() => personeDi(viaggio, scenario.value));
+export const persone = computed(() => personeDi(viaggio));
+/** Chi usa questo telefono segue il viaggio da casa */
+export const daCasa = computed(() => !persone.value.includes(io.value));
 export const nomeDi = (p: PersonaId) => viaggio.persone.find((x) => x.id === p)?.nome ?? p;
 export const programma = computed(() => calcolaProgramma(viaggio, rec('attivita')));
 export const momento = computed(() => adessoEDopo(programma.value, orologio.value));
@@ -39,7 +40,7 @@ export const oggi = computed(() => dataOraRoma(orologio.value));
 export const giorni = viaggio.giorni.map((g) => g.data);
 export const giornoAttivo = signal<DataISO>(giorni.includes(oggi.peek().data) ? oggi.peek().data : giorni[0]!);
 export const equipaggi = computed(() => {
-  if (scenario.value === 'cinque') return { a: persone.value, b: [] as PersonaId[] };
+  if (numeroAuto.value === 1) return { a: persone.value, b: [] as PersonaId[] };
   const e = impostazioni.value.equipaggi;
   const b = (e?.b ?? ['fabiana', 'raffaella', 'filippo']) as PersonaId[];
   return { a: persone.value.filter((p) => !b.includes(p)), b };
@@ -47,7 +48,7 @@ export const equipaggi = computed(() => {
 /** Valori di partenza delle auto, finché nessuno li cambia nell'app. Il consumo è una stima */
 export const AUTO = { a: { nome: 'Skoda Yeti', consumo: 8 }, b: { nome: 'Toyota Yaris', consumo: 6 } } as const;
 export const nomeAuto = (k: 'a' | 'b') => impostazioni.value.auto?.[k]?.nome ?? AUTO[k].nome;
-export const numeroAuto = computed(() => (scenario.value === 'sei' ? 2 : 1));
+export const numeroAuto = computed(() => (persone.value.length > 5 ? 2 : 1));
 /** quota di viaggio trascorsa, 0-1: accende la luminaria */
 export const avanzamento = computed(() => {
   const v = programma.value.filter((x) => !x.saltata);

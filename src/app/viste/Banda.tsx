@@ -5,11 +5,11 @@ import { cassarmonica, PALCO } from '../../design/cassarmonica';
 import { coriandoli, vibra } from '../../design/effetti';
 import { accendiAudio, ascolta, decodifica, marciaWav, preparaSuono, registra, suona, type Strumento, type Suoni } from '../banda-suono';
 import { Icona } from '../pezzi';
-import { dillo, io, nomeDi, orologio, store, vai } from '../stato';
+import { daCasa, dillo, io, nomeDi, orologio, persone, store, vai } from '../stato';
 
 const NOMI: Record<Strumento, string> = { grancassa: 'Grancassa', rullante: 'Rullante', piatti: 'Piatti', clarinetto: 'Clarinetto', flicorno: 'Flicorno', bombardino: 'Bombardino' };
 const nomeS = (s: string) => NOMI[s as Strumento] ?? s;
-export const NOME_BANDA = 'Yeti e Yaris';
+export const NOME_BANDA = 'Quattro in Yeti';
 
 const leggi = <T,>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null') as T; } catch { return null; } };
 const scrivi = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* spazio finito: si riscarica */ } };
@@ -49,6 +49,14 @@ async function suoniDella(s: StatoBanda): Promise<Suoni> {
 }
 
 const consegnate = (s: StatoBanda | null) => Object.keys(s?.suoni ?? {}).length;
+const posti = (s: StatoBanda | null) => s?.posti ?? persone.value.length;
+const inLettere = (n: number) => ['', 'un', 'due', 'tre', 'quattro', 'cinque', 'sei'][n] ?? String(n);
+
+/** Cosa suona un telefono al concerto: il suo strumento e, per il primo sul palco, anche quelli rimasti senza nessuno */
+export function partiDi(mio: Strumento, suoni: readonly string[]): Strumento[] {
+  const primo = PALCO.find((s) => suoni.includes(s));
+  return primo === mio ? [mio, ...PALCO.filter((s) => !suoni.includes(s))] : [mio];
+}
 
 function salta(radice: HTMLElement | null, s: Strumento) {
   const m = radice?.querySelector<SVGGElement>(`.mus[data-s="${s}"]`);
@@ -64,10 +72,10 @@ export function InvitoBanda() {
   const b = banda.value;
   if (store.modalita !== 'condivisa') return null;
   const n = consegnate(b), mia = b?.mia;
-  const testo = b?.chi ? 'La marcia e lo stemma sono qui' : b?.pronta ? 'È il momento: telefoni sul tavolo' : !mia ? 'C\'è una parte segreta per te' : !mia.consegnata ? 'La tua parte ti aspetta' : n === 6 ? 'Ci siete tutti' : `Consegnata. Suonate in ${n}`;
+  const testo = b?.chi ? 'La marcia e lo stemma sono qui' : daCasa.value ? (n ? `Per ora suonano in ${n}` : 'Da casa la ascolti alla fine') : b?.pronta ? 'È il momento: telefoni sul tavolo' : !mia ? 'C\'è una parte segreta per te' : !mia.consegnata ? 'La tua parte ti aspetta' : n >= posti(b) ? 'Ci siete tutti' : `Consegnata. Suonate in ${n}`;
   return (
     <button class="invito-banda" data-tema="notte" onClick={() => vai('banda')}>
-      <span class="invito-palco" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cassarmonica(PALCO.filter((s) => b?.suoni[s])) }} />
+      <span class="invito-palco" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cassarmonica(PALCO.filter((s) => b?.suoni[s]), posti(b)) }} />
       <span class="invito-testo"><strong>La banda {NOME_BANDA}</strong><span>{testo}</span></span>
       <Icona n="avanti" />
     </button>
@@ -160,7 +168,7 @@ function MiaParte({ m }: { m: NonNullable<StatoBanda['mia']> }) {
 
 // ------------------------------------------------------------ il concerto
 
-function Concerto({ b, parti }: { b: StatoBanda; parti: (solo?: Strumento, tra?: number) => Promise<void> }) {
+function Concerto({ b, parti }: { b: StatoBanda; parti: (solo?: Strumento[], tra?: number) => Promise<void> }) {
   const [pronto, setPronto] = useState(false);
   const visto = useRef(b.attacco), direttore = useRef(false);
   useEffect(() => {
@@ -174,7 +182,7 @@ function Concerto({ b, parti }: { b: StatoBanda; parti: (solo?: Strumento, tra?:
         visto.current = s.attacco;
         setPronto(false);
         const tra = (Date.parse(s.attacco) - (Date.now() + scarto)) / 1000;
-        if (tra > 0.1) await parti(direttore.current ? undefined : (s.mia?.strumento as Strumento | undefined), tra);
+        if (tra > 0.1) await parti(direttore.current || !s.mia ? undefined : partiDi(s.mia.strumento as Strumento, Object.keys(s.suoni)), tra);
         direttore.current = false;
         return;
       }
@@ -191,9 +199,9 @@ function Concerto({ b, parti }: { b: StatoBanda; parti: (solo?: Strumento, tra?:
     <section class="sezione concerto">
       <h2>{b.chi ? 'Ancora una volta' : 'Tocca alla banda'}</h2>
       <p>Telefoni al centro del tavolo, volume al massimo. Ognuno suona solo il suo strumento e l'attacco è lo stesso per tutti.</p>
-      {pronto ? <><p class="pronti" aria-live="polite"><b>{b.telefoni}</b> {b.telefoni === 1 ? 'telefono pronto' : 'telefoni pronti'} su 6</p><button class="btn btn-largo" onClick={() => void metti(true)}>Attacca con chi c'è</button></>
+      {pronto ? <><p class="pronti" aria-live="polite"><b>{b.telefoni}</b> {b.telefoni === 1 ? 'telefono pronto' : 'telefoni pronti'} su {posti(b)}</p><button class="btn btn-largo" onClick={() => void metti(true)}>Attacca con chi c'è</button></>
         : <button class="btn btn-primario btn-largo" onClick={() => void metti()}>Il mio telefono è sul tavolo</button>}
-      <p class="piccolo">Con sei telefoni pronti si parte da soli. Se date il via prima, chi tocca il tasto suona anche le parti mancanti.</p>
+      <p class="piccolo">Con {inLettere(posti(b))} telefoni pronti si parte da soli. Se date il via prima, chi tocca il tasto suona anche le parti mancanti.</p>
     </section>
   );
 }
@@ -201,7 +209,7 @@ function Concerto({ b, parti }: { b: StatoBanda; parti: (solo?: Strumento, tra?:
 /** Lo stemma come immagine: gli stessi disegni, con i colori della notte scritti dentro */
 async function stemma(b: StatoBanda): Promise<Blob> {
   const el = document.createElement('div'); el.dataset.tema = 'notte'; document.body.append(el);
-  const cs = getComputedStyle(el), svg = cassarmonica(PALCO.filter((s) => b.suoni[s])).replace(/var\((--[\w-]+)\)/g, (_, v: string) => cs.getPropertyValue(v).trim()).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="810" ');
+  const cs = getComputedStyle(el), svg = cassarmonica(PALCO.filter((s) => b.suoni[s]), posti(b)).replace(/var\((--[\w-]+)\)/g, (_, v: string) => cs.getPropertyValue(v).trim()).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="810" ');
   el.remove();
   const im = new Image(); im.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`; await im.decode();
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1440;
@@ -248,13 +256,13 @@ export function Banda() {
     return () => { clearInterval(t); zitto.current?.(); };
   }, []);
   const n = consegnate(b), presenti = PALCO.filter((s) => b?.suoni[s]);
-  const parti = async (solo?: Strumento, tra = 0.2) => {
+  const parti = async (solo?: Strumento[], tra = 0.2) => {
     if (!b) return;
     zitto.current?.(); accendiAudio();
     const da = performance.now(), s = await suoniDella(banda.value ?? b), resta = Math.max(0.1, tra - (performance.now() - da) / 1000);
     setSuonando(true);
     if (tra > 1) { const fine = performance.now() + resta * 1000; const g = () => { const m = Math.ceil((fine - performance.now()) / 1000); setConto(Math.max(0, m)); if (m > 0) setTimeout(g, 120); }; g(); }
-    zitto.current = suona(s, { tra: resta, solo, supplenti: !solo && !!b.pronta, suNota: (x) => salta(palco.current, x), fine: () => { setSuonando(false); if (tra > 1) { coriandoli(palco.current); void caricaBanda(); } } });
+    zitto.current = suona(s, { tra: resta, solo, supplenti: !!b.pronta && (!solo || solo.length > 1), suNota: (x) => salta(palco.current, x), fine: () => { setSuonando(false); if (tra > 1) { coriandoli(palco.current); void caricaBanda(); } } });
   };
   const strappa = async () => {
     setOccupato(true);
@@ -267,21 +275,21 @@ export function Banda() {
     <>
       <div class="palco" data-tema="notte" ref={palco}>
         <div class="palco-testa"><a class="btn-icona" href="#/oggi" aria-label="Torna a Oggi"><Icona n="indietro" /></a><h1><small>Gran Concerto Bandistico</small>{NOME_BANDA}</h1></div>
-        <div class="palco-scena" dangerouslySetInnerHTML={{ __html: cassarmonica(presenti) }} />
+        <div class="palco-scena" dangerouslySetInnerHTML={{ __html: cassarmonica(presenti, posti(b)) }} />
         {conto > 0 ? <p class="palco-conto" role="timer">{conto}</p> : (
-          <p class="palco-stato">{n === 0 ? 'Il palco è pronto, mancano i musicisti' : n < 6 ? `${n} ${n === 1 ? 'strumento' : 'strumenti'} su 6. Chi li suona non si sa` : 'Al completo'}</p>)}
+          <p class="palco-stato">{n === 0 ? 'Il palco è pronto, mancano i musicisti' : n < posti(b) ? `${n} ${n === 1 ? 'strumento' : 'strumenti'} su ${posti(b)}. Chi li suona non si sa` : 'Al completo. I leggii vuoti sono di chi è rimasto a casa'}</p>)}
         {n > 0 && <button class="btn btn-primario" onClick={() => { if (suonando) zitto.current?.(); else void parti(); }}>{suonando ? 'Basta' : b?.chi ? 'Suona la marcia' : 'Senti come suona adesso'}</button>}
       </div>
       {!b ? <section class="sezione"><p>{provato ? 'Per cominciare serve la rete una volta.' : 'Un attimo, si accendono le luci.'}</p></section> : (
         <>
-          {b.pronta && <Concerto b={b} parti={parti} />}
+          {b.pronta && !daCasa.value && <Concerto b={b} parti={parti} />}
           {b.chi && <Ricordo b={b} />}
-          {b.mia ? <MiaParte m={b.mia} key={b.mia.strumento} /> : !b.chi && <section class="sezione"><h2>La tua parte</h2><Tagliando strappa={() => void strappa()} occupato={occupato} /></section>}
-          {!b.chi && <section class="sezione"><h2>Come funziona</h2><ol class="passi-banda">
-            <li>Strappi il tagliando: ti tocca uno strumento a caso, con una piccola missione da compiere dal vivo senza farti scoprire.</li>
+          {daCasa.value ? !b.chi && <section class="sezione"><h2>Da casa</h2><p>Le parti segrete sono di chi è in viaggio. Quando avranno suonato, la marcia e lo stemma compaiono anche qui.</p></section> : b.mia ? <MiaParte m={b.mia} key={b.mia.strumento} /> : !b.chi && <section class="sezione"><h2>La tua parte</h2><Tagliando strappa={() => void strappa()} occupato={occupato} /></section>}
+          {!b.chi && !daCasa.value && <section class="sezione"><h2>Come funziona</h2><ol class="passi-banda">
+            <li>Strappi il tagliando: ti tocca uno strumento a caso, con una piccola cosa da fare da solo, con calma, lontano dagli altri per qualche minuto.</li>
             <li>Torni con un suono di due secondi e lo consegni. Il tuo musicista sale sul palco e la marcia si arricchisce.</li>
-            <li>Al sesto strumento si suona tutti insieme, telefoni sul tavolo. Solo allora si scopre chi ha fatto cosa.</li></ol>
-            <p class="piccolo">Se qualcuno manca, dal primo pomeriggio del 31 suona un supplente.</p></section>}
+            <li>Quando avete consegnato tutti e {inLettere(posti(b))} si suona tutti insieme, telefoni sul tavolo. Solo allora si scopre chi ha fatto cosa.</li></ol>
+            <p class="piccolo">Gli strumenti di chi è rimasto a casa li suona un supplente. Se manca qualcun altro, si può partire comunque dal primo pomeriggio del 31.</p></section>}
         </>
       )}
     </>

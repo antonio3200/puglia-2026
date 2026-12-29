@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Casa as TCasa, Documento, InfoUtile, PersonaId, Prenotazione, Rec, VoceStorico } from '../../tipi';
 import { formattaEuro } from '../../core';
-import { AUTO, apri, chiudi, dillo, equipaggi, impostazioni, io, nomeAuto, nomeDi, nuovoId, numeroAuto, persone, programma, rec, sessione, scenario, statoRete, store, togli, uno, vai, viaggio, type Pagina } from '../stato';
+import { AUTO, apri, chiudi, dillo, equipaggi, impostazioni, io, nomeAuto, nomeDi, nuovoId, numeroAuto, persone, programma, rec, sessione, statoRete, store, togli, uno, vai, viaggio, type Pagina } from '../stato';
 import { carburantePrevisto, vociBudget, budgetPrevisto } from '../budget';
 import { giornoLungo, mostraOra } from '../tempo';
 import { elencoPrenotazioni } from '../prenotazioni';
@@ -19,12 +19,12 @@ export function Altro() {
     ['guida', 'info', 'Come funziona', 'L\'app in quattro passi, e il widget'],
     ['biglietti', 'biglietto', 'Biglietti e documenti', docs ? `${docs} ${docs === 1 ? 'salvato' : 'salvati'}` : 'Foto, screenshot e PDF, anche senza rete'],
     ['prenotazioni', 'prenotazione', 'Prenotazioni', pren ? `${pren} ancora da fare` : 'Tutto sistemato'],
-    ['auto', 'auto', 'Auto e bagagli', numeroAuto.value === 2 ? '2 auto, 6 persone' : '1 auto, 5 persone'],
+    ['auto', 'auto', 'Auto e bagagli', `${numeroAuto.value} auto, ${persone.value.length} persone`],
     ['casa', 'casa', 'Casa', 'Indirizzo, Wi-Fi, lista della spesa'],
     ['info', 'farmacia', 'Info utili', 'Numeri, farmacie, parcheggi, ZTL'],
     ['storico', 'storico', 'Chi ha cambiato cosa', 'Ogni modifica si può annullare'],
     ['giochi', 'stella', 'Campanile', 'Pescara contro Bari, da veri signori'],
-    ['impostazioni', 'gruppo', 'Impostazioni', 'Fabiana, notifiche, tema'],
+    ['impostazioni', 'gruppo', 'Impostazioni', 'Notifiche, tema'],
   ];
   const campo: Partial<Record<Pagina, string>> = { biglietti: 'rosso', prenotazioni: 'rosso', auto: 'verde', casa: 'mare', giochi: 'rosso', banda: 'oro' };
   return <><Testata t="Altro" s="Biglietti, auto, casa e il resto" /><ul class="indice">{voci.map(([p, i, t, s]) => <li key={p}><a href={`#/${p}`} data-tinta={campo[p] ?? 'blu'}><Icona n={i} m={24} /><span><strong>{t}</strong><small>{s}</small></span><Icona n="avanti" m={18} /></a></li>)}</ul></>;
@@ -172,7 +172,6 @@ export function Auto() {
           </section>
         );
       })}
-      {scenario.value === 'cinque' && <p class="avviso" data-tono="attenzione"><Icona n="valigia" /><span>In cinque su un'auto le valigie rigide non entrano tutte: meglio borse morbide o zaini, e due trolley in tutto.</span></p>}
       <section class="sezione">
         <h2>Chi porta cosa</h2>
         <div class="fila" role="group" aria-label="Lista"><button class="chip" aria-pressed={di === 'comune'} onClick={() => setDi('comune')}>In comune</button><button class="chip" aria-pressed={di === io.value} onClick={() => setDi(io.value)}>La mia</button></div>
@@ -234,7 +233,7 @@ export function Storico() {
 
 // ---------------- Impostazioni
 export function ImpostazioniVista() {
-  const sei = scenario.value === 'sei', prof = uno('profilo', io.value)?.dati;
+  const prof = uno('profilo', io.value)?.dati;
   const [t, setT] = useState(prof?.telefono ?? '');
   
   const [mio, setMio] = useState<string>();
@@ -242,7 +241,7 @@ export function ImpostazioniVista() {
     <>
       <Testata indietro t="Impostazioni" s={`Sei ${nomeDi(sessione.value?.persona ?? io.value)}`} />
       <section class="sezione"><button class="btn" onClick={() => void cambiaNome()}><Icona n="persona" />Non sono {nomeDi(io.value)}, cambia nome</button></section>
-      <section class="sezione"><div class="riga"><span class="riga-testo"><strong>Viene anche Fabiana</strong><small>{sei ? '6 persone, 2 auto' : '5 persone, 1 auto'}</small></span><button role="switch" class="interruttore" aria-checked={sei} aria-label="Viene anche Fabiana" onClick={async () => { await store.scrivi('impostazioni', 'impostazioni', { scenario: sei ? 'cinque' : 'sei' }); dillo(sei ? 'Ora siete in 5' : 'Ora siete in 6, controllate le prenotazioni', () => void store.scrivi('impostazioni', 'impostazioni', { scenario: sei ? 'sei' : 'cinque' })); }} /></div>
+      <section class="sezione"><div class="riga"><span class="riga-testo"><strong>In viaggio</strong><small>{persone.value.map(nomeDi).join(', ')}</small></span></div>
         <p class="piccolo">Cambia coperti, auto, stime e persone proposte nelle nuove spese. Le spese già inserite restano come sono.</p></section>
       <section class="sezione"><h2>Notifiche</h2>
         <div class="riga"><span class="riga-testo"><strong>Sul telefono</strong><small>30 minuti prima e quando cambia il programma</small></span><button role="switch" class="interruttore" aria-checked={pushAttive.value} aria-label="Notifiche sul telefono" onClick={async () => { if (pushAttive.value) { await store.disattivaPush(); localStorage.removeItem('puglia-push'); pushAttive.value = false; dillo('Notifiche spente'); } else await attivaPush(); }} /></div>
